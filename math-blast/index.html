@@ -51,6 +51,13 @@ h2{font-size:19px;font-weight:900;color:var(--blue);margin:16px 0 10px}
 .mbtn b{display:block;font-size:26px}
 .mbtn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue2)}
 .ranges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.fams{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fams .mbtn{font-size:18px;padding:14px 6px}.fams .mbtn b{font-size:40px;line-height:1.1}
+.fams .mbtn[aria-pressed="true"]{background:var(--red);border-color:var(--red);box-shadow:0 4px 0 var(--red2)}
+.subops{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.subops .mbtn b{font-size:32px;line-height:1.1}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.caps .mbtn b{font-size:30px}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.counts .mbtn{font-size:26px;padding:12px 2px}
+.hint2{color:var(--muted);font-weight:800;font-size:14px;margin:-6px 0 8px}
 .tbtn:disabled{opacity:.35;cursor:default;box-shadow:0 4px 0 var(--line);transform:none}
 .tbtn:focus-visible,.mbtn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 .btn{display:block;width:100%;border:0;border-radius:999px;font:inherit;font-size:22px;font-weight:900;letter-spacing:.3px;padding:15px;cursor:pointer;color:#fff;background:var(--red);box-shadow:0 5px 0 var(--red2);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s}
@@ -119,7 +126,7 @@ h2{font-size:19px;font-weight:900;color:var(--blue);margin:16px 0 10px}
   .hrow{gap:7px}.hrow img{width:32px;height:32px}.htitle{font-size:18px}.hsub{font-size:12px}
   .timer{font-size:15px;padding:5px 9px}.timer svg{width:14px;height:14px}.mute{width:32px;height:32px}.mute svg{width:18px;height:18px}.hright{gap:5px}
   main{padding:12px 12px calc(20px + env(safe-area-inset-bottom))}.card{padding:14px;border-radius:24px}
-  h1{font-size:36px}.tables,.modes,.ranges{gap:8px}.tbtn{font-size:22px;padding:9px 0}.mbtn{font-size:14px;padding:8px 2px}.mbtn b{font-size:22px}
+  h1{font-size:36px}.tables,.modes,.ranges,.counts,.caps,.subops{gap:8px}.fams{gap:10px}.fams .mbtn{font-size:16px}.fams .mbtn b{font-size:34px}.counts .mbtn{font-size:22px;padding:9px 2px}.caps .mbtn b{font-size:26px}.tbtn{font-size:22px;padding:9px 0}.mbtn{font-size:14px;padding:8px 2px}.mbtn b{font-size:22px}
   .eq b{font-size:50px}#ans{font-size:30px}#go{padding:0 18px;font-size:21px}.rv-eq{font-size:40px}.big-time{font-size:50px}
 }
 @media (max-height:700px) and (max-width:699px){
@@ -153,7 +160,7 @@ a.brand.dash:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <div class="stripes"></div>
 <header><div class="hrow">
   <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAADAFBMVEVHcEwhUcI6d+w7eO0hUsMrYNUhUsM0ads4ceM6d+0hU8QiUsQhU8QjU8E6d+wiU8Q7ee48ee4/e+8hUsMoV8U7d+06ee07ee4qR7hAgOYjVcc2YshMg+4hUsI5dek9evA3cuc3dOk9e/E3cuY5d+s3cuY3cub///8WFhw5dekiVMU4dOg7eO0hUsI2ceUgUcE3c+c3cuY1b+M8eu8vZ9ooXM40buI8ee4sYtUya98zbOAgUMAkV8gmWcolWMkqX9E5derg4OEjVcU4dOkjVcY6dus6d+smWssiU8M6d+w7d+whU8M7eOwkVsctZNcoXc8xat00beExadwhUsMuZtknW8w4c+c2ceQ3cuU2cOQ1cOQ7ee4hUcEiVMQ5duo6duoiU8QuZdgrYNIrYdM9eu8waNsfUMA1b+ItY9YpXtA9e/AfT78mWcslWMooXc77+voyat0iU8IgTrbNzc4kVsbQ0NI0buEwaNozbeAwadwnW83z8/Pw8PFKarNMg+wsY9UtLTLf3+Dl5ea5ubp4nuwsYdNIfeYpXs+Dg4YqYNKIiIs1YcY4ZcqxsbPk5OVzc3ckJCmbm54uZdc7atBPhvD5+vo5Z80nJyxwcHNbW2D4+PhbhdtUVFlAcNdEd99LgelHeuI9btWioqT9/f4gICVukdodHSMrKzFCc9svLzVWfdHn7PhVesqYmJsjU7tvlOBGRktMgOg/P0UZGR8pW8NKf+hoi9XFxcY3Y8p4eHsVFRz8/Pzz9v0pXszg5/Vlhs9OhvBfiuAmWMAoVrcmWcbb29yDnNLq6uqXrNnv8/tiYmZEeeNmiNJRftolUK90muYrYdJqam6dteY/ZrnX3/G9vb+rq623y/Syx/MpXMc2Nju1tbdNTVKwsLJej+w2bNirwe1XV1skVcBmg8IjUbTJyco7O0HP2e1Fc9WMpdlSUlbPz9DI0eZxcXWEhIfX19jt8fg/duM3Ybt8fIGSkpT/453/2HRFb8je3t//78j/8MtzYLo7fADvAEkAHpRHcEzmID7VAAABAHRSTlMAS476+hzMESm18bTjMViLSfHOclxyNugGBvy1jpj44NrL1Obe8+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AS++S7QAACLxJREFUeNrtm3lYFOcZwD9uuSSAd+702G1N0xBNWpMINUdJW2OOJtGkJWmUNNEmHBpzQdFKwQ2RgMFVWCBBl0NcWFd3E0v3oLDLtQa5T7lFUOOVs8dfnR1nd2bn+2Z2xhlmn6dPf3/A++6+M+9v55ud69kPAARB832D71gcuUU0Im+N8l24CHAjYGFUYuKWRJFZga3xVt95ntsvCk5cMXckBt/A3n5e8Iq5ZcuKYJatsNTXb9++nxHMWeR301Kmjx+Flf3DtcBcRYn7ogKQ/W+I/J1EbFmM+kLM97tTOvzgfXH+nZLiN5++/f3WSgttG8yL/LXURFK/jkujfiU93w8iBXx/6Q2CyQHwe9QLvPSoa0cMzsh4iUDSaDExCItezMh4kUDa6CZiA/zCW9yCH5MDfuQ9fB0CC70ocItjL7j9Yf5kjI1lPCwCyxdi13/L+TI2aJIlJ8tMA2PLBXM7dhbiucjaQbVShqM0DmQLNggCvs/x4lOLSuZCpcl4TiDzQfDdfFhrUcooKDXZdwvDF9yG/f3kE2fuKZpQydxQDXBfFhkFg+/FxMQc+zSGwEM0ppbRMHZwXRYd3QZ+EMODCSVdIHkgRhA/BBt4sF4jgzCt3yAIcBcPvpQhOHaXIPgIbDiG6J/cIFBgPQ/akQLrBQGe50EpagjKnhcEeIEH46idcPwFQYB7eLCqW0Xvr5xIuUcQuEB2tjNlj8qKjXQB9Wdl3JZlisCrGNnZrxJ4iM7RN4Fq4hzXZRkicB8fUvb3up+MLAUp9wkDKfBlx18Z6Gg2UUZBrTzPXHmSo8BbMBs0LWuYaEmjboE05sJdV0++xQXwFEyDSi9nZGb0hItcHXOdfNfRp7gA3oFpSJN/SPmYezOpo76T2mTnLspb2w64Cfzl6DtcYBJQffcfiQTuh8G3wLf/FixwPxcQAikOgeTvvpVQoKzMmeKRWPsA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" alt="">
-  <div><div class="htitle">Math Blast</div><div class="hsub" id="hsub">Times tables</div></div>
+  <div><div class="htitle">Math Blast</div><div class="hsub" id="hsub">Math facts</div></div>
   <div class="hright">
     <div class="timer hidden" id="timer" aria-label="Time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg><span id="tval">0:00</span></div>
     <button class="hhome hidden" id="bHome" type="button" aria-label="Home: back to the start screen"><span class="hi" aria-hidden="true">🏠</span><span class="hl">Home</span></button>
@@ -166,24 +173,51 @@ a.brand.dash:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div class="center">
       <div class="starrow" aria-hidden="true"><span class="r">★</span><span class="b">★</span><span class="g">★</span><span class="b">★</span><span class="r">★</span></div>
       <h1>Math Blast</h1>
-      <p class="tag">Multiplication &amp; division facts</p>
+      <p class="tag">Pick what to practice</p>
     </div>
-    <h2 id="lblTable">Which tables?</h2>
-    <div class="tables" id="tables" role="group" aria-labelledby="lblTable"></div>
-    <div class="table-actions" role="group" aria-label="Select tables">
-      <button type="button" class="abtn" id="bAll">Select all</button>
-      <button type="button" class="abtn" id="bNone">Deselect all</button>
+    <div class="modes fams" id="fams" role="group" aria-label="What to practice">
+      <button class="mbtn" type="button" data-fam="md" aria-pressed="true"><b>&times; &divide;</b>Times tables</button>
+      <button class="mbtn" type="button" data-fam="as" aria-pressed="false"><b>+ &minus;</b>Adding &amp; subtracting</button>
     </div>
-    <h2 id="lblMode">What kind?</h2>
-    <div class="modes" id="modes" role="group" aria-labelledby="lblMode">
-      <button class="mbtn" type="button" data-mode="mul" aria-pressed="false"><b>×</b>Multiply</button>
-      <button class="mbtn" type="button" data-mode="div" aria-pressed="false"><b>÷</b>Divide</button>
-      <button class="mbtn" type="button" data-mode="mixed" aria-pressed="true"><b>× ÷</b>Mixed</button>
+    <div id="mdBox">
+      <h2 id="lblMode">What kind?</h2>
+      <p class="hint2">Pick one or both</p>
+      <div class="modes subops" id="modes" role="group" aria-labelledby="lblMode">
+        <button class="mbtn" type="button" data-op="mul" aria-pressed="true"><b>&times;</b>Multiply</button>
+        <button class="mbtn" type="button" data-op="div" aria-pressed="true"><b>&divide;</b>Divide</button>
+      </div>
+      <h2 id="lblTable">Which tables?</h2>
+      <div class="tables" id="tables" role="group" aria-labelledby="lblTable"></div>
+      <div class="table-actions" role="group" aria-label="Select tables">
+        <button type="button" class="abtn" id="bAll">Select all</button>
+        <button type="button" class="abtn" id="bNone">Deselect all</button>
+      </div>
+      <h2 id="lblRange">Which facts?</h2>
+      <div class="modes ranges" id="ranges" role="group" aria-labelledby="lblRange">
+        <button class="mbtn" type="button" data-range="10" aria-pressed="false"><b>1–10</b>No 11s or 12s</button>
+        <button class="mbtn" type="button" data-range="12" aria-pressed="true"><b>1–12</b>All facts</button>
+      </div>
     </div>
-    <h2 id="lblRange">Which facts?</h2>
-    <div class="modes ranges" id="ranges" role="group" aria-labelledby="lblRange">
-      <button class="mbtn" type="button" data-range="10" aria-pressed="false"><b>1–10</b>No 11s or 12s</button>
-      <button class="mbtn" type="button" data-range="12" aria-pressed="true"><b>1–12</b>All facts</button>
+    <div id="asBox" class="hidden">
+      <h2 id="lblAsMode">What kind?</h2>
+      <p class="hint2">Pick one or both</p>
+      <div class="modes subops" id="asModes" role="group" aria-labelledby="lblAsMode">
+        <button class="mbtn" type="button" data-op="add" aria-pressed="true"><b>+</b>Add</button>
+        <button class="mbtn" type="button" data-op="sub" aria-pressed="true"><b>&minus;</b>Subtract</button>
+      </div>
+      <h2 id="lblCap">How big are the numbers?</h2>
+      <div class="modes caps" id="caps" role="group" aria-labelledby="lblCap">
+        <button class="mbtn" type="button" data-cap="20" aria-pressed="true" aria-label="Up to 20">Up to<b>20</b></button>
+        <button class="mbtn" type="button" data-cap="30" aria-pressed="false" aria-label="Up to 30">Up to<b>30</b></button>
+        <button class="mbtn" type="button" data-cap="40" aria-pressed="false" aria-label="Up to 40">Up to<b>40</b></button>
+      </div>
+    </div>
+    <h2 id="lblCount">How many questions?</h2>
+    <div class="modes counts" id="counts" role="group" aria-labelledby="lblCount">
+      <button class="mbtn" type="button" data-count="5" aria-pressed="false" aria-label="5 questions">5</button>
+      <button class="mbtn" type="button" data-count="10" aria-pressed="true" aria-label="10 questions">10</button>
+      <button class="mbtn" type="button" data-count="15" aria-pressed="false" aria-label="15 questions">15</button>
+      <button class="mbtn" type="button" data-count="20" aria-pressed="false" aria-label="20 questions">20</button>
     </div>
     <div class="go-wrap"><button class="btn" id="bStart" disabled>Pick some tables</button></div>
     <a class="brand dash" href="../"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAADAFBMVEVHcEwhUcI6d+w7eO0hUsMrYNUhUsM0ads4ceM6d+0hU8QiUsQhU8QjU8E6d+wiU8Q7ee48ee4/e+8hUsMoV8U7d+06ee07ee4qR7hAgOYjVcc2YshMg+4hUsI5dek9evA3cuc3dOk9e/E3cuY5d+s3cuY3cub///8WFhw5dekiVMU4dOg7eO0hUsI2ceUgUcE3c+c3cuY1b+M8eu8vZ9ooXM40buI8ee4sYtUya98zbOAgUMAkV8gmWcolWMkqX9E5derg4OEjVcU4dOkjVcY6dus6d+smWssiU8M6d+w7d+whU8M7eOwkVsctZNcoXc8xat00beExadwhUsMuZtknW8w4c+c2ceQ3cuU2cOQ1cOQ7ee4hUcEiVMQ5duo6duoiU8QuZdgrYNIrYdM9eu8waNsfUMA1b+ItY9YpXtA9e/AfT78mWcslWMooXc77+voyat0iU8IgTrbNzc4kVsbQ0NI0buEwaNozbeAwadwnW83z8/Pw8PFKarNMg+wsY9UtLTLf3+Dl5ea5ubp4nuwsYdNIfeYpXs+Dg4YqYNKIiIs1YcY4ZcqxsbPk5OVzc3ckJCmbm54uZdc7atBPhvD5+vo5Z80nJyxwcHNbW2D4+PhbhdtUVFlAcNdEd99LgelHeuI9btWioqT9/f4gICVukdodHSMrKzFCc9svLzVWfdHn7PhVesqYmJsjU7tvlOBGRktMgOg/P0UZGR8pW8NKf+hoi9XFxcY3Y8p4eHsVFRz8/Pzz9v0pXszg5/Vlhs9OhvBfiuAmWMAoVrcmWcbb29yDnNLq6uqXrNnv8/tiYmZEeeNmiNJRftolUK90muYrYdJqam6dteY/ZrnX3/G9vb+rq623y/Syx/MpXMc2Nju1tbdNTVKwsLJej+w2bNirwe1XV1skVcBmg8IjUbTJyco7O0HP2e1Fc9WMpdlSUlbPz9DI0eZxcXWEhIfX19jt8fg/duM3Ybt8fIGSkpT/453/2HRFb8je3t//78j/8MtzYLo7fADvAEkAHpRHcEzmID7VAAABAHRSTlMAS476+hzMESm18bTjMViLSfHOclxyNugGBvy1jpj44NrL1Obe8+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AS++S7QAACLxJREFUeNrtm3lYFOcZwD9uuSSAd+702G1N0xBNWpMINUdJW2OOJtGkJWmUNNEmHBpzQdFKwQ2RgMFVWCBBl0NcWFd3E0v3oLDLtQa5T7lFUOOVs8dfnR1nd2bn+2Z2xhlmn6dPf3/A++6+M+9v55ud69kPAARB832D71gcuUU0Im+N8l24CHAjYGFUYuKWRJFZga3xVt95ntsvCk5cMXckBt/A3n5e8Iq5ZcuKYJatsNTXb9++nxHMWeR301Kmjx+Flf3DtcBcRYn7ogKQ/W+I/J1EbFmM+kLM97tTOvzgfXH+nZLiN5++/f3WSgttG8yL/LXURFK/jkujfiU93w8iBXx/6Q2CyQHwe9QLvPSoa0cMzsh4iUDSaDExCItezMh4kUDa6CZiA/zCW9yCH5MDfuQ9fB0CC70ocItjL7j9Yf5kjI1lPCwCyxdi13/L+TI2aJIlJ8tMA2PLBXM7dhbiucjaQbVShqM0DmQLNggCvs/x4lOLSuZCpcl4TiDzQfDdfFhrUcooKDXZdwvDF9yG/f3kE2fuKZpQydxQDXBfFhkFg+/FxMQc+zSGwEM0ppbRMHZwXRYd3QZ+EMODCSVdIHkgRhA/BBt4sF4jgzCt3yAIcBcPvpQhOHaXIPgIbDiG6J/cIFBgPQ/akQLrBQGe50EpagjKnhcEeIEH46idcPwFQYB7eLCqW0Xvr5xIuUcQuEB2tjNlj8qKjXQB9Wdl3JZlisCrGNnZrxJ4iM7RN4Fq4hzXZRkicB8fUvb3up+MLAUp9wkDKfBlx18Z6Gg2UUZBrTzPXHmSo8BbMBs0LWuYaEmjboE05sJdV0++xQXwFEyDSi9nZGb0hItcHXOdfNfRp7gA3oFpSJN/SPmYezOpo76T2mTnLspb2w64Cfzl6DtcYBJQffcfiQTuh8G3wLf/FixwPxcQAikOgeTvvpVQoKzMmeKRWPsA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" alt="">All Turk's Puzzles</a>
@@ -191,7 +225,7 @@ a.brand.dash:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
   <!-- play -->
   <section class="hidden" id="sPlay">
-    <div class="prow"><div class="prog" id="prog">1 of 20</div><div class="bar"><i id="barFill"></i></div></div>
+    <div class="prow"><div class="prog" id="prog">1 of 10</div><div class="bar"><i id="barFill"></i></div></div>
     <div class="card" id="playCard">
       <div class="eq" id="eq"><b id="eqText">7 × 8 = <span class="q">?</span></b></div>
       <form id="form" autocomplete="off" novalidate>
@@ -208,9 +242,9 @@ a.brand.dash:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <section class="card center hidden" id="sSum">
     <div class="lbl">Your time</div>
     <div class="big-time" id="sumTime">0:00</div>
-    <div class="verdict hidden" id="sumPerfect">Perfect 20/20!</div>
+    <div class="verdict hidden" id="sumPerfect">Perfect!</div>
     <div class="tally"><span class="pill ok" id="sumRight">20 right</span><span class="pill no" id="sumWrong">0 wrong</span></div>
-    <div class="outof">out of 20</div>
+    <div class="outof" id="sumOutOf">out of 10</div>
     <button class="btn" id="bReview">Let's review</button>
     <a class="brand dash" href="../"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAADAFBMVEVHcEwhUcI6d+w7eO0hUsMrYNUhUsM0ads4ceM6d+0hU8QiUsQhU8QjU8E6d+wiU8Q7ee48ee4/e+8hUsMoV8U7d+06ee07ee4qR7hAgOYjVcc2YshMg+4hUsI5dek9evA3cuc3dOk9e/E3cuY5d+s3cuY3cub///8WFhw5dekiVMU4dOg7eO0hUsI2ceUgUcE3c+c3cuY1b+M8eu8vZ9ooXM40buI8ee4sYtUya98zbOAgUMAkV8gmWcolWMkqX9E5derg4OEjVcU4dOkjVcY6dus6d+smWssiU8M6d+w7d+whU8M7eOwkVsctZNcoXc8xat00beExadwhUsMuZtknW8w4c+c2ceQ3cuU2cOQ1cOQ7ee4hUcEiVMQ5duo6duoiU8QuZdgrYNIrYdM9eu8waNsfUMA1b+ItY9YpXtA9e/AfT78mWcslWMooXc77+voyat0iU8IgTrbNzc4kVsbQ0NI0buEwaNozbeAwadwnW83z8/Pw8PFKarNMg+wsY9UtLTLf3+Dl5ea5ubp4nuwsYdNIfeYpXs+Dg4YqYNKIiIs1YcY4ZcqxsbPk5OVzc3ckJCmbm54uZdc7atBPhvD5+vo5Z80nJyxwcHNbW2D4+PhbhdtUVFlAcNdEd99LgelHeuI9btWioqT9/f4gICVukdodHSMrKzFCc9svLzVWfdHn7PhVesqYmJsjU7tvlOBGRktMgOg/P0UZGR8pW8NKf+hoi9XFxcY3Y8p4eHsVFRz8/Pzz9v0pXszg5/Vlhs9OhvBfiuAmWMAoVrcmWcbb29yDnNLq6uqXrNnv8/tiYmZEeeNmiNJRftolUK90muYrYdJqam6dteY/ZrnX3/G9vb+rq623y/Syx/MpXMc2Nju1tbdNTVKwsLJej+w2bNirwe1XV1skVcBmg8IjUbTJyco7O0HP2e1Fc9WMpdlSUlbPz9DI0eZxcXWEhIfX19jt8fg/duM3Ybt8fIGSkpT/453/2HRFb8je3t//78j/8MtzYLo7fADvAEkAHpRHcEzmID7VAAABAHRSTlMAS476+hzMESm18bTjMViLSfHOclxyNugGBvy1jpj44NrL1Obe8+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AS++S7QAACLxJREFUeNrtm3lYFOcZwD9uuSSAd+702G1N0xBNWpMINUdJW2OOJtGkJWmUNNEmHBpzQdFKwQ2RgMFVWCBBl0NcWFd3E0v3oLDLtQa5T7lFUOOVs8dfnR1nd2bn+2Z2xhlmn6dPf3/A++6+M+9v55ud69kPAARB832D71gcuUU0Im+N8l24CHAjYGFUYuKWRJFZga3xVt95ntsvCk5cMXckBt/A3n5e8Iq5ZcuKYJatsNTXb9++nxHMWeR301Kmjx+Flf3DtcBcRYn7ogKQ/W+I/J1EbFmM+kLM97tTOvzgfXH+nZLiN5++/f3WSgttG8yL/LXURFK/jkujfiU93w8iBXx/6Q2CyQHwe9QLvPSoa0cMzsh4iUDSaDExCItezMh4kUDa6CZiA/zCW9yCH5MDfuQ9fB0CC70ocItjL7j9Yf5kjI1lPCwCyxdi13/L+TI2aJIlJ8tMA2PLBXM7dhbiucjaQbVShqM0DmQLNggCvs/x4lOLSuZCpcl4TiDzQfDdfFhrUcooKDXZdwvDF9yG/f3kE2fuKZpQydxQDXBfFhkFg+/FxMQc+zSGwEM0ppbRMHZwXRYd3QZ+EMODCSVdIHkgRhA/BBt4sF4jgzCt3yAIcBcPvpQhOHaXIPgIbDiG6J/cIFBgPQ/akQLrBQGe50EpagjKnhcEeIEH46idcPwFQYB7eLCqW0Xvr5xIuUcQuEB2tjNlj8qKjXQB9Wdl3JZlisCrGNnZrxJ4iM7RN4Fq4hzXZRkicB8fUvb3up+MLAUp9wkDKfBlx18Z6Gg2UUZBrTzPXHmSo8BbMBs0LWuYaEmjboE05sJdV0++xQXwFEyDSi9nZGb0hItcHXOdfNfRp7gA3oFpSJN/SPmYezOpo76T2mTnLspb2w64Cfzl6DtcYBJQffcfiQTuh8G3wLf/FixwPxcQAikOgeTvvpVQoKzMmeKRWPsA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" alt="">All Turk's Puzzles</a>
   </section>
@@ -232,9 +266,9 @@ a.brand.dash:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div class="tag" id="endWhat">7s · Mixed</div>
     <div class="big-time" id="endTime">0:00</div>
     <div class="tally"><span class="pill ok" id="endRight">20 right</span><span class="pill no" id="endWrong">0 wrong</span></div>
-    <div class="outof">out of 20</div>
+    <div class="outof" id="endOutOf">out of 10</div>
     <div id="endBestWrap"><span class="newbest hidden" id="endNewBest">★ New best! ★</span><div class="best" id="endBest"></div></div>
-    <div class="go-wrap"><button class="btn" id="bAgain">Play again</button><button class="btn ghost" id="bChange">Change table</button></div>
+    <div class="go-wrap"><button class="btn" id="bAgain">Play again</button><button class="btn ghost" id="bChange">Change game</button></div>
     <a class="brand dash" href="../"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAADAFBMVEVHcEwhUcI6d+w7eO0hUsMrYNUhUsM0ads4ceM6d+0hU8QiUsQhU8QjU8E6d+wiU8Q7ee48ee4/e+8hUsMoV8U7d+06ee07ee4qR7hAgOYjVcc2YshMg+4hUsI5dek9evA3cuc3dOk9e/E3cuY5d+s3cuY3cub///8WFhw5dekiVMU4dOg7eO0hUsI2ceUgUcE3c+c3cuY1b+M8eu8vZ9ooXM40buI8ee4sYtUya98zbOAgUMAkV8gmWcolWMkqX9E5derg4OEjVcU4dOkjVcY6dus6d+smWssiU8M6d+w7d+whU8M7eOwkVsctZNcoXc8xat00beExadwhUsMuZtknW8w4c+c2ceQ3cuU2cOQ1cOQ7ee4hUcEiVMQ5duo6duoiU8QuZdgrYNIrYdM9eu8waNsfUMA1b+ItY9YpXtA9e/AfT78mWcslWMooXc77+voyat0iU8IgTrbNzc4kVsbQ0NI0buEwaNozbeAwadwnW83z8/Pw8PFKarNMg+wsY9UtLTLf3+Dl5ea5ubp4nuwsYdNIfeYpXs+Dg4YqYNKIiIs1YcY4ZcqxsbPk5OVzc3ckJCmbm54uZdc7atBPhvD5+vo5Z80nJyxwcHNbW2D4+PhbhdtUVFlAcNdEd99LgelHeuI9btWioqT9/f4gICVukdodHSMrKzFCc9svLzVWfdHn7PhVesqYmJsjU7tvlOBGRktMgOg/P0UZGR8pW8NKf+hoi9XFxcY3Y8p4eHsVFRz8/Pzz9v0pXszg5/Vlhs9OhvBfiuAmWMAoVrcmWcbb29yDnNLq6uqXrNnv8/tiYmZEeeNmiNJRftolUK90muYrYdJqam6dteY/ZrnX3/G9vb+rq623y/Syx/MpXMc2Nju1tbdNTVKwsLJej+w2bNirwe1XV1skVcBmg8IjUbTJyco7O0HP2e1Fc9WMpdlSUlbPz9DI0eZxcXWEhIfX19jt8fg/duM3Ybt8fIGSkpT/453/2HRFb8je3t//78j/8MtzYLo7fADvAEkAHpRHcEzmID7VAAABAHRSTlMAS476+hzMESm18bTjMViLSfHOclxyNugGBvy1jpj44NrL1Obe8+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AS++S7QAACLxJREFUeNrtm3lYFOcZwD9uuSSAd+702G1N0xBNWpMINUdJW2OOJtGkJWmUNNEmHBpzQdFKwQ2RgMFVWCBBl0NcWFd3E0v3oLDLtQa5T7lFUOOVs8dfnR1nd2bn+2Z2xhlmn6dPf3/A++6+M+9v55ud69kPAARB832D71gcuUU0Im+N8l24CHAjYGFUYuKWRJFZga3xVt95ntsvCk5cMXckBt/A3n5e8Iq5ZcuKYJatsNTXb9++nxHMWeR301Kmjx+Flf3DtcBcRYn7ogKQ/W+I/J1EbFmM+kLM97tTOvzgfXH+nZLiN5++/f3WSgttG8yL/LXURFK/jkujfiU93w8iBXx/6Q2CyQHwe9QLvPSoa0cMzsh4iUDSaDExCItezMh4kUDa6CZiA/zCW9yCH5MDfuQ9fB0CC70ocItjL7j9Yf5kjI1lPCwCyxdi13/L+TI2aJIlJ8tMA2PLBXM7dhbiucjaQbVShqM0DmQLNggCvs/x4lOLSuZCpcl4TiDzQfDdfFhrUcooKDXZdwvDF9yG/f3kE2fuKZpQydxQDXBfFhkFg+/FxMQc+zSGwEM0ppbRMHZwXRYd3QZ+EMODCSVdIHkgRhA/BBt4sF4jgzCt3yAIcBcPvpQhOHaXIPgIbDiG6J/cIFBgPQ/akQLrBQGe50EpagjKnhcEeIEH46idcPwFQYB7eLCqW0Xvr5xIuUcQuEB2tjNlj8qKjXQB9Wdl3JZlisCrGNnZrxJ4iM7RN4Fq4hzXZRkicB8fUvb3up+MLAUp9wkDKfBlx18Z6Gg2UUZBrTzPXHmSo8BbMBs0LWuYaEmjboE05sJdV0++xQXwFEyDSi9nZGb0hItcHXOdfNfRp7gA3oFpSJN/SPmYezOpo76T2mTnLspb2w64Cfzl6DtcYBJQffcfiQTuh8G3wLf/FixwPxcQAikOgeTvvpVQoKzMmeKRWPsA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" alt="">All Turk's Puzzles</a>
   </section>
 </main>
@@ -246,19 +280,34 @@ a.brand.dash:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <script>
 (function(){
 /*CORE-START*/
-var TOTAL = 20;
+var COUNTS = [5, 10, 15, 20];
+var DEFAULT_COUNT = 10;
+var TOTAL = 20; // the original quiz length (best-time keys for 20 questions stay as they were)
 var MODES = { mul: "Multiplication", div: "Division", mixed: "Mixed" };
-// Facts range: 12 = every fact up to x12 (the original game), 10 = no 11s or 12s.
+// Facts range for times tables: 12 = every fact up to x12 (the original game), 10 = no 11s or 12s.
 var RANGES = { 10: "1\u201310", 12: "1\u201312" };
+// Adding & subtracting: every number in the problem and the answer stays between 0 and the cap.
+var CAPS = [20, 30, 40];
+var DEFAULT_CAP = 20;
+var AS_MODES = { add: "Adding", sub: "Subtracting", both: "Adding & subtracting" };
 function normRange(r) { return +r === 10 ? 10 : 12; }
+function normCount(c) { c = +c; return COUNTS.indexOf(c) >= 0 ? c : DEFAULT_COUNT; }
+function normCap(c) { c = +c; return CAPS.indexOf(c) >= 0 ? c : DEFAULT_CAP; }
 function shuffle(a, rng) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function range(a, b) { var r = []; for (var i = a; i <= b; i++) r.push(i); return r; }
-// 20 facts for one table. n runs 1..max (max 12 or 10): every n at least once, none more than twice,
-// never the same n back to back. Division is always (table*n) / table = n (whole numbers, table >= 1).
+function ri(rng, a, b) { return a + Math.floor(rng() * (b - a + 1)); } // whole number a..b
+// ---------- Times tables (x and /) ----------
+// Division is always (table*n) / table = n (whole numbers, table >= 1).
 function makeItem(table, op, n, flip) {
   if (op === "mul") { var a = flip ? n : table, b = flip ? table : n; return { op: "mul", a: a, b: b, n: n, ans: table * n, text: a + " \u00d7 " + b }; }
   return { op: "div", a: table * n, b: table, n: n, ans: n, text: (table * n) + " \u00f7 " + table };
 }
+// Same fact no matter the order (3 x 7 = 7 x 3, 3 + 7 = 7 + 3).
+function factKey(it) {
+  if (it.op === "add" || it.op === "mul") return it.op + Math.min(it.a, it.b) + "_" + Math.max(it.a, it.b);
+  return it.op + it.a + "_" + it.b;
+}
+function dupCount(items) { var seen = {}, d = 0; items.forEach(function (it) { var k = factKey(it); if (seen[k]) d++; seen[k] = 1; }); return d; }
 function normTables(tables, max) {
   max = max == null ? 12 : +max;
   if (!Array.isArray(tables)) tables = [tables];
@@ -270,63 +319,120 @@ function normTables(tables, max) {
   out.sort(function (a, b) { return a - b; });
   return out;
 }
-function genQuestions(tables, mode, rng, max) {
+// The n's for a quiz: 20 questions = every n at least once, none more than twice (the original rule);
+// shorter quizzes use different n's.
+function pickNs(max, count, rng) {
+  if (count >= max) return range(1, max).concat(shuffle(range(1, max), rng).slice(0, count - max));
+  return shuffle(range(1, max), rng).slice(0, count);
+}
+function pickOps(mode, count) { var ops = []; for (var k = 0; k < count; k++) ops.push(mode === "mixed" ? (k < count / 2 ? "mul" : "div") : mode); return ops; }
+// count questions; never the same n back to back. Several tables: each table used about equally
+// (all of them when the quiz is long enough), and repeated facts avoided when possible.
+function genQuestions(tables, mode, rng, max, count) {
   rng = rng || Math.random;
+  if (mode === "add" || mode === "sub" || mode === "both") return genAddSub(mode, rng, max, count);
   max = max == null ? 12 : +max;
+  count = count == null ? TOTAL : +count;
   if (!RANGES[max]) throw new Error("range must be 10 or 12");
   if (!MODES[mode]) throw new Error("bad mode");
-  // A single number keeps the original 1-table algorithm bit-identical.
+  if (!(count >= 1 && count <= 100)) throw new Error("bad count");
+  var tries, i;
   if (!Array.isArray(tables)) {
     var table = Math.floor(+tables);
     if (!(table >= 1 && table <= max)) throw new Error("table must be 1.." + max);
-    for (var tries = 0; tries < 2000; tries++) {
-      var ns = range(1, max).concat(shuffle(range(1, max), rng).slice(0, TOTAL - max));
-      var ops = [];
-      for (var k = 0; k < TOTAL; k++) ops.push(mode === "mixed" ? (k < TOTAL / 2 ? "mul" : "div") : mode);
+    for (tries = 0; tries < 2000; tries++) {
+      var ns = pickNs(max, count, rng), ops = pickOps(mode, count);
       shuffle(ns, rng); shuffle(ops, rng);
-      var ok = true; for (var i = 1; i < TOTAL; i++) if (ns[i] === ns[i - 1]) { ok = false; break; }
+      var ok = true; for (i = 1; i < count; i++) if (ns[i] === ns[i - 1]) { ok = false; break; }
       if (!ok) continue;
-      var out = []; for (var m = 0; m < TOTAL; m++) out.push(makeItem(table, ops[m], ns[m], rng() < 0.5));
+      var out = []; for (var m = 0; m < count; m++) out.push(makeItem(table, ops[m], ns[m], rng() < 0.5));
       return out;
     }
     throw new Error("could not generate");
   }
   var list = normTables(tables, max);
   if (!list.length) throw new Error("need tables");
-  if (list.length === 1) return genQuestions(list[0], mode, rng, max);
-  for (var tries2 = 0; tries2 < 4000; tries2++) {
+  if (list.length === 1) return genQuestions(list[0], mode, rng, max, count);
+  var best = null, bestD = 1e9;
+  for (tries = 0; tries < 4000; tries++) {
     var ts = [];
-    while (ts.length < TOTAL) {
+    while (ts.length < count) {
       var sh = shuffle(list.slice(), rng);
-      for (var j = 0; j < sh.length && ts.length < TOTAL; j++) ts.push(sh[j]);
+      for (var j = 0; j < sh.length && ts.length < count; j++) ts.push(sh[j]);
     }
-    var covered = true;
-    for (var c = 0; c < list.length; c++) if (ts.indexOf(list[c]) < 0) { covered = false; break; }
-    if (!covered) continue;
-    var ns2 = range(1, max).concat(shuffle(range(1, max), rng).slice(0, TOTAL - max));
-    var ops2 = [];
-    for (var k2 = 0; k2 < TOTAL; k2++) ops2.push(mode === "mixed" ? (k2 < TOTAL / 2 ? "mul" : "div") : mode);
+    if (count >= list.length) {
+      var covered = true;
+      for (var c = 0; c < list.length; c++) if (ts.indexOf(list[c]) < 0) { covered = false; break; }
+      if (!covered) continue;
+    }
+    var ns2 = pickNs(max, count, rng), ops2 = pickOps(mode, count);
     shuffle(ns2, rng); shuffle(ops2, rng);
-    var ok2 = true; for (var i2 = 1; i2 < TOTAL; i2++) if (ns2[i2] === ns2[i2 - 1]) { ok2 = false; break; }
+    var ok2 = true; for (i = 1; i < count; i++) if (ns2[i] === ns2[i - 1]) { ok2 = false; break; }
     if (!ok2) continue;
-    var out2 = []; for (var m2 = 0; m2 < TOTAL; m2++) out2.push(makeItem(ts[m2], ops2[m2], ns2[m2], rng() < 0.5));
-    return out2;
+    var out2 = []; for (var m2 = 0; m2 < count; m2++) out2.push(makeItem(ts[m2], ops2[m2], ns2[m2], rng() < 0.5));
+    var d = dupCount(out2);
+    if (d < bestD) { best = out2; bestD = d; }
+    if (d === 0 || tries > 200) break;
   }
-  throw new Error("could not generate");
+  if (!best) throw new Error("could not generate");
+  return best;
+}
+// ---------- Adding & subtracting ----------
+// Addition: a + b, both at least 1, sum <= cap. Subtraction: a - b, 1 <= b <= a <= cap.
+// The total (or starting number) is picked evenly first, so small and big facts both show up.
+// An answer of 0 (like 5 - 5) is allowed at most once per quiz and is rare.
+function makeAS(op, a, b) {
+  if (op === "add") return { op: "add", a: a, b: b, n: b, ans: a + b, text: a + " + " + b };
+  return { op: "sub", a: a, b: b, n: b, ans: a - b, text: a + " \u2212 " + b };
+}
+function genAddSub(mode, rng, cap, count) {
+  rng = rng || Math.random;
+  cap = +cap; if (CAPS.indexOf(cap) < 0) throw new Error("cap must be 20, 30 or 40");
+  count = count == null ? DEFAULT_COUNT : +count;
+  if (!(count >= 1 && count <= 100)) throw new Error("bad count");
+  if (!AS_MODES[mode]) throw new Error("bad mode");
+  var ops = mode === "both" ? shuffle(pickOps("mixed", count).map(function (o) { return o === "mul" ? "add" : "sub"; }), rng) : pickOps(mode, count).map(function () { return mode; });
+  var used = {}, out = [], zero = false;
+  for (var m = 0; m < count; m++) {
+    var op = ops[m], prev = out[m - 1], it = null;
+    for (var tries = 0; tries < 60; tries++) {
+      var cand;
+      if (op === "add") { var s = ri(rng, 2, cap), a = ri(rng, 1, s - 1); cand = makeAS("add", a, s - a); }
+      else if (!zero && rng() < 1 / 30) { var z = ri(rng, 1, Math.min(cap, 12)); cand = makeAS("sub", z, z); }
+      else { var top = ri(rng, 2, cap); cand = makeAS("sub", top, ri(rng, 1, top - 1)); }
+      var k = factKey(cand);
+      if (used[k]) continue;
+      if (prev && (prev.ans === cand.ans || prev.a === cand.a)) continue; // a little variety back to back
+      it = cand; break;
+    }
+    if (!it) { do { var t2 = ri(rng, 2, cap); it = op === "add" ? makeAS("add", 1, t2 - 1) : makeAS("sub", t2, 1); } while (prev && factKey(prev) === factKey(it)); }
+    if (it.ans === 0) zero = true;
+    used[factKey(it)] = 1; out.push(it);
+  }
+  return out;
 }
 // Answer must be whole digits; leading/trailing spaces ignored.
 function parseAnswer(s) { s = String(s == null ? "" : s).trim(); return /^\d{1,4}$/.test(s) ? parseInt(s, 10) : null; }
 function grade(item, typed) { var v = parseAnswer(typed); return v !== null && v === item.ans; }
 function fmtTime(ms) { ms = Math.max(0, ms || 0); var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
 // One round: questions, answers, timer, review queue. Clock passed in so tests can drive it.
-function Game(tables, mode, rng, max) {
-  this.max = max == null ? 12 : +max;
-  this.tables = Array.isArray(tables) ? normTables(tables, this.max) : normTables([tables], this.max);
-  if (!this.tables.length) throw new Error("need tables");
-  // Keep .table as a number for a single pick (best-time keys stay the same); array when several.
-  this.table = this.tables.length === 1 ? this.tables[0] : this.tables.slice();
+// Times tables: Game(tables, "mul"|"div"|"mixed", rng, 10|12, count).
+// Adding & subtracting: Game(null, "add"|"sub"|"both", rng, 20|30|40, count).
+function Game(tables, mode, rng, max, count) {
   this.mode = mode;
-  this.items = genQuestions(Array.isArray(tables) ? this.tables : tables, mode, rng, this.max);
+  this.count = count == null ? TOTAL : normCount(count);
+  this.family = AS_MODES[mode] ? "as" : "md";
+  if (this.family === "as") {
+    this.cap = normCap(max); this.max = this.cap; this.tables = []; this.table = null;
+    this.items = genAddSub(mode, rng, this.cap, this.count);
+  } else {
+    this.max = max == null ? 12 : +max;
+    this.tables = Array.isArray(tables) ? normTables(tables, this.max) : normTables([tables], this.max);
+    if (!this.tables.length) throw new Error("need tables");
+    // Keep .table as a number for a single pick (best-time keys stay the same); array when several.
+    this.table = this.tables.length === 1 ? this.tables[0] : this.tables.slice();
+    this.items = genQuestions(Array.isArray(tables) ? this.tables : tables, mode, rng, this.max, this.count);
+  }
   this.i = 0; this.results = []; this.t0 = null; this.t1 = null; this.reviewIdx = 0;
 }
 Game.prototype.start = function (now) { if (this.t0 === null) this.t0 = now; };
@@ -348,13 +454,16 @@ Game.prototype.reviewCurrent = function () { return this.wrongList()[this.review
 Game.prototype.reviewNext = function () { if (this.reviewIdx < this.wrongList().length) this.reviewIdx++; return this.reviewCurrent(); };
 Game.prototype.reviewDone = function () { return this.reviewIdx >= this.wrongList().length; };
 // Best times only count perfect rounds, so rushing wrong answers can't set a record.
-// 1-12 keeps the original key so existing best times carry over; 1-10 has its own key.
-function bestKey(table, mode, max) {
+// Times tables, 20 questions: the original keys (1-12 plain, 1-10 "-to10") so existing best times carry over;
+// other lengths add "-q5"/"-q10"/"-q15". Adding & subtracting: mathblast-best-as-<mode>-to<cap>-q<count>.
+function bestKey(table, mode, max, count) {
+  count = count == null ? TOTAL : +count;
+  if (AS_MODES[mode]) return "mathblast-best-as-" + mode + "-to" + normCap(max) + "-q" + count;
   var id = Array.isArray(table) ? normTables(table, max == null ? 12 : max).join("+") : String(table);
-  return "mathblast-best-" + id + "-" + mode + (+max === 10 ? "-to10" : "");
+  return "mathblast-best-" + id + "-" + mode + (+max === 10 ? "-to10" : "") + (count === TOTAL ? "" : "-q" + count);
 }
-function isNewBest(prevMs, ms, right) { return right === TOTAL && (prevMs == null || !(prevMs > 0) || ms < prevMs); }
-var core = { TOTAL: TOTAL, MODES: MODES, RANGES: RANGES, normRange: normRange, normTables: normTables, genQuestions: genQuestions, parseAnswer: parseAnswer, grade: grade, fmtTime: fmtTime, Game: Game, bestKey: bestKey, isNewBest: isNewBest };
+function isNewBest(prevMs, ms, right, total) { total = total == null ? TOTAL : total; return right === total && (prevMs == null || !(prevMs > 0) || ms < prevMs); }
+var core = { TOTAL: TOTAL, COUNTS: COUNTS, DEFAULT_COUNT: DEFAULT_COUNT, CAPS: CAPS, DEFAULT_CAP: DEFAULT_CAP, MODES: MODES, AS_MODES: AS_MODES, RANGES: RANGES, normRange: normRange, normCount: normCount, normCap: normCap, normTables: normTables, makeItem: makeItem, makeAS: makeAS, factKey: factKey, genQuestions: genQuestions, genAddSub: genAddSub, parseAnswer: parseAnswer, grade: grade, fmtTime: fmtTime, Game: Game, bestKey: bestKey, isNewBest: isNewBest };
 /*CORE-END*/
 var $ = function(id){ return document.getElementById(id); };
 var reduceMQ = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -493,10 +602,18 @@ var MINI = (function(){
 
 /* ---------- game ---------- */
 var RIGHT_MS = 420, WRONG_MS = 600; // quick flash, then the next question
-var setup = { tables: [], table: null, mode: "mixed", max: 12 };
+// fam: "md" = times tables (x /), "as" = adding & subtracting. mode: mul/div/mixed for md; asMode: add/sub/both.
+var setup = { fam: "md", tables: [], table: null, mode: "mixed", asMode: "both", max: 12, cap: DEFAULT_CAP, count: DEFAULT_COUNT };
 setup.max = normRange(store("mathblast-range"));
+setup.cap = normCap(store("mathblast-cap"));
+setup.count = normCount(store("mathblast-count"));
+setup.fam = store("mathblast-fam") === "as" ? "as" : "md";
 var lastM = store("mathblast-mode");
 if (lastM && MODES[lastM]) setup.mode = lastM;
+var lastAS = store("mathblast-asmode");
+if (lastAS && AS_MODES[lastAS]) setup.asMode = lastAS;
+function asOps(m){ return m === "both" ? ["add", "sub"] : [m]; }
+function mdOps(m){ return m === "mixed" ? ["mul", "div"] : [m]; }
 (function loadTables(){
   var raw = store("mathblast-tables"), list = [];
   if (raw) raw.split(",").forEach(function(x){ var n = parseInt(x, 10); if (n >= 1 && n <= 12) list.push(n); });
@@ -515,6 +632,7 @@ function saveTables(){
   else try { localStorage.removeItem("mathblast-table"); } catch (e) {}
 }
 function startLabel(){
+  if (setup.fam === "as") return setup.asMode === "add" ? "Start adding!" : setup.asMode === "sub" ? "Start subtracting!" : "Start adding & subtracting!";
   var ts = setup.tables;
   if (!ts.length) return "Pick some tables";
   if (ts.length === 1) return "Start the " + ts[0] + "s!";
@@ -538,8 +656,13 @@ function paintSetup(){
     b.disabled = n > setup.max;
   });
   Array.prototype.forEach.call($("ranges").children, function(b){ b.setAttribute("aria-pressed", +b.dataset.range === setup.max ? "true" : "false"); });
-  Array.prototype.forEach.call($("modes").children, function(b){ b.setAttribute("aria-pressed", b.dataset.mode === setup.mode ? "true" : "false"); });
-  var s = $("bStart"); s.disabled = !setup.tables.length; s.textContent = startLabel();
+  Array.prototype.forEach.call($("modes").children, function(b){ b.setAttribute("aria-pressed", mdOps(setup.mode).indexOf(b.dataset.op) >= 0 ? "true" : "false"); });
+  Array.prototype.forEach.call($("asModes").children, function(b){ b.setAttribute("aria-pressed", asOps(setup.asMode).indexOf(b.dataset.op) >= 0 ? "true" : "false"); });
+  Array.prototype.forEach.call($("fams").children, function(b){ b.setAttribute("aria-pressed", b.dataset.fam === setup.fam ? "true" : "false"); });
+  Array.prototype.forEach.call($("caps").children, function(b){ b.setAttribute("aria-pressed", +b.dataset.cap === setup.cap ? "true" : "false"); });
+  Array.prototype.forEach.call($("counts").children, function(b){ b.setAttribute("aria-pressed", +b.dataset.count === setup.count ? "true" : "false"); });
+  $("mdBox").classList.toggle("hidden", setup.fam !== "md"); $("asBox").classList.toggle("hidden", setup.fam !== "as");
+  var s = $("bStart"); s.disabled = setup.fam === "md" && !setup.tables.length; s.textContent = startLabel();
   $("bAll").disabled = setup.tables.length === setup.max;
   $("bNone").disabled = !setup.tables.length;
 }
@@ -552,7 +675,18 @@ tables.addEventListener("click", function(e){
 });
 $("bAll").addEventListener("click", function(){ setup.tables = range(1, setup.max); saveTables(); paintSetup(); });
 $("bNone").addEventListener("click", function(){ setup.tables = []; saveTables(); paintSetup(); });
-$("modes").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.mode = b.dataset.mode; paintSetup(); });
+// x and / (or + and -) are toggles: tap to turn one on or off; one always stays on.
+function toggleOps(cur, op, a, b, both){
+  var on = { }; on[a] = cur === a || cur === both; on[b] = cur === b || cur === both;
+  if (on[op] && !(on[a] && on[b])) return cur; // last one on stays on
+  on[op] = !on[op];
+  return on[a] && on[b] ? both : (on[a] ? a : b);
+}
+$("modes").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.mode = toggleOps(setup.mode, b.dataset.op, "mul", "div", "mixed"); store("mathblast-mode", setup.mode); paintSetup(); });
+$("asModes").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.asMode = toggleOps(setup.asMode, b.dataset.op, "add", "sub", "both"); store("mathblast-asmode", setup.asMode); paintSetup(); });
+$("fams").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.fam = b.dataset.fam; store("mathblast-fam", setup.fam); paintSetup(); });
+$("caps").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.cap = normCap(b.dataset.cap); store("mathblast-cap", String(setup.cap)); paintSetup(); });
+$("counts").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.count = normCount(b.dataset.count); store("mathblast-count", String(setup.count)); paintSetup(); });
 // 1-10 turns off the 11s and 12s and drops them from the current selection.
 $("ranges").addEventListener("click", function(e){
   var b = e.target.closest(".mbtn"); if (!b) return;
@@ -562,14 +696,20 @@ $("ranges").addEventListener("click", function(e){
 });
 paintSetup();
 function show(id){ ["sSetup","sPlay","sSum","sReview","sEnd"].forEach(function(s){ $(s).classList.toggle("hidden", s !== id); }); $("bHome").classList.toggle("hidden", id === "sSetup"); document.querySelector("header").classList.toggle("withhome", id !== "sSetup"); window.scrollTo(0, 0); }
-function what(){ return tablesPhrase(G && G.tables ? G.tables : setup.tables, G ? G.max : setup.max) + " \u00b7 " + MODES[setup.mode]; }
+function what(){
+  var fam = G ? G.family : setup.fam;
+  if (fam === "as") return AS_MODES[G ? G.mode : setup.asMode] + " \u00b7 Up to " + (G ? G.cap : setup.cap);
+  return tablesPhrase(G && G.tables ? G.tables : setup.tables, G ? G.max : setup.max) + " \u00b7 " + MODES[G ? G.mode : setup.mode];
+}
 function setTimer(on){ $("timer").classList.toggle("hidden", !on); }
 function paintTime(){ if (G) $("tval").textContent = fmtTime(G.elapsed(Date.now())); }
 function startGame(){
-  if (!setup.tables.length) return;
+  if (setup.fam === "md" && !setup.tables.length) return;
   SND.unlock(); FX.skip();
-  saveTables(); store("mathblast-mode", setup.mode); store("mathblast-range", String(setup.max));
-  G = new Game(setup.tables.slice(), setup.mode, null, setup.max); lock = false;
+  store("mathblast-fam", setup.fam); store("mathblast-count", String(setup.count));
+  if (setup.fam === "as") { store("mathblast-asmode", setup.asMode); store("mathblast-cap", String(setup.cap)); G = new Game(null, setup.asMode, null, setup.cap, setup.count); }
+  else { saveTables(); store("mathblast-mode", setup.mode); store("mathblast-range", String(setup.max)); G = new Game(setup.tables.slice(), setup.mode, null, setup.max, setup.count); }
+  lock = false;
   $("hsub").textContent = what(); clearTimeout(nextT);
   show("sPlay"); setTimer(true);
   G.start(Date.now()); paintTime(); clearInterval(tick); tick = setInterval(paintTime, 250);
@@ -608,14 +748,14 @@ function submit(){
 function finish(){
   phase = "summary"; setTimer(true);
   var ms = G.elapsed(Date.now()), right = G.right(), wrong = G.items.length - right;
-  var key = bestKey(G.table, G.mode, G.max), prev = parseInt(store(key), 10); prev = prev > 0 ? prev : null;
-  var nb = isNewBest(prev, ms, right); if (nb) store(key, String(ms));
+  var key = bestKey(G.table, G.mode, G.max, G.items.length), prev = parseInt(store(key), 10); prev = prev > 0 ? prev : null;
+  var nb = isNewBest(prev, ms, right, G.items.length); if (nb) store(key, String(ms));
   endInfo = { ms: ms, right: right, wrong: wrong, newBest: nb, best: nb ? ms : prev };
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   if (wrong === 0) { endScreen(); return; }
   $("sumTime").textContent = fmtTime(ms);
   $("sumRight").textContent = right + " right"; $("sumWrong").textContent = wrong + " wrong";
-  $("sumPerfect").classList.add("hidden");
+  $("sumPerfect").classList.add("hidden"); $("sumOutOf").textContent = "out of " + G.items.length;
   show("sSum"); $("bReview").focus();
 }
 function startReview(){ phase = "review"; G.reviewIdx = 0; show("sReview"); paintReview(); $("bRvNext").focus(); }
@@ -630,16 +770,18 @@ function paintReview(){
 function reviewNext(){ if (phase !== "review") return; G.reviewNext(); if (G.reviewDone()) endScreen(); else { paintReview(); $("bRvNext").focus(); } }
 function endScreen(){
   phase = "end"; var e = endInfo, perfect = e.wrong === 0;
-  $("endTitle").textContent = perfect ? "Perfect 20/20!" : "All done!";
-  $("endWhat").textContent = what() + " \u00b7 Facts " + RANGES[G.max];
+  var n = G.items.length, nn = n + "/" + n, lvl = G.family === "as" ? "Up to " + G.cap : RANGES[G.max];
+  $("endTitle").textContent = perfect ? "Perfect " + nn + "!" : "All done!";
+  $("endWhat").textContent = what() + (G.family === "as" ? "" : " \u00b7 Facts " + RANGES[G.max]) + " \u00b7 " + n + " questions";
+  $("endOutOf").textContent = "out of " + n;
   $("endTime").textContent = fmtTime(e.ms);
   $("endRight").textContent = e.right + " right"; $("endWrong").textContent = e.wrong + " wrong"; $("endWrong").classList.toggle("hidden", perfect);
   $("endNewBest").classList.toggle("hidden", !e.newBest);
-  $("endBest").textContent = e.newBest ? "" : (e.best ? "Best time for " + RANGES[G.max] + " (20/20): " + fmtTime(e.best) : "Get 20/20 to set a best time for " + RANGES[G.max] + "!");
+  $("endBest").textContent = e.newBest ? "" : (e.best ? "Best time for " + lvl + " (" + nn + "): " + fmtTime(e.best) : "Get " + nn + " to set a best time for " + lvl + "!");
   show("sEnd"); $("bAgain").focus();
   if (perfect) FX.play({ big: true }, function(){});
 }
-function changeTable(){ FX.skip(); clearInterval(tick); G = null; phase = "setup"; setTimer(false); $("hsub").textContent = "Times tables"; paintSetup(); show("sSetup"); }
+function changeTable(){ FX.skip(); clearInterval(tick); G = null; phase = "setup"; setTimer(false); $("hsub").textContent = "Math facts"; paintSetup(); show("sSetup"); }
 /* ---------- Home (back to this game's setup screen) + All Turk's Puzzles link ---------- */
 var leaveTo = null;
 function midQuiz(){ return phase === "play"; }
@@ -653,7 +795,7 @@ function goHome(){
   var a = $("ans"); a.value = ""; a.classList.remove("good", "bad"); $("playCard").classList.remove("wiggle"); $("eq").classList.remove("right", "wrong", "pop");
   $("barFill").style.width = "0%";
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  G = null; phase = "setup"; endInfo = null; setTimer(false); $("tval").textContent = "0:00"; $("hsub").textContent = "Times tables"; paintSetup(); show("sSetup");
+  G = null; phase = "setup"; endInfo = null; setTimer(false); $("tval").textContent = "0:00"; $("hsub").textContent = "Math facts"; paintSetup(); show("sSetup");
 }
 $("bHome").addEventListener("click", function(){ askLeave(goHome); });
 $("bStay").addEventListener("click", stay);
