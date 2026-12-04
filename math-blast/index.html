@@ -51,13 +51,14 @@ h2{font-size:19px;font-weight:900;color:var(--blue);margin:16px 0 10px}
 .mbtn b{display:block;font-size:26px}
 .mbtn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue2)}
 .ranges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.ops,.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.ops .mbtn b{font-size:34px;line-height:1}
-.counts .mbtn{font-size:26px;padding:12px 2px}
-.table-actions.quick{grid-template-columns:repeat(3,1fr)}
+.fams{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fams .mbtn{font-size:18px;padding:14px 6px}.fams .mbtn b{font-size:40px;line-height:1.1}
+.fams .mbtn[aria-pressed="true"]{background:var(--red);border-color:var(--red);box-shadow:0 4px 0 var(--red2)}
+.subops{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.subops .mbtn b{font-size:32px;line-height:1.1}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.caps .mbtn b{font-size:30px}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.counts .mbtn{font-size:26px;padding:12px 2px}
 .hint2{color:var(--muted);font-weight:800;font-size:14px;margin:-6px 0 8px}
 .tbtn:disabled{opacity:.35;cursor:default;box-shadow:0 4px 0 var(--line);transform:none}
-.mbtn:disabled{opacity:.35;cursor:default}
 .tbtn:focus-visible,.mbtn:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 .btn{display:block;width:100%;border:0;border-radius:999px;font:inherit;font-size:22px;font-weight:900;letter-spacing:.3px;padding:15px;cursor:pointer;color:#fff;background:var(--red);box-shadow:0 5px 0 var(--red2);-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .08s}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red2)}
@@ -125,7 +126,7 @@ h2{font-size:19px;font-weight:900;color:var(--blue);margin:16px 0 10px}
   .hrow{gap:7px}.hrow img{width:32px;height:32px}.htitle{font-size:18px}.hsub{font-size:12px}
   .timer{font-size:15px;padding:5px 9px}.timer svg{width:14px;height:14px}.mute{width:32px;height:32px}.mute svg{width:18px;height:18px}.hright{gap:5px}
   main{padding:12px 12px calc(20px + env(safe-area-inset-bottom))}.card{padding:14px;border-radius:24px}
-  h1{font-size:36px}.tables,.modes,.ranges,.ops,.counts{gap:8px}.ops .mbtn b{font-size:28px}.counts .mbtn{font-size:22px;padding:9px 2px}.tbtn{font-size:22px;padding:9px 0}.mbtn{font-size:14px;padding:8px 2px}.mbtn b{font-size:22px}
+  h1{font-size:36px}.tables,.modes,.ranges,.counts,.caps,.subops{gap:8px}.fams{gap:10px}.fams .mbtn{font-size:16px}.fams .mbtn b{font-size:34px}.counts .mbtn{font-size:22px;padding:9px 2px}.caps .mbtn b{font-size:26px}.tbtn{font-size:22px;padding:9px 0}.mbtn{font-size:14px;padding:8px 2px}.mbtn b{font-size:22px}
   .eq b{font-size:50px}#ans{font-size:30px}#go{padding:0 18px;font-size:21px}.rv-eq{font-size:40px}.big-time{font-size:50px}
 }
 @media (max-height:700px) and (max-width:699px){
@@ -172,31 +173,44 @@ a.brand.dash:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div class="center">
       <div class="starrow" aria-hidden="true"><span class="r">★</span><span class="b">★</span><span class="g">★</span><span class="b">★</span><span class="r">★</span></div>
       <h1>Math Blast</h1>
-      <p class="tag">Add, subtract, multiply &amp; divide</p>
+      <p class="tag">Pick what to practice</p>
     </div>
-    <h2 id="lblMode">What kind?</h2>
-    <p class="hint2">Pick one or more</p>
-    <div class="modes ops" id="modes" role="group" aria-labelledby="lblMode">
-      <button class="mbtn" type="button" data-op="add" aria-pressed="false" aria-label="Addition"><b>+</b>Add</button>
-      <button class="mbtn" type="button" data-op="sub" aria-pressed="false" aria-label="Subtraction"><b>&minus;</b>Subtract</button>
-      <button class="mbtn" type="button" data-op="mul" aria-pressed="true" aria-label="Multiplication"><b>&times;</b>Multiply</button>
-      <button class="mbtn" type="button" data-op="div" aria-pressed="true" aria-label="Division"><b>&divide;</b>Divide</button>
+    <div class="modes fams" id="fams" role="group" aria-label="What to practice">
+      <button class="mbtn" type="button" data-fam="md" aria-pressed="true"><b>&times; &divide;</b>Times tables</button>
+      <button class="mbtn" type="button" data-fam="as" aria-pressed="false"><b>+ &minus;</b>Adding &amp; subtracting</button>
     </div>
-    <div class="table-actions quick" role="group" aria-label="Quick picks">
-      <button type="button" class="abtn" id="bOpsAS" aria-label="Mix addition and subtraction">+ &minus; Mix</button>
-      <button type="button" class="abtn" id="bOpsMD" aria-label="Mix multiplication and division">&times; &divide; Mix</button>
-      <button type="button" class="abtn" id="bOpsAll" aria-label="Mix all four">All 4</button>
+    <div id="mdBox">
+      <h2 id="lblMode">What kind?</h2>
+      <p class="hint2">Pick one or both</p>
+      <div class="modes subops" id="modes" role="group" aria-labelledby="lblMode">
+        <button class="mbtn" type="button" data-op="mul" aria-pressed="true"><b>&times;</b>Multiply</button>
+        <button class="mbtn" type="button" data-op="div" aria-pressed="true"><b>&divide;</b>Divide</button>
+      </div>
+      <h2 id="lblTable">Which tables?</h2>
+      <div class="tables" id="tables" role="group" aria-labelledby="lblTable"></div>
+      <div class="table-actions" role="group" aria-label="Select tables">
+        <button type="button" class="abtn" id="bAll">Select all</button>
+        <button type="button" class="abtn" id="bNone">Deselect all</button>
+      </div>
+      <h2 id="lblRange">Which facts?</h2>
+      <div class="modes ranges" id="ranges" role="group" aria-labelledby="lblRange">
+        <button class="mbtn" type="button" data-range="10" aria-pressed="false"><b>1–10</b>No 11s or 12s</button>
+        <button class="mbtn" type="button" data-range="12" aria-pressed="true"><b>1–12</b>All facts</button>
+      </div>
     </div>
-    <h2 id="lblTable">Which numbers?</h2>
-    <div class="tables" id="tables" role="group" aria-labelledby="lblTable"></div>
-    <div class="table-actions" role="group" aria-label="Select numbers">
-      <button type="button" class="abtn" id="bAll">Select all</button>
-      <button type="button" class="abtn" id="bNone">Deselect all</button>
-    </div>
-    <h2 id="lblRange">Which facts?</h2>
-    <div class="modes ranges" id="ranges" role="group" aria-labelledby="lblRange">
-      <button class="mbtn" type="button" data-range="10" aria-pressed="false"><b>1–10</b>No 11s or 12s</button>
-      <button class="mbtn" type="button" data-range="12" aria-pressed="true"><b>1–12</b>All facts</button>
+    <div id="asBox" class="hidden">
+      <h2 id="lblAsMode">What kind?</h2>
+      <p class="hint2">Pick one or both</p>
+      <div class="modes subops" id="asModes" role="group" aria-labelledby="lblAsMode">
+        <button class="mbtn" type="button" data-op="add" aria-pressed="true"><b>+</b>Add</button>
+        <button class="mbtn" type="button" data-op="sub" aria-pressed="true"><b>&minus;</b>Subtract</button>
+      </div>
+      <h2 id="lblCap">How big are the numbers?</h2>
+      <div class="modes caps" id="caps" role="group" aria-labelledby="lblCap">
+        <button class="mbtn" type="button" data-cap="20" aria-pressed="true" aria-label="Up to 20">Up to<b>20</b></button>
+        <button class="mbtn" type="button" data-cap="30" aria-pressed="false" aria-label="Up to 30">Up to<b>30</b></button>
+        <button class="mbtn" type="button" data-cap="40" aria-pressed="false" aria-label="Up to 40">Up to<b>40</b></button>
+      </div>
     </div>
     <h2 id="lblCount">How many questions?</h2>
     <div class="modes counts" id="counts" role="group" aria-labelledby="lblCount">
@@ -268,50 +282,32 @@ a.brand.dash:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /*CORE-START*/
 var COUNTS = [5, 10, 15, 20];
 var DEFAULT_COUNT = 10;
-var TOTAL = 20; // longest quiz (kept for older callers)
-var OPS = ["add", "sub", "mul", "div"];
-var OP_NAMES = { add: "Addition", sub: "Subtraction", mul: "Multiplication", div: "Division" };
-var OP_SYM = { add: "+", sub: "\u2212", mul: "\u00d7", div: "\u00f7" };
-// Legacy single "mode" values still work: mixed = multiplication + division.
+var TOTAL = 20; // the original quiz length (best-time keys for 20 questions stay as they were)
 var MODES = { mul: "Multiplication", div: "Division", mixed: "Mixed" };
-// Facts range: 12 = every fact up to x12 (the original game), 10 = no 11s or 12s.
-// For + and - the range caps the other number too: 7 + n with n 0..12 (sums up to 24, or 20 for 1-10).
+// Facts range for times tables: 12 = every fact up to x12 (the original game), 10 = no 11s or 12s.
 var RANGES = { 10: "1\u201310", 12: "1\u201312" };
+// Adding & subtracting: every number in the problem and the answer stays between 0 and the cap.
+var CAPS = [20, 30, 40];
+var DEFAULT_CAP = 20;
+var AS_MODES = { add: "Adding", sub: "Subtracting", both: "Adding & subtracting" };
 function normRange(r) { return +r === 10 ? 10 : 12; }
 function normCount(c) { c = +c; return COUNTS.indexOf(c) >= 0 ? c : DEFAULT_COUNT; }
-function normOps(ops) {
-  if (typeof ops === "string") ops = ops === "mixed" ? ["mul", "div"] : ops.split(/[+,]/);
-  if (!Array.isArray(ops)) return [];
-  return OPS.filter(function (o) { return ops.indexOf(o) >= 0; });
-}
-// Stable id for a set of operations. Old ids (mul, div, mixed) are kept so best times carry over.
-function opsKey(ops) {
-  ops = normOps(ops); var k = ops.join("+");
-  return k === "mul+div" ? "mixed" : k;
-}
-function opsLabel(ops) {
-  ops = normOps(ops);
-  if (ops.length === 1) return OP_NAMES[ops[0]];
-  if (ops.length === 4) return "All four";
-  return "Mixed " + ops.map(function (o) { return OP_SYM[o]; }).join(" ");
-}
+function normCap(c) { c = +c; return CAPS.indexOf(c) >= 0 ? c : DEFAULT_CAP; }
 function shuffle(a, rng) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function range(a, b) { var r = []; for (var i = a; i <= b; i++) r.push(i); return r; }
-// The other number in a fact with this table: x and / use 1..max, + and - use 0..max.
-function nRange(op, max) { return op === "add" || op === "sub" ? range(0, max) : range(1, max); }
-// One fact for a table t and number n. Answers are always whole and never negative:
-//   t + n (or n + t), (t + n) - t = n or (t + n) - n = t, t x n (or n x t), (t x n) / t = n.
+function ri(rng, a, b) { return a + Math.floor(rng() * (b - a + 1)); } // whole number a..b
+// ---------- Times tables (x and /) ----------
+// Division is always (table*n) / table = n (whole numbers, table >= 1).
 function makeItem(table, op, n, flip) {
   if (op === "mul") { var a = flip ? n : table, b = flip ? table : n; return { op: "mul", a: a, b: b, n: n, ans: table * n, text: a + " \u00d7 " + b }; }
-  if (op === "add") { var a2 = flip ? n : table, b2 = flip ? table : n; return { op: "add", a: a2, b: b2, n: n, ans: table + n, text: a2 + " + " + b2 }; }
-  if (op === "sub") { var b3 = flip ? n : table; return { op: "sub", a: table + n, b: b3, n: n, ans: table + n - b3, text: (table + n) + " \u2212 " + b3 }; }
   return { op: "div", a: table * n, b: table, n: n, ans: n, text: (table * n) + " \u00f7 " + table };
 }
-// Same fact no matter the order (3 + 7 = 7 + 3, 3 x 7 = 7 x 3).
+// Same fact no matter the order (3 x 7 = 7 x 3, 3 + 7 = 7 + 3).
 function factKey(it) {
   if (it.op === "add" || it.op === "mul") return it.op + Math.min(it.a, it.b) + "_" + Math.max(it.a, it.b);
   return it.op + it.a + "_" + it.b;
 }
+function dupCount(items) { var seen = {}, d = 0; items.forEach(function (it) { var k = factKey(it); if (seen[k]) d++; seen[k] = 1; }); return d; }
 function normTables(tables, max) {
   max = max == null ? 12 : +max;
   if (!Array.isArray(tables)) tables = [tables];
@@ -323,71 +319,120 @@ function normTables(tables, max) {
   out.sort(function (a, b) { return a - b; });
   return out;
 }
-// Balanced list of length n drawn from vals: every value once per round, rounds shuffled.
-function spread(vals, n, rng) {
-  var out = [];
-  while (out.length < n) { var sh = shuffle(vals.slice(), rng); for (var j = 0; j < sh.length && out.length < n; j++) out.push(sh[j]); }
-  return shuffle(out, rng);
+// The n's for a quiz: 20 questions = every n at least once, none more than twice (the original rule);
+// shorter quizzes use different n's.
+function pickNs(max, count, rng) {
+  if (count >= max) return range(1, max).concat(shuffle(range(1, max), rng).slice(0, count - max));
+  return shuffle(range(1, max), rng).slice(0, count);
 }
-// count questions over the chosen tables and operations.
-// Tables and operations are spread evenly; no fact repeats until that table/operation has used up
-// its facts; never the same fact twice in a row, and the hidden number n doesn't repeat back to back when avoidable.
-function genQuestions(tables, ops, rng, max, count) {
+function pickOps(mode, count) { var ops = []; for (var k = 0; k < count; k++) ops.push(mode === "mixed" ? (k < count / 2 ? "mul" : "div") : mode); return ops; }
+// count questions; never the same n back to back. Several tables: each table used about equally
+// (all of them when the quiz is long enough), and repeated facts avoided when possible.
+function genQuestions(tables, mode, rng, max, count) {
   rng = rng || Math.random;
+  if (mode === "add" || mode === "sub" || mode === "both") return genAddSub(mode, rng, max, count);
   max = max == null ? 12 : +max;
-  if (!RANGES[max]) throw new Error("range must be 10 or 12");
-  ops = normOps(ops);
-  if (!ops.length) throw new Error("bad mode");
   count = count == null ? TOTAL : +count;
+  if (!RANGES[max]) throw new Error("range must be 10 or 12");
+  if (!MODES[mode]) throw new Error("bad mode");
   if (!(count >= 1 && count <= 100)) throw new Error("bad count");
-  var list = normTables(Array.isArray(tables) ? tables : [tables], max);
-  if (!list.length) throw new Error(Array.isArray(tables) ? "need tables" : "table must be 1.." + max);
-  var best = null, bestBad = 1e9;
-  for (var tries = 0; tries < 300; tries++) {
-    var ts = spread(list, count, rng), os = spread(ops, count, rng);
-    var bags = {}, used = {}, out = [], bad = 0;
-    for (var m = 0; m < count; m++) {
-      var op = os[m], t = ts[m], bk = op + t;
-      if (!bags[bk] || !bags[bk].length) { bags[bk] = shuffle(nRange(op, max), rng); }
-      var bag = bags[bk], prev = out[m - 1], pick = -1, item = null;
-      // 1st choice: a fact not used yet whose n differs from the last question's n.
-      for (var pass = 0; pass < 3 && pick < 0; pass++) {
-        for (var q = 0; q < bag.length; q++) {
-          var cand = makeItem(t, op, bag[q], rng() < 0.5), key = factKey(cand);
-          if (prev && factKey(prev) === key) continue;
-          if (pass === 0 && (used[key] || (prev && prev.n === cand.n))) continue;
-          if (pass === 1 && used[key]) continue;
-          pick = q; item = cand; break;
-        }
-      }
-      if (pick < 0) { // whole bag only holds the last fact: refill
-        bags[bk] = shuffle(nRange(op, max), rng); bag = bags[bk];
-        for (var q2 = 0; q2 < bag.length; q2++) { var c2 = makeItem(t, op, bag[q2], rng() < 0.5); if (!prev || factKey(prev) !== factKey(c2)) { pick = q2; item = c2; break; } }
-      }
-      if (used[factKey(item)]) bad += 10;
-      if (prev && prev.n === item.n) bad += 1;
-      bag.splice(pick, 1); used[factKey(item)] = 1; out.push(item);
+  var tries, i;
+  if (!Array.isArray(tables)) {
+    var table = Math.floor(+tables);
+    if (!(table >= 1 && table <= max)) throw new Error("table must be 1.." + max);
+    for (tries = 0; tries < 2000; tries++) {
+      var ns = pickNs(max, count, rng), ops = pickOps(mode, count);
+      shuffle(ns, rng); shuffle(ops, rng);
+      var ok = true; for (i = 1; i < count; i++) if (ns[i] === ns[i - 1]) { ok = false; break; }
+      if (!ok) continue;
+      var out = []; for (var m = 0; m < count; m++) out.push(makeItem(table, ops[m], ns[m], rng() < 0.5));
+      return out;
     }
-    if (bad < bestBad) { best = out; bestBad = bad; }
-    if (bad === 0) break;
+    throw new Error("could not generate");
   }
+  var list = normTables(tables, max);
+  if (!list.length) throw new Error("need tables");
+  if (list.length === 1) return genQuestions(list[0], mode, rng, max, count);
+  var best = null, bestD = 1e9;
+  for (tries = 0; tries < 4000; tries++) {
+    var ts = [];
+    while (ts.length < count) {
+      var sh = shuffle(list.slice(), rng);
+      for (var j = 0; j < sh.length && ts.length < count; j++) ts.push(sh[j]);
+    }
+    if (count >= list.length) {
+      var covered = true;
+      for (var c = 0; c < list.length; c++) if (ts.indexOf(list[c]) < 0) { covered = false; break; }
+      if (!covered) continue;
+    }
+    var ns2 = pickNs(max, count, rng), ops2 = pickOps(mode, count);
+    shuffle(ns2, rng); shuffle(ops2, rng);
+    var ok2 = true; for (i = 1; i < count; i++) if (ns2[i] === ns2[i - 1]) { ok2 = false; break; }
+    if (!ok2) continue;
+    var out2 = []; for (var m2 = 0; m2 < count; m2++) out2.push(makeItem(ts[m2], ops2[m2], ns2[m2], rng() < 0.5));
+    var d = dupCount(out2);
+    if (d < bestD) { best = out2; bestD = d; }
+    if (d === 0 || tries > 200) break;
+  }
+  if (!best) throw new Error("could not generate");
   return best;
+}
+// ---------- Adding & subtracting ----------
+// Addition: a + b, both at least 1, sum <= cap. Subtraction: a - b, 1 <= b <= a <= cap.
+// The total (or starting number) is picked evenly first, so small and big facts both show up.
+// An answer of 0 (like 5 - 5) is allowed at most once per quiz and is rare.
+function makeAS(op, a, b) {
+  if (op === "add") return { op: "add", a: a, b: b, n: b, ans: a + b, text: a + " + " + b };
+  return { op: "sub", a: a, b: b, n: b, ans: a - b, text: a + " \u2212 " + b };
+}
+function genAddSub(mode, rng, cap, count) {
+  rng = rng || Math.random;
+  cap = +cap; if (CAPS.indexOf(cap) < 0) throw new Error("cap must be 20, 30 or 40");
+  count = count == null ? DEFAULT_COUNT : +count;
+  if (!(count >= 1 && count <= 100)) throw new Error("bad count");
+  if (!AS_MODES[mode]) throw new Error("bad mode");
+  var ops = mode === "both" ? shuffle(pickOps("mixed", count).map(function (o) { return o === "mul" ? "add" : "sub"; }), rng) : pickOps(mode, count).map(function () { return mode; });
+  var used = {}, out = [], zero = false;
+  for (var m = 0; m < count; m++) {
+    var op = ops[m], prev = out[m - 1], it = null;
+    for (var tries = 0; tries < 60; tries++) {
+      var cand;
+      if (op === "add") { var s = ri(rng, 2, cap), a = ri(rng, 1, s - 1); cand = makeAS("add", a, s - a); }
+      else if (!zero && rng() < 1 / 30) { var z = ri(rng, 1, Math.min(cap, 12)); cand = makeAS("sub", z, z); }
+      else { var top = ri(rng, 2, cap); cand = makeAS("sub", top, ri(rng, 1, top - 1)); }
+      var k = factKey(cand);
+      if (used[k]) continue;
+      if (prev && (prev.ans === cand.ans || prev.a === cand.a)) continue; // a little variety back to back
+      it = cand; break;
+    }
+    if (!it) { do { var t2 = ri(rng, 2, cap); it = op === "add" ? makeAS("add", 1, t2 - 1) : makeAS("sub", t2, 1); } while (prev && factKey(prev) === factKey(it)); }
+    if (it.ans === 0) zero = true;
+    used[factKey(it)] = 1; out.push(it);
+  }
+  return out;
 }
 // Answer must be whole digits; leading/trailing spaces ignored.
 function parseAnswer(s) { s = String(s == null ? "" : s).trim(); return /^\d{1,4}$/.test(s) ? parseInt(s, 10) : null; }
 function grade(item, typed) { var v = parseAnswer(typed); return v !== null && v === item.ans; }
 function fmtTime(ms) { ms = Math.max(0, ms || 0); var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
 // One round: questions, answers, timer, review queue. Clock passed in so tests can drive it.
-function Game(tables, ops, rng, max, count) {
-  this.max = max == null ? 12 : +max;
+// Times tables: Game(tables, "mul"|"div"|"mixed", rng, 10|12, count).
+// Adding & subtracting: Game(null, "add"|"sub"|"both", rng, 20|30|40, count).
+function Game(tables, mode, rng, max, count) {
+  this.mode = mode;
   this.count = count == null ? TOTAL : normCount(count);
-  this.tables = Array.isArray(tables) ? normTables(tables, this.max) : normTables([tables], this.max);
-  if (!this.tables.length) throw new Error("need tables");
-  // Keep .table as a number for a single pick (best-time keys stay the same); array when several.
-  this.table = this.tables.length === 1 ? this.tables[0] : this.tables.slice();
-  this.ops = normOps(ops);
-  this.mode = opsKey(this.ops);
-  this.items = genQuestions(this.tables, this.ops, rng, this.max, this.count);
+  this.family = AS_MODES[mode] ? "as" : "md";
+  if (this.family === "as") {
+    this.cap = normCap(max); this.max = this.cap; this.tables = []; this.table = null;
+    this.items = genAddSub(mode, rng, this.cap, this.count);
+  } else {
+    this.max = max == null ? 12 : +max;
+    this.tables = Array.isArray(tables) ? normTables(tables, this.max) : normTables([tables], this.max);
+    if (!this.tables.length) throw new Error("need tables");
+    // Keep .table as a number for a single pick (best-time keys stay the same); array when several.
+    this.table = this.tables.length === 1 ? this.tables[0] : this.tables.slice();
+    this.items = genQuestions(Array.isArray(tables) ? this.tables : tables, mode, rng, this.max, this.count);
+  }
   this.i = 0; this.results = []; this.t0 = null; this.t1 = null; this.reviewIdx = 0;
 }
 Game.prototype.start = function (now) { if (this.t0 === null) this.t0 = now; };
@@ -409,15 +454,16 @@ Game.prototype.reviewCurrent = function () { return this.wrongList()[this.review
 Game.prototype.reviewNext = function () { if (this.reviewIdx < this.wrongList().length) this.reviewIdx++; return this.reviewCurrent(); };
 Game.prototype.reviewDone = function () { return this.reviewIdx >= this.wrongList().length; };
 // Best times only count perfect rounds, so rushing wrong answers can't set a record.
-// 1-12 with 20 questions keeps the original key so existing best times carry over;
-// 1-10 adds "-to10", other quiz lengths add "-q5"/"-q10"/"-q15".
+// Times tables, 20 questions: the original keys (1-12 plain, 1-10 "-to10") so existing best times carry over;
+// other lengths add "-q5"/"-q10"/"-q15". Adding & subtracting: mathblast-best-as-<mode>-to<cap>-q<count>.
 function bestKey(table, mode, max, count) {
-  var id = Array.isArray(table) ? normTables(table, max == null ? 12 : max).join("+") : String(table);
   count = count == null ? TOTAL : +count;
-  return "mathblast-best-" + id + "-" + opsKey(mode) + (+max === 10 ? "-to10" : "") + (count === TOTAL ? "" : "-q" + count);
+  if (AS_MODES[mode]) return "mathblast-best-as-" + mode + "-to" + normCap(max) + "-q" + count;
+  var id = Array.isArray(table) ? normTables(table, max == null ? 12 : max).join("+") : String(table);
+  return "mathblast-best-" + id + "-" + mode + (+max === 10 ? "-to10" : "") + (count === TOTAL ? "" : "-q" + count);
 }
 function isNewBest(prevMs, ms, right, total) { total = total == null ? TOTAL : total; return right === total && (prevMs == null || !(prevMs > 0) || ms < prevMs); }
-var core = { TOTAL: TOTAL, COUNTS: COUNTS, DEFAULT_COUNT: DEFAULT_COUNT, OPS: OPS, OP_NAMES: OP_NAMES, OP_SYM: OP_SYM, MODES: MODES, RANGES: RANGES, normRange: normRange, normCount: normCount, normOps: normOps, opsKey: opsKey, opsLabel: opsLabel, normTables: normTables, makeItem: makeItem, factKey: factKey, genQuestions: genQuestions, parseAnswer: parseAnswer, grade: grade, fmtTime: fmtTime, Game: Game, bestKey: bestKey, isNewBest: isNewBest };
+var core = { TOTAL: TOTAL, COUNTS: COUNTS, DEFAULT_COUNT: DEFAULT_COUNT, CAPS: CAPS, DEFAULT_CAP: DEFAULT_CAP, MODES: MODES, AS_MODES: AS_MODES, RANGES: RANGES, normRange: normRange, normCount: normCount, normCap: normCap, normTables: normTables, makeItem: makeItem, makeAS: makeAS, factKey: factKey, genQuestions: genQuestions, genAddSub: genAddSub, parseAnswer: parseAnswer, grade: grade, fmtTime: fmtTime, Game: Game, bestKey: bestKey, isNewBest: isNewBest };
 /*CORE-END*/
 var $ = function(id){ return document.getElementById(id); };
 var reduceMQ = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -556,14 +602,18 @@ var MINI = (function(){
 
 /* ---------- game ---------- */
 var RIGHT_MS = 420, WRONG_MS = 600; // quick flash, then the next question
-var setup = { tables: [], table: null, ops: ["mul", "div"], max: 12, count: DEFAULT_COUNT };
+// fam: "md" = times tables (x /), "as" = adding & subtracting. mode: mul/div/mixed for md; asMode: add/sub/both.
+var setup = { fam: "md", tables: [], table: null, mode: "mixed", asMode: "both", max: 12, cap: DEFAULT_CAP, count: DEFAULT_COUNT };
 setup.max = normRange(store("mathblast-range"));
+setup.cap = normCap(store("mathblast-cap"));
 setup.count = normCount(store("mathblast-count"));
-(function loadOps(){
-  var raw = store("mathblast-ops"), ops = raw ? normOps(raw) : [];
-  if (!ops.length) { var lastM = store("mathblast-mode"); if (lastM && MODES[lastM]) ops = normOps(lastM); } // carry over the old × / ÷ / mixed pick
-  if (ops.length) setup.ops = ops;
-})();
+setup.fam = store("mathblast-fam") === "as" ? "as" : "md";
+var lastM = store("mathblast-mode");
+if (lastM && MODES[lastM]) setup.mode = lastM;
+var lastAS = store("mathblast-asmode");
+if (lastAS && AS_MODES[lastAS]) setup.asMode = lastAS;
+function asOps(m){ return m === "both" ? ["add", "sub"] : [m]; }
+function mdOps(m){ return m === "mixed" ? ["mul", "div"] : [m]; }
 (function loadTables(){
   var raw = store("mathblast-tables"), list = [];
   if (raw) raw.split(",").forEach(function(x){ var n = parseInt(x, 10); if (n >= 1 && n <= 12) list.push(n); });
@@ -573,7 +623,7 @@ setup.count = normCount(store("mathblast-count"));
 })();
 var G = null, phase = "setup", tick = 0, lock = false, endInfo = null, nextT = 0;
 var tables = $("tables");
-for (var t = 1; t <= 12; t++) { var b = document.createElement("button"); b.type = "button"; b.className = "tbtn"; b.dataset.t = t; b.innerHTML = t + "<small>s</small>"; b.setAttribute("aria-label", t + "s"); tables.appendChild(b); }
+for (var t = 1; t <= 12; t++) { var b = document.createElement("button"); b.type = "button"; b.className = "tbtn"; b.dataset.t = t; b.innerHTML = t + "<small>s</small>"; b.setAttribute("aria-label", t + "s table"); tables.appendChild(b); }
 function syncTableCompat(){ setup.table = setup.tables.length === 1 ? setup.tables[0] : null; }
 function saveTables(){
   syncTableCompat();
@@ -582,12 +632,13 @@ function saveTables(){
   else try { localStorage.removeItem("mathblast-table"); } catch (e) {}
 }
 function startLabel(){
+  if (setup.fam === "as") return setup.asMode === "add" ? "Start adding!" : setup.asMode === "sub" ? "Start subtracting!" : "Start adding & subtracting!";
   var ts = setup.tables;
-  if (!ts.length) return "Pick some numbers";
+  if (!ts.length) return "Pick some tables";
   if (ts.length === 1) return "Start the " + ts[0] + "s!";
-  if (ts.length === setup.max) return "Start all numbers!";
+  if (ts.length === setup.max) return "Start all tables!";
   if (ts.length === 2) return "Start the " + ts[0] + "s & " + ts[1] + "s!";
-  return "Start " + ts.length + " numbers!";
+  return "Start " + ts.length + " tables!";
 }
 function tablesPhrase(ts, max){
   ts = ts || setup.tables; max = max || setup.max;
@@ -595,7 +646,7 @@ function tablesPhrase(ts, max){
   if (ts.length === 1) return ts[0] + "s";
   if (ts.length === max) return "All";
   if (ts.length <= 3) return ts.map(function(n){ return n + "s"; }).join(" + ");
-  return ts.length + " numbers";
+  return ts.length + " tables";
 }
 function paintSetup(){
   syncTableCompat();
@@ -605,11 +656,13 @@ function paintSetup(){
     b.disabled = n > setup.max;
   });
   Array.prototype.forEach.call($("ranges").children, function(b){ b.setAttribute("aria-pressed", +b.dataset.range === setup.max ? "true" : "false"); });
-  Array.prototype.forEach.call($("modes").children, function(b){ b.setAttribute("aria-pressed", setup.ops.indexOf(b.dataset.op) >= 0 ? "true" : "false"); });
+  Array.prototype.forEach.call($("modes").children, function(b){ b.setAttribute("aria-pressed", mdOps(setup.mode).indexOf(b.dataset.op) >= 0 ? "true" : "false"); });
+  Array.prototype.forEach.call($("asModes").children, function(b){ b.setAttribute("aria-pressed", asOps(setup.asMode).indexOf(b.dataset.op) >= 0 ? "true" : "false"); });
+  Array.prototype.forEach.call($("fams").children, function(b){ b.setAttribute("aria-pressed", b.dataset.fam === setup.fam ? "true" : "false"); });
+  Array.prototype.forEach.call($("caps").children, function(b){ b.setAttribute("aria-pressed", +b.dataset.cap === setup.cap ? "true" : "false"); });
   Array.prototype.forEach.call($("counts").children, function(b){ b.setAttribute("aria-pressed", +b.dataset.count === setup.count ? "true" : "false"); });
-  var k = setup.ops.join("+");
-  $("bOpsAS").disabled = k === "add+sub"; $("bOpsMD").disabled = k === "mul+div"; $("bOpsAll").disabled = setup.ops.length === 4;
-  var s = $("bStart"); s.disabled = !setup.tables.length; s.textContent = startLabel();
+  $("mdBox").classList.toggle("hidden", setup.fam !== "md"); $("asBox").classList.toggle("hidden", setup.fam !== "as");
+  var s = $("bStart"); s.disabled = setup.fam === "md" && !setup.tables.length; s.textContent = startLabel();
   $("bAll").disabled = setup.tables.length === setup.max;
   $("bNone").disabled = !setup.tables.length;
 }
@@ -622,21 +675,18 @@ tables.addEventListener("click", function(e){
 });
 $("bAll").addEventListener("click", function(){ setup.tables = range(1, setup.max); saveTables(); paintSetup(); });
 $("bNone").addEventListener("click", function(){ setup.tables = []; saveTables(); paintSetup(); });
-// Operations are toggles: tap to add or remove; at least one always stays on.
-function saveOps(){ store("mathblast-ops", setup.ops.join(",")); }
-$("modes").addEventListener("click", function(e){
-  var b = e.target.closest(".mbtn"); if (!b) return;
-  var op = b.dataset.op, i = setup.ops.indexOf(op);
-  if (i >= 0) { if (setup.ops.length > 1) setup.ops.splice(i, 1); } else setup.ops.push(op);
-  setup.ops = normOps(setup.ops); saveOps(); paintSetup();
-});
-$("bOpsAS").addEventListener("click", function(){ setup.ops = ["add", "sub"]; saveOps(); paintSetup(); });
-$("bOpsMD").addEventListener("click", function(){ setup.ops = ["mul", "div"]; saveOps(); paintSetup(); });
-$("bOpsAll").addEventListener("click", function(){ setup.ops = OPS.slice(); saveOps(); paintSetup(); });
-$("counts").addEventListener("click", function(e){
-  var b = e.target.closest(".mbtn"); if (!b) return;
-  setup.count = normCount(b.dataset.count); store("mathblast-count", String(setup.count)); paintSetup();
-});
+// x and / (or + and -) are toggles: tap to turn one on or off; one always stays on.
+function toggleOps(cur, op, a, b, both){
+  var on = { }; on[a] = cur === a || cur === both; on[b] = cur === b || cur === both;
+  if (on[op] && !(on[a] && on[b])) return cur; // last one on stays on
+  on[op] = !on[op];
+  return on[a] && on[b] ? both : (on[a] ? a : b);
+}
+$("modes").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.mode = toggleOps(setup.mode, b.dataset.op, "mul", "div", "mixed"); store("mathblast-mode", setup.mode); paintSetup(); });
+$("asModes").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.asMode = toggleOps(setup.asMode, b.dataset.op, "add", "sub", "both"); store("mathblast-asmode", setup.asMode); paintSetup(); });
+$("fams").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.fam = b.dataset.fam; store("mathblast-fam", setup.fam); paintSetup(); });
+$("caps").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.cap = normCap(b.dataset.cap); store("mathblast-cap", String(setup.cap)); paintSetup(); });
+$("counts").addEventListener("click", function(e){ var b = e.target.closest(".mbtn"); if (!b) return; setup.count = normCount(b.dataset.count); store("mathblast-count", String(setup.count)); paintSetup(); });
 // 1-10 turns off the 11s and 12s and drops them from the current selection.
 $("ranges").addEventListener("click", function(e){
   var b = e.target.closest(".mbtn"); if (!b) return;
@@ -646,14 +696,20 @@ $("ranges").addEventListener("click", function(e){
 });
 paintSetup();
 function show(id){ ["sSetup","sPlay","sSum","sReview","sEnd"].forEach(function(s){ $(s).classList.toggle("hidden", s !== id); }); $("bHome").classList.toggle("hidden", id === "sSetup"); document.querySelector("header").classList.toggle("withhome", id !== "sSetup"); window.scrollTo(0, 0); }
-function what(){ return tablesPhrase(G && G.tables ? G.tables : setup.tables, G ? G.max : setup.max) + " \u00b7 " + opsLabel(G ? G.ops : setup.ops); }
+function what(){
+  var fam = G ? G.family : setup.fam;
+  if (fam === "as") return AS_MODES[G ? G.mode : setup.asMode] + " \u00b7 Up to " + (G ? G.cap : setup.cap);
+  return tablesPhrase(G && G.tables ? G.tables : setup.tables, G ? G.max : setup.max) + " \u00b7 " + MODES[G ? G.mode : setup.mode];
+}
 function setTimer(on){ $("timer").classList.toggle("hidden", !on); }
 function paintTime(){ if (G) $("tval").textContent = fmtTime(G.elapsed(Date.now())); }
 function startGame(){
-  if (!setup.tables.length) return;
+  if (setup.fam === "md" && !setup.tables.length) return;
   SND.unlock(); FX.skip();
-  saveTables(); saveOps(); store("mathblast-range", String(setup.max)); store("mathblast-count", String(setup.count));
-  G = new Game(setup.tables.slice(), setup.ops.slice(), null, setup.max, setup.count); lock = false;
+  store("mathblast-fam", setup.fam); store("mathblast-count", String(setup.count));
+  if (setup.fam === "as") { store("mathblast-asmode", setup.asMode); store("mathblast-cap", String(setup.cap)); G = new Game(null, setup.asMode, null, setup.cap, setup.count); }
+  else { saveTables(); store("mathblast-mode", setup.mode); store("mathblast-range", String(setup.max)); G = new Game(setup.tables.slice(), setup.mode, null, setup.max, setup.count); }
+  lock = false;
   $("hsub").textContent = what(); clearTimeout(nextT);
   show("sPlay"); setTimer(true);
   G.start(Date.now()); paintTime(); clearInterval(tick); tick = setInterval(paintTime, 250);
@@ -714,14 +770,14 @@ function paintReview(){
 function reviewNext(){ if (phase !== "review") return; G.reviewNext(); if (G.reviewDone()) endScreen(); else { paintReview(); $("bRvNext").focus(); } }
 function endScreen(){
   phase = "end"; var e = endInfo, perfect = e.wrong === 0;
-  var n = G.items.length, nn = n + "/" + n;
+  var n = G.items.length, nn = n + "/" + n, lvl = G.family === "as" ? "Up to " + G.cap : RANGES[G.max];
   $("endTitle").textContent = perfect ? "Perfect " + nn + "!" : "All done!";
-  $("endWhat").textContent = what() + " \u00b7 Facts " + RANGES[G.max] + " \u00b7 " + n + " questions";
+  $("endWhat").textContent = what() + (G.family === "as" ? "" : " \u00b7 Facts " + RANGES[G.max]) + " \u00b7 " + n + " questions";
   $("endOutOf").textContent = "out of " + n;
   $("endTime").textContent = fmtTime(e.ms);
   $("endRight").textContent = e.right + " right"; $("endWrong").textContent = e.wrong + " wrong"; $("endWrong").classList.toggle("hidden", perfect);
   $("endNewBest").classList.toggle("hidden", !e.newBest);
-  $("endBest").textContent = e.newBest ? "" : (e.best ? "Best time for " + RANGES[G.max] + " (" + nn + "): " + fmtTime(e.best) : "Get " + nn + " to set a best time for " + RANGES[G.max] + "!");
+  $("endBest").textContent = e.newBest ? "" : (e.best ? "Best time for " + lvl + " (" + nn + "): " + fmtTime(e.best) : "Get " + nn + " to set a best time for " + lvl + "!");
   show("sEnd"); $("bAgain").focus();
   if (perfect) FX.play({ big: true }, function(){});
 }
