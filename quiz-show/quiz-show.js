@@ -676,6 +676,7 @@ function renderAll() {
   else if (S.role === "host") renderHost();
   else if (S.role === "hostview") renderHostView();
   else if (S.role === "player") renderPlayer();
+  if (S.role === "host" || S.role === "hostview") fitLabels($("#host"));
 }
 function face(i, list) {
   const pl = (list || players())[i] || {};
@@ -770,6 +771,7 @@ function renderShow() {
   ctl.classList.toggle("many", n >= 5);
   if (S.role === "one") ctl.replaceChildren(...controlItems());
   renderCode();
+  fitShowText();
 }
 
 function fillClue(label, c, showQuestion, key) {
@@ -787,13 +789,109 @@ function fillClue(label, c, showQuestion, key) {
   setMedia(c.media || null, c.media ? key : null);
 }
 
+/* Shrink a label until it fits. Words may wrap only at spaces. */
+function shrinkToFit(el, fits, minRatio) {
+  if (!el) return;
+  el.style.fontSize = "";
+  const max = parseFloat(getComputedStyle(el).fontSize);
+  if (!max) return;
+  if (fits()) return;
+  const min = Math.max(8, max * (minRatio == null ? 0.42 : minRatio));
+  let lo = min, hi = max, best = min;
+  for (let i = 0; i < 14; i++) {
+    const mid = (lo + hi) / 2;
+    el.style.fontSize = mid + "px";
+    if (fits()) { best = mid; lo = mid; }
+    else hi = mid;
+    if (hi - lo < 0.4) break;
+  }
+  el.style.fontSize = best + "px";
+}
+function fitLabels(root) {
+  if (!root) return;
+  root.querySelectorAll(".cat, .hcat").forEach((cell) => {
+    const label = cell.querySelector(".catlabel");
+    if (!label || !cell.clientWidth || !cell.clientHeight) return;
+    const roomH = cell.clientHeight - 1;
+    shrinkToFit(label, () => label.scrollWidth <= label.clientWidth + 1 && label.scrollHeight <= roomH);
+  });
+}
+function fitTiles(board) {
+  board.querySelectorAll(".tile:not(.used):not(.empty)").forEach((el) => {
+    if (!el.clientWidth) return;
+    shrinkToFit(el, () => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1, 0.55);
+  });
+}
+function fitsParent(el, box) {
+  if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) return false;
+  const er = el.getBoundingClientRect();
+  const cs = getComputedStyle(box);
+  const br = box.getBoundingClientRect();
+  const top = br.top + parseFloat(cs.paddingTop);
+  const bottom = br.bottom - parseFloat(cs.paddingBottom);
+  const left = br.left + parseFloat(cs.paddingLeft);
+  const right = br.right - parseFloat(cs.paddingRight);
+  return er.top >= top - 1 && er.bottom <= bottom + 1 && er.left >= left - 1 && er.right <= right + 1;
+}
+function fitShowText() {
+  const clue = $("#clue");
+  if (clue && !clue.hidden) {
+    ["#clueHead", "#clueText", "#clueQuestion", "#finalRes", "#buzzCue"].forEach((sel) => {
+      const el = $(sel);
+      if (!el || el.hidden) return;
+      shrinkToFit(el, () => fitsParent(el, clue));
+    });
+  }
+  const banner = $("#banner");
+  if (banner && !banner.hidden) {
+    banner.querySelectorAll(".big-label, .banner-main, .banner-sub, .bonus-word").forEach((el) => {
+      shrinkToFit(el, () => fitsParent(el, banner));
+    });
+  }
+  const bar = $("#controls");
+  if (bar && !bar.hidden) {
+    const buttons = [...bar.querySelectorAll(".c")];
+    buttons.forEach((b) => { b.style.fontSize = ""; b.style.paddingLeft = ""; b.style.paddingRight = ""; });
+    if (bar.scrollWidth > bar.clientWidth + 1 && buttons.length) {
+      const max = Math.max(...buttons.map((b) => parseFloat(getComputedStyle(b).fontSize) || 16));
+      const pad = Math.max(...buttons.map((b) => parseFloat(getComputedStyle(b).paddingLeft) || 0));
+      let lo = 11, hi = max, best = 11, bestPad = 4;
+      const apply = (px, p) => buttons.forEach((b) => {
+        b.style.fontSize = px + "px";
+        b.style.paddingLeft = p + "px";
+        b.style.paddingRight = p + "px";
+      });
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) / 2;
+        const p = Math.max(4, pad * (mid / max));
+        apply(mid, p);
+        if (bar.scrollWidth <= bar.clientWidth + 1) { best = mid; bestPad = p; lo = mid; }
+        else hi = mid;
+        if (hi - lo < 0.4) break;
+      }
+      apply(best, bestPad);
+    }
+  }
+}
+let fitFrame = 0;
+window.addEventListener("resize", () => {
+  cancelAnimationFrame(fitFrame);
+  fitFrame = requestAnimationFrame(() => {
+    fitLabels($("#board"));
+    fitTiles($("#board"));
+    fitLabels($("#host"));
+    fitShowText();
+  });
+});
+
 function drawBoard(board) {
   const p = S.play, R = S.game.rounds[p.round];
   const rows = Math.max(...R.cats.map((c) => c.clues.length));
   board.style.gridTemplateColumns = `repeat(${R.cats.length}, minmax(0, 1fr))`;
   board.style.gridTemplateRows = `1.15fr repeat(${rows}, 1fr)`;
   const cells = [];
-  R.cats.forEach((cat, ci) => cells.push(h("div", { class: `cat col${ci % 6}`, style: `grid-column:${ci + 1};grid-row:1`, text: cat.name })));
+  R.cats.forEach((cat, ci) => cells.push(h("div", { class: `cat col${ci % 6}`, style: `grid-column:${ci + 1};grid-row:1` },
+    h("span", { class: "catlabel", text: cat.name }))));
   R.cats.forEach((cat, ci) => {
     for (let r = 0; r < rows; r++) {
       const c = cat.clues[r];
@@ -805,6 +903,8 @@ function drawBoard(board) {
     }
   });
   board.replaceChildren(...cells);
+  fitLabels(board);
+  fitTiles(board);
 }
 
 function hotPlayer() {          // the player answering now: the bonus player, or the first to buzz
@@ -1028,7 +1128,7 @@ function renderHost() {
     const R = S.game.rounds[p.round];
     const rows = Math.max(...R.cats.map((c) => c.clues.length));
     const grid = h("div", { class: "hboard", style: `grid-template-columns:repeat(${R.cats.length},minmax(0,1fr))` });
-    R.cats.forEach((cat) => grid.append(h("div", { class: "hcat", text: cat.name })));
+    R.cats.forEach((cat) => grid.append(h("div", { class: "hcat" }, h("span", { class: "catlabel", text: cat.name }))));
     for (let r = 0; r < rows; r++) R.cats.forEach((cat) => {
       const c = cat.clues[r];
       if (!c) { grid.append(h("div")); return; }
@@ -1166,7 +1266,7 @@ function renderHostView() {
     const R = g.rounds[hv.round];
     const rows = Math.max(...R.cats.map((x) => x.clues.length));
     const grid = h("div", { class: "hboard", style: `grid-template-columns:repeat(${R.cats.length},minmax(0,1fr))` });
-    R.cats.forEach((cat) => grid.append(h("div", { class: "hcat", text: cat.name })));
+    R.cats.forEach((cat) => grid.append(h("div", { class: "hcat" }, h("span", { class: "catlabel", text: cat.name }))));
     for (let r = 0; r < rows; r++) R.cats.forEach((cat) => {
       const x = cat.clues[r];
       if (!x) { grid.append(h("div")); return; }

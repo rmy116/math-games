@@ -94,7 +94,8 @@ details summary { cursor: pointer; font-weight: 600; }
           padding: 0 1.8vw 0 .7vw; min-width: 17vw; border: .45vh solid transparent;
           box-shadow: 0 .5vh 0 rgba(22, 58, 145, .18); color: var(--ink); }
 .player .face { width: 11.5vh; height: 11.5vh; font-size: 5.5vh; }
-.player .nm { font-size: 3.8vh; line-height: 1.1; font-weight: 600; white-space: nowrap; }
+.player > div { min-width: 0; }
+.player .nm { font-size: 3.8vh; line-height: 1.1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .player .pts { font-size: 5.4vh; font-weight: 900; color: var(--points); line-height: 1.05; }
 .player .pts.neg { color: #ff8a8a; }
 .player.hot { border-color: var(--gold); }
@@ -113,9 +114,12 @@ details summary { cursor: pointer; font-weight: 600; }
 #controls.many .judge .c { padding: 0 .9vw; font-size: 3.2vh; }
 #stage { flex: 1; position: relative; margin-top: 1.4vh; min-height: 0; }
 #board { position: absolute; inset: 0; display: grid; gap: .9vh; }
-.cat { background: var(--cat); color: #fff; display: grid; place-items: center; text-align: center; font-weight: 900;
-       text-transform: uppercase; font-size: 3.1vh; line-height: 1.05; padding: .4vh .4vw; border-radius: 1vh;
-       overflow: hidden; word-break: break-word; }
+.cat { background: var(--cat); color: #fff; display: flex; align-items: center; justify-content: center;
+       text-align: center; font-weight: 900; text-transform: uppercase; font-size: 3.1vh; line-height: 1.05;
+       padding: .35vh .4vw; border-radius: 1vh; overflow: hidden; min-width: 0; min-height: 0;
+       word-break: normal; overflow-wrap: normal; hyphens: none; }
+.catlabel { display: block; width: 100%; text-align: center; line-height: 1.05;
+            word-break: normal; overflow-wrap: normal; hyphens: none; }
 .tile { background: var(--tile); border: 0; border-radius: 1.4vh; font-size: 6.4vh; font-weight: 900;
         color: var(--gold); display: grid; place-items: center; padding: 0;
         box-shadow: inset 0 -.7vh 0 rgba(0, 0, 0, .18); text-shadow: 0 .35vh 0 rgba(0, 0, 0, .18); }
@@ -125,8 +129,9 @@ details summary { cursor: pointer; font-weight: 600; }
 #clue, #banner { position: absolute; inset: 0; border-radius: 1.6vh; display: flex; flex-direction: column;
                  align-items: center; justify-content: center; text-align: center; padding: 1.6vh 3vw; color: #fff;
                  background: linear-gradient(180deg, var(--clue1), var(--clue2));
-                 box-shadow: inset 0 -.9vh 0 rgba(0, 0, 0, .18); }
-#clueHead { font-size: 3.3vh; font-weight: 800; color: var(--gold); text-transform: uppercase; flex: none; }
+                 box-shadow: inset 0 -.9vh 0 rgba(0, 0, 0, .18); overflow: hidden; }
+#clueHead { font-size: 3.3vh; font-weight: 800; color: var(--gold); text-transform: uppercase; flex: none;
+            max-width: 100%; word-break: normal; overflow-wrap: normal; hyphens: none; }
 #clueMedia { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center;
              position: relative; margin: 1vh 0; }
 #clueMedia:not(.on) { display: none; }
@@ -135,11 +140,13 @@ details summary { cursor: pointer; font-weight: 600; }
 #mediaMissing { font-size: 3vh; color: #ffcc66; }
 #soundBtn { position: absolute; bottom: 2vh; left: 50%; transform: translateX(-50%); font-size: 4vh;
             padding: 1.5vh 3vw; border-radius: 2vh; border: 0; background: var(--gold); color: #1b1b1b; font-weight: 800; }
-#clueText { font-weight: 700; line-height: 1.2; flex: none; max-width: 92vw; }
+#clueText { font-weight: 700; line-height: 1.2; flex: none; max-width: 100%;
+           word-break: normal; overflow-wrap: normal; hyphens: none; }
 #clueText.s { font-size: 9.5vh; } #clueText.m { font-size: 7.6vh; } #clueText.l { font-size: 6vh; } #clueText.xl { font-size: 4.6vh; }
 #clue.withmedia #clueText { font-size: 4.6vh; }
 #clueQuestion { margin-top: 1.4vh; background: var(--gold); color: #1b1b1b; font-weight: 800; font-size: 5vh;
-                padding: .8vh 2.4vw; border-radius: 1.4vh; flex: none; }
+                padding: .8vh 2.4vw; border-radius: 1.4vh; flex: none; max-width: 100%;
+                word-break: normal; overflow-wrap: normal; hyphens: none; }
 #clue.withmedia #clueQuestion { font-size: 4vh; }
 .timer { position: relative; width: 60%; height: 3.4vh; margin-top: 1.4vh; background: rgba(0,0,0,.35);
          border-radius: 2vh; overflow: hidden; flex: none; }
@@ -147,12 +154,15 @@ details summary { cursor: pointer; font-weight: 600; }
 .timer b { position: relative; display: block; text-align: center; font-size: 2.6vh; line-height: 3.4vh; color: #1b1b1b; }
 .timer.up i { background: var(--bad); width: 100% !important; }
 .timer.up b { color: #fff; }
-.big-label { font-size: 5vh; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: .3vw; }
+.big-label { font-size: 5vh; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: .3vw;
+             max-width: 100%; word-break: normal; overflow-wrap: normal; hyphens: none; }
 .bonus-word { font-size: 16vh; font-weight: 900; color: var(--gold); text-transform: uppercase; line-height: 1;
               text-shadow: 0 .6vh 0 rgba(0,0,0,.35); animation: pop .5s ease-out; }
 @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.banner-main { font-size: 8vh; font-weight: 800; margin: 1vh 0; line-height: 1.1; }
-.banner-sub { font-size: 4vh; color: #d9e6e8; margin-top: 1vh; }
+.banner-main { font-size: 8vh; font-weight: 800; margin: 1vh 0; line-height: 1.1; max-width: 100%;
+               word-break: normal; overflow-wrap: normal; hyphens: none; }
+.banner-sub { font-size: 4vh; color: #d9e6e8; margin-top: 1vh; max-width: 100%;
+              word-break: normal; overflow-wrap: normal; hyphens: none; }
 .ranks { display: flex; gap: 3vw; margin-top: 3vh; align-items: flex-end; }
 .rank { display: flex; flex-direction: column; align-items: center; gap: 1vh; font-size: 4vh; font-weight: 700; }
 .rank .face { width: 18vh; height: 18vh; font-size: 8vh; }
@@ -201,8 +211,8 @@ details summary { cursor: pointer; font-weight: 600; }
 #host .hscore.hot { border-color: var(--gold); }
 #host .hboard { display: grid; gap: 4px; margin: 12px 0; }
 #host .hcat { font-size: 11px; font-weight: 700; text-transform: uppercase; text-align: center; background: var(--cat);
-              border-radius: 6px; padding: 4px 2px; overflow: hidden; display: grid; place-items: center; min-height: 34px;
-              word-break: break-word; }
+              border-radius: 6px; padding: 4px 2px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+              min-height: 34px; min-width: 0; word-break: normal; overflow-wrap: normal; hyphens: none; }
 #host .htile { background: var(--tile); color: var(--gold); border: 0; border-radius: 6px; font-weight: 800;
                font-size: 16px; padding: 12px 0; position: relative; }
 #host .htile.used { background: var(--used); color: var(--muted); }
@@ -225,11 +235,13 @@ details summary { cursor: pointer; font-weight: 600; }
 
 /* ---------------------------------------------------------------- buzzers */
 .player .phone { font-size: 2.6vh; }
-#buzzCue { margin-top: 1.2vh; font-size: 4.6vh; font-weight: 800; padding: .5vh 2.4vw; border-radius: 1.4vh; flex: none; }
+#buzzCue { margin-top: 1.2vh; font-size: 4.6vh; font-weight: 800; padding: .5vh 2.4vw; border-radius: 1.4vh; flex: none;
+           max-width: 100%; word-break: normal; overflow-wrap: normal; hyphens: none; }
 #buzzCue.open { background: var(--bad); color: #fff; animation: pulse 1s ease-in-out infinite; }
 #buzzCue.win { background: var(--gold); color: #1b1b1b; animation: pop .4s ease-out; }
 @keyframes pulse { 50% { transform: scale(1.06); } }
-#finalRes { margin-top: 1vh; font-size: 3.4vh; font-weight: 600; flex: none; }
+#finalRes { margin-top: 1vh; font-size: 3.4vh; font-weight: 600; flex: none; max-width: 100%;
+            word-break: normal; overflow-wrap: normal; hyphens: none; }
 #finalRes .ok { color: #8fe0a6; } #finalRes .err { color: #ff8a8a; }
 .said { font-style: italic; color: #ffe9a8; white-space: nowrap; max-width: 30vw; overflow: hidden; text-overflow: ellipsis; }
 #host .me { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
