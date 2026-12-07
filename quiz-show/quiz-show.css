@@ -91,13 +91,14 @@ details summary { cursor: pointer; font-weight: 600; }
         padding: 1.4vh max(1.4vw, env(safe-area-inset-right)) 1.4vh max(1.4vw, env(safe-area-inset-left)); }
 #scores { display: flex; align-items: center; gap: 1vw; justify-content: center; height: 15vh; flex: none;
           min-width: 0; margin-left: 13vw; margin-right: 22vw; }
-.player { display: flex; align-items: center; gap: 1vw; background: var(--panel); border-radius: 2vh;
-          padding: 0 1.2vw 0 .5vw; flex: 1 1 0; min-width: 0; max-width: 340px; border: .45vh solid transparent;
+.player { display: flex; align-items: center; gap: .4vw; background: var(--panel); border-radius: 2vh;
+          padding: .4vh .55vw .4vh .35vw; flex: 1 1 0; min-width: 0; max-width: 360px; border: .45vh solid transparent;
           box-shadow: 0 .5vh 0 rgba(22, 58, 145, .18); color: var(--ink); }
-.player .face { width: min(11.5vh, 42%); height: auto; aspect-ratio: 1; font-size: 5.5vh; }
-.player > div { min-width: 0; }
-.player .nm { font-size: 3.8vh; line-height: 1.1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.player .pts { font-size: 5.4vh; font-weight: 900; color: var(--points); line-height: 1.05; }
+.player .face { width: min(7.2vh, 30%); height: auto; aspect-ratio: 1; font-size: 3.4vh; flex: none; }
+.player .who { flex: 1 1 auto; min-width: 0; }
+.player .nm { display: block; width: 100%; max-width: none; font-size: 3.1vh; line-height: 1.05; font-weight: 800;
+              white-space: nowrap; overflow: hidden; text-overflow: clip; word-break: normal; overflow-wrap: normal; hyphens: none; }
+.player .pts { font-size: 4.2vh; font-weight: 900; color: var(--points); line-height: 1.05; max-width: 100%; overflow: hidden; }
 .player .pts.neg { color: #ff8a8a; }
 .player.hot { border-color: var(--gold); }
 .player.right { border-color: var(--go); }
@@ -105,10 +106,10 @@ details summary { cursor: pointer; font-weight: 600; }
 .player.out { opacity: .45; }
 /* 5 players: smaller score boxes, still inside the gutters left for the code and the Home/menu buttons */
 #scores.many { gap: .5vw; justify-content: center; }
-#scores.many .player { max-width: none; padding: 0 .6vw 0 .35vw; gap: .5vw; }
-#scores.many .player .face { width: min(9.5vh, 36%); height: auto; aspect-ratio: 1; font-size: 4.6vh; }
-#scores.many .player .nm { font-size: 3.2vh; max-width: 10vw; overflow: hidden; text-overflow: ellipsis; }
-#scores.many .player .pts { font-size: 4.6vh; }
+#scores.many .player { max-width: none; padding: .3vh .4vw .3vh .25vw; gap: .35vw; }
+#scores.many .player .face { width: min(6.2vh, 28%); font-size: 2.8vh; }
+#scores.many .player .nm { font-size: 2.7vh; max-width: none; }
+#scores.many .player .pts { font-size: 3.4vh; }
 #controls.many { gap: .5vw; }
 #controls.many .c { font-size: 3vh; padding: 0 1.1vw; }
 #controls.many .judge { padding: 0 .4vw; gap: .3em; font-size: 3vh; }

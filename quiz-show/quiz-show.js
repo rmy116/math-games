@@ -700,7 +700,7 @@ function renderShow() {
   $("#scores").replaceChildren(...range(n).map((i) => {
     const out = p.round === "final" && p.final && !p.final.players.includes(i);
     return h("div", { class: `player${hot === i ? " hot" : ""}${judged[i] ? " " + judged[i] : ""}${out ? " out" : ""}` },
-      face(i), h("div", {}, h("div", { class: "nm" }, pname(i), phones(i) ? h("span", { class: "phone", text: phones(i) }) : null),
+      face(i), h("div", { class: "who" }, h("div", { class: "nm" }, pname(i), phones(i) ? h("span", { class: "phone", text: phones(i) }) : null),
         h("div", { class: "pts" + (p.scores[i] < 0 ? " neg" : ""), text: fmt(p.scores[i]) })));
   }));
   const cue = $("#buzzCue"), fres = $("#finalRes");
@@ -895,8 +895,50 @@ function fitScoreRow() {
   }
   scores.style.marginLeft = left + "px";
   scores.style.marginRight = right + "px";
-  scores.querySelectorAll(".nm, .pts").forEach((el) => {
-    shrinkToFit(el, () => el.scrollWidth <= el.clientWidth, 0.45);
+  fitPlayerNames();
+}
+/* One line if it fits at a readable size. Otherwise two lines. Ellipsis only if two lines still overflow. */
+function fitPlayerNames() {
+  document.querySelectorAll("#scores .nm").forEach((el) => {
+    el.style.fontSize = "";
+    el.style.whiteSpace = "nowrap";
+    el.style.display = "block";
+    el.style.webkitLineClamp = "unset";
+    el.style.webkitBoxOrient = "";
+    el.style.textOverflow = "clip";
+    const max = parseFloat(getComputedStyle(el).fontSize) || 16;
+    const oneLine = () => el.scrollWidth <= el.clientWidth + 0.5;
+    if (!oneLine() && max > 11) {
+      let lo = 11, hi = max, best = 11;
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) / 2;
+        el.style.fontSize = mid + "px";
+        if (oneLine()) { best = mid; lo = mid; }
+        else hi = mid;
+        if (hi - lo < 0.35) break;
+      }
+      el.style.fontSize = best + "px";
+    }
+    if (oneLine()) return;
+    el.style.whiteSpace = "normal";
+    el.style.display = "-webkit-box";
+    el.style.webkitBoxOrient = "vertical";
+    el.style.webkitLineClamp = "2";
+    let lo = 11, hi = max, best = 11;
+    for (let i = 0; i < 12; i++) {
+      const mid = (lo + hi) / 2;
+      el.style.fontSize = mid + "px";
+      const lh = parseFloat(getComputedStyle(el).lineHeight) || mid * 1.15;
+      const fits = el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= lh * 2 + 2;
+      if (fits) { best = mid; lo = mid; }
+      else hi = mid;
+      if (hi - lo < 0.35) break;
+    }
+    el.style.fontSize = best + "px";
+  });
+  document.querySelectorAll("#scores .pts").forEach((el) => {
+    el.style.fontSize = "";
+    shrinkToFit(el, () => el.scrollWidth <= el.clientWidth + 0.5, 0.5);
   });
 }
 let fitFrame = 0;
