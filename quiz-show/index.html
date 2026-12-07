@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quiz Show">
+<meta name="theme-color" content="#1f4fbf">
+<meta name="description" content="Turk's Quiz Show: a family quiz show for the TV, with buzzers and ready-made games.">
+<title>Turk's Quiz Show · Turk's Puzzles</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="quiz-show.css">
+</head>
+<body>
+  <div class="stripes" id="stripes"></div>
+  <header id="appHead">
+    <div class="hrow">
+      <img src="icon-180.png" alt="" width="40" height="40">
+      <div>
+        <div class="htitle">Turk's Quiz Show</div>
+        <div class="hsub" id="hsub">Setup</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- setup: pick or load the game, players, settings, how to play -->
+  <section id="setup" hidden></section>
+
+  <!-- the TV screen (one phone, or the TV phone when linked) -->
+  <section id="show" hidden>
+    <header id="scores"></header>
+    <div id="stage">
+      <div id="board" hidden></div>
+      <div id="clue" hidden>
+        <div id="clueHead"></div>
+        <div id="clueMedia">
+          <img id="img" alt="" hidden>
+          <video id="vid" playsinline webkit-playsinline preload="auto" hidden></video>
+          <div id="mediaMissing" hidden></div>
+          <button id="soundBtn" hidden>&#128266; Tap for sound</button>
+        </div>
+        <div id="clueText"></div>
+        <div id="clueQuestion" hidden></div>
+        <div id="buzzCue" hidden></div>
+        <div id="finalRes" hidden></div>
+        <div class="timer" hidden><i></i><b></b></div>
+      </div>
+      <div id="banner" hidden></div>
+    </div>
+    <footer id="controls" hidden></footer>
+    <div id="tvcode" hidden></div>
+    <button id="menuBtn" aria-label="Menu">&#9776;</button>
+    <div id="rotate">Turn the phone sideways for the TV</div>
+  </section>
+
+  <!-- the host's phone (linked remote, or host view) -->
+  <section id="host" hidden></section>
+
+  <button class="hhome" id="homeBtn" type="button" hidden aria-label="Home: back to the setup screen"><span class="hi" aria-hidden="true">&#127968;</span><span class="hl">Home</span></button>
+
+  <div id="leave" hidden>
+    <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="leaveT">
+      <h3 id="leaveT">Leave this game?</h3>
+      <p id="leaveP">You'll go back to the setup screen. Your saved game is kept, so you can continue it.</p>
+      <button class="btn go" type="button" id="bStay">Keep playing</button>
+      <button class="btn" type="button" id="bLeave">Back to setup</button>
+    </div>
+  </div>
+
+  <div id="snow" aria-hidden="true"></div>
+  <div id="modal" hidden></div>
+  <div id="toast" hidden></div>
+  <input id="files" type="file" multiple hidden>
+  <input id="photo" type="file" accept="image/*" hidden>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/peerjs.min.js"></script>
+  <script src="quiz-show.js"></script>
+</body>
+</html>

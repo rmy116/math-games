@@ -1,0 +1,1580 @@
+/* Turk's Quiz Show - a family quiz game for a phone mirrored to the TV.
+ *
+ * Roles:  one      = one phone: the board and the controls (mirrored to the TV)
+ *         tv       = the TV phone of a linked pair: shows the game; the host's phone runs it
+ *         host     = the host's phone of a linked pair: a remote that also shows the questions
+ *         hostview = the host's phone, not linked: tap the same square to see its question
+ *         player   = a player's phone: a buzzer, and the private final bet and answer
+ * The game (one sheet: Comment, Round, Category, Points, Question, Answer, Bonus, Note, Media) is read on the phone
+ * with SheetJS; photos and videos are kept on the phone (IndexedDB).  Nothing is uploaded.  Linking uses PeerJS:
+ * its free public server only introduces the two phones, then they talk directly.
+ */
+"use strict";
+
+const VERSION = "2026-12-07";
+const SHEET_EXT = /\.(xlsx|xlsm|xls|numbers|csv|ods)$/i;
+const IMG_EXT = /\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i;
+const VID_EXT = /\.(mp4|m4v|mov|webm)$/i;
+const PEER_PREFIX = "turks-quiz-show-";
+const STORE = "turks-quiz-show:";   // localStorage prefix, separate from the other Turk's Puzzles games
+const MAX_PLAYERS = 5;
+const COLORS = ["#ff8a5c", "#4fc3f7", "#b388ff", "#9ccc65", "#f48fb1"];
+const HEADS = { comment: "Comment", round: "Round", category: "Category", points: "Points", question: "Question",
+                answer: "Answer", bonus: "Bonus", note: "Note", media: "Media" };
+const REQUIRED = ["round", "category", "points", "question", "answer"];
+const ROUND_NAME = { first: "first round", second: "second round", final: "final", end: "end" };
+const RANDOM_BONUS = { first: 1, second: 2 };
+const SKINS = [["original", "Original"], ["christmas", "Christmas"], ["easter", "Easter"]];   // the look (quiz-show.css: :root[data-skin=...])
+
+// ------------------------------------------------------------------------------------------------ small helpers
+const $ = (sel) => document.querySelector(sel);
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k === "style") el.style.cssText = v;
+    else if (k === "value") el.value = v;
+    else if (k === "disabled" || k === "checked" || k === "selected") el[k] = !!v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { /* fine */ } },
+};
+const DB = (() => {          // IndexedDB: the game's photos and videos, by lower-case file name
+  let opening = null;
+  const open = () => opening || (opening = new Promise((res, rej) => {
+    const r = indexedDB.open("turks-quiz-show", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("media");
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  }));
+  async function run(mode, fn) {
+    const db = await open();
+    return new Promise((res, rej) => {
+      const t = db.transaction("media", mode);
+      const req = fn(t.objectStore("media"));
+      t.oncomplete = () => res(req ? req.result : undefined);
+      t.onerror = () => rej(t.error);
+      t.onabort = () => rej(t.error);
+    });
+  }
+  return {
+    put: (k, v) => run("readwrite", (s) => s.put(v, k)),
+    get: (k) => run("readonly", (s) => s.get(k)),
+    keys: () => run("readonly", (s) => s.getAllKeys()),
+    clear: () => run("readwrite", (s) => s.clear()),
+  };
+})();
+const range = (n) => [...Array(n).keys()];
+const fmt = (n) => (n < 0 ? "-" : "") + Math.abs(n).toLocaleString("en-US");
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function toast(msg, ms) {
+  const t = $("#toast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { t.hidden = true; }, ms || 2600);
+}
+function newCode() {
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ";            // no I or O (they look like 1 and 0)
+  return range(4).map(() => A[Math.floor(Math.random() * A.length)]).join("");
+}
+
+// ------------------------------------------------------------------------------------------------ state
+const S = {
+  role: null,
+  book: LS.get("turks-quiz-show:book", null),          // the spreadsheet as text: {file, sheets: [{name, rows}], sheet}
+  media: LS.get("turks-quiz-show:media", []),          // the photo / video file names loaded (lower case)
+  parsed: null,                               // {errors, warnings, game} of the chosen sheet
+  players: LS.get("turks-quiz-show:players", null),    // [{name, photo, thumb}]
+  settings: Object.assign({ count: 3, timer: 0, finalTimer: 30, buzzOpen: "host", buzzLock: 500, mode: "players", oneBuzzer: false, skin: "original", playMode: "one" }, LS.get("turks-quiz-show:settings", {})),
+  game: LS.get("turks-quiz-show:game", null),          // the game being played (fixed when it starts)
+  play: LS.get("turks-quiz-show:play", null),          // scores, used squares, the open clue ...
+  index: {},                                  // clue id -> clue
+  history: [],                                // for Undo
+  urls: {},                                   // media name -> object URL
+  shownKey: null, audio: null, wake: null, beeped: null,
+  peer: null, conns: [], code: LS.get("turks-quiz-show:code", null), tvStatus: "",
+  hostConn: null, hostStatus: "", hostPlayers: null, clockOffset: 0,
+  joined: [],                                 // host / player phones: the players with a buzzer phone (from the TV)
+  myPlayer: null, sent: {},                   // player phone: who I am; what I sent in the final
+  counts: {}, rules: { mode: "players", oneBuzzer: false },   // host / player phones: from the TV
+  hv: LS.get("turks-quiz-show:hv", { round: "first", used: [], open: null }),
+  ui: { bonusPlayer: null },
+  loadNote: null,
+};
+if (!Array.isArray(S.players)) S.players = [];
+while (S.players.length < MAX_PLAYERS) S.players.push({ name: `Player ${S.players.length + 1}`, photo: null, thumb: null });
+
+const savePlay = () => LS.set("turks-quiz-show:play", S.play);
+const saveSettings = () => LS.set("turks-quiz-show:settings", S.settings);
+const savePlayers = () => { if (!LS.set("turks-quiz-show:players", S.players)) toast("The photos are too big to remember on this phone."); };
+
+function players() {                          // the people in the game being shown
+  if ((S.role === "host" || S.role === "player") && S.hostPlayers) return S.hostPlayers;
+  return S.players;
+}
+const teams = () => ((S.role === "host" || S.role === "player") ? S.rules.mode : S.settings.mode) === "teams";
+const T = (playerText, teamText) => (teams() ? teamText : playerText);          // the words for players or teams
+const defaultName = (i) => `${teams() ? "Team" : "Player"} ${i + 1}`;
+const pname = (i) => (players()[i] && players()[i].name) || defaultName(i);
+
+// ------------------------------------------------------------------------------------------------ the spreadsheet
+function normRound(s) {
+  const t = String(s).trim().toLowerCase();
+  if (["first", "1", "1st", "round 1", "one"].includes(t)) return "first";
+  if (["second", "2", "2nd", "round 2", "two"].includes(t)) return "second";
+  if (["final", "final round"].includes(t)) return "final";
+  return null;
+}
+function parsePoints(s) {
+  const t = String(s).replace(/[$,\s]/g, "");
+  return /^-?\d+(\.\d+)?$/.test(t) ? Math.round(Number(t)) : null;
+}
+
+/* rows: arrays of cell text.  Returns {errors, warnings, game}; game = {rounds: {first, second}, final}. */
+function parseSheet(rows, mediaNames) {
+  const errors = [], warnings = [];
+  const hi = rows.findIndex((r) => r && r.some((c) => String(c).trim() !== ""));
+  if (hi < 0) return { errors: ["The sheet is empty."], warnings };
+  const col = {};
+  rows[hi].forEach((c, i) => {
+    const text = String(c).trim(), k = text.toLowerCase();
+    if (!k) return;
+    if (HEADS[k]) {
+      if (col[k] === undefined) col[k] = i;
+      else warnings.push(`The column "${HEADS[k]}" is there twice; the first one is used.`);
+    } else warnings.push(`The column "${text}" is not one Turk's Quiz Show knows, so it is ignored (check the spelling).`);
+  });
+  for (const k of REQUIRED) if (col[k] === undefined) errors.push(`Missing column: ${HEADS[k]}`);
+  if (errors.length) return { errors, warnings };
+  const cell = (r, k) => (col[k] === undefined ? "" : String(r[col[k]] == null ? "" : r[col[k]]).trim());
+  const rounds = { first: [], second: [] }, finals = [];
+  for (let i = hi + 1; i < rows.length; i++) {
+    const r = rows[i], line = i + 1;
+    if (!r || r.every((c) => String(c).trim() === "")) continue;
+    if (cell(r, "comment")) continue;                                   // anything in Comment: skip the row
+    const rd = normRound(cell(r, "round"));
+    if (!rd) { errors.push(`Row ${line}: Round must be first, second or final (it says "${cell(r, "round")}").`); continue; }
+    const clue = { row: line, category: cell(r, "category"), question: cell(r, "question"), answer: cell(r, "answer"),
+                   media: cell(r, "media"), bonus: "" };
+    if (!clue.category) errors.push(`Row ${line}: no Category.`);
+    if (!clue.answer && !clue.media) errors.push(`Row ${line}: no Answer (the clue shown on the TV).`);
+    if (!clue.question) errors.push(`Row ${line}: no Question.`);
+    const b = cell(r, "bonus").toUpperCase();
+    if (b === "Y" || b === "YES") clue.bonus = "Y";
+    else if (b === "N" || b === "NO") clue.bonus = "N";
+    else if (b) errors.push(`Row ${line}: Bonus must be Y or N (it says "${cell(r, "bonus")}").`);
+    if (clue.media && !mediaNames.has(clue.media.toLowerCase()))
+      warnings.push(`Row ${line}: the file "${clue.media}" was not picked, so the clue is shown without it.`);
+    if (rd === "final") { finals.push(clue); continue; }
+    const pts = parsePoints(cell(r, "points"));
+    if (pts === null) { errors.push(`Row ${line}: Points must be a number (it says "${cell(r, "points")}").`); continue; }
+    clue.points = pts;
+    rounds[rd].push(clue);
+  }
+  if (!rounds.first.length) errors.push("There are no rows for the first round.");
+  if (finals.length > 1) errors.push(`There are ${finals.length} final rows (rows ${finals.map((f) => f.row).join(", ")}); there can be only one.`);
+  if (!finals.length) warnings.push("There is no final row: the game ends after the last round.");
+  if (finals[0] && finals[0].bonus === "Y") warnings.push(`Row ${finals[0].row}: Bonus is ignored in the final.`);
+  const game = { rounds: {}, final: finals[0] ? Object.assign(finals[0], { id: "final" }) : null };
+  for (const rd of ["first", "second"]) {
+    const label = rd === "first" ? "First round" : "Second round";
+    if (!rounds[rd].length) { if (rd === "second") warnings.push("There are no rows for the second round, so it is skipped."); continue; }
+    const cats = [], byName = new Map();
+    for (const c of rounds[rd]) {
+      const key = c.category.toLowerCase();
+      if (!byName.has(key)) { const cat = { name: c.category, clues: [] }; byName.set(key, cat); cats.push(cat); }
+      byName.get(key).clues.push(c);
+    }
+    let id = 0;
+    const sizes = new Set();
+    for (const cat of cats) {
+      cat.clues.sort((x, y) => x.points - y.points);
+      sizes.add(cat.clues.length);
+      const seen = new Set();
+      for (const c of cat.clues) {
+        if (seen.has(c.points)) warnings.push(`${label}, ${cat.name}: two clues are worth ${c.points}.`);
+        seen.add(c.points);
+        c.id = `${rd[0]}${id++}`;
+        c.category = cat.name;
+      }
+    }
+    if (sizes.size > 1) warnings.push(`${label}: the categories do not all have the same number of clues.`);
+    if (cats.length > 6) warnings.push(`${label} has ${cats.length} categories; 6 or fewer fit the TV best.`);
+    const all = cats.flatMap((c) => c.clues);
+    const ys = all.filter((c) => c.bonus === "Y").length;
+    if (!ys && !all.some((c) => c.bonus !== "N")) warnings.push(`${label}: every square is Bonus N, so it has no bonus square.`);
+    game.rounds[rd] = { cats };
+  }
+  return { errors, warnings, game };
+}
+
+function chooseBonus(game) {          // the Y squares of a round, or random ones among the squares not marked N
+  const out = [];
+  for (const rd of ["first", "second"]) {
+    const R = game.rounds[rd];
+    if (!R) continue;
+    const all = R.cats.flatMap((c) => c.clues);
+    const ys = all.filter((c) => c.bonus === "Y");
+    if (ys.length) { out.push(...ys.map((c) => c.id)); continue; }
+    out.push(...shuffle(all.filter((c) => c.bonus !== "N")).slice(0, RANDOM_BONUS[rd]).map((c) => c.id));
+  }
+  return out;
+}
+
+function chooseSheetIndex(book) {
+  const i = book.sheets.findIndex((s) => {
+    const head = (s.rows.find((r) => r && r.some((c) => String(c).trim())) || []).map((c) => String(c).trim().toLowerCase());
+    return head.includes("round") && head.includes("answer");
+  });
+  return i < 0 ? 0 : i;
+}
+function parseCurrent() {
+  S.parsed = null;
+  if (!S.book) return;
+  if (S.book.builtin && S.book.game) {
+    S.parsed = { errors: [], warnings: [], game: S.book.game };
+    return;
+  }
+  if (!S.book.sheets || !S.book.sheets.length) return;
+  const sh = S.book.sheets[S.book.sheet] || S.book.sheets[0];
+  S.parsed = parseSheet(sh.rows, new Set(S.media));
+}
+
+/* Ready-made games: games/index.json lists files, each file is {title, audience, game}. */
+let CATALOG = null;
+function selectBuiltin(item) {
+  S.book = { file: item.title, loaded: "built-in", builtin: item.file, audience: item.audience, game: item.game };
+  if (!LS.set(STORE + "book", S.book)) S.loadNote = ["This game could not be saved on this phone. It will still play until you leave the page."];
+  else S.loadNote = null;
+  S.media = [];
+  LS.set(STORE + "media", S.media);
+  parseCurrent();
+  renderSetup();
+}
+async function loadCatalog() {
+  try {
+    const idx = await (await fetch("games/index.json")).json();
+    const files = Array.isArray(idx) ? idx : (idx.games || []);
+    const games = [];
+    for (const entry of files) {
+      const file = typeof entry === "string" ? entry : entry && entry.file;
+      if (!file || file.indexOf("/") >= 0 || file.indexOf("\\") >= 0) continue;
+      try {
+        const data = await (await fetch("games/" + file)).json();
+        const game = data.game || (data.rounds ? { rounds: data.rounds, final: data.final || null } : null);
+        if (!game || !game.rounds || !game.rounds.first) continue;
+        games.push({
+          file,
+          title: data.title || (entry && entry.title) || file,
+          audience: data.audience || (entry && entry.audience) || "",
+          game,
+        });
+      } catch (e) { /* skip a game file that failed to load */ }
+    }
+    CATALOG = games;
+    S.catalogError = games.length ? null : "The ready-made games could not be loaded. You can still upload a spreadsheet.";
+  } catch (e) {
+    CATALOG = [];
+    S.catalogError = "The ready-made games could not be loaded. You can still upload a spreadsheet.";
+  }
+  if (!S.role) renderSetup();
+}
+
+async function loadFiles(list) {
+  const files = [...list];
+  if (!files.length) return;
+  const sheet = files.find((f) => SHEET_EXT.test(f.name));
+  const media = files.filter((f) => IMG_EXT.test(f.name) || VID_EXT.test(f.name));
+  const other = files.filter((f) => f !== sheet && !media.includes(f));
+  const notes = [];
+  toast("Reading ...", 10000);
+  try {
+    if (sheet) {
+      const wb = XLSX.read(await sheet.arrayBuffer(), { cellDates: true });
+      const book = {
+        file: sheet.name, loaded: new Date().toLocaleString(), sheet: 0,
+        sheets: wb.SheetNames.map((name) => ({
+          name, rows: XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: false, defval: "" }) })),
+      };
+      book.sheet = chooseSheetIndex(book);
+      S.book = book;
+      if (!LS.set("turks-quiz-show:book", book)) notes.push("The spreadsheet is too big to remember: load it again next time.");
+    }
+    if (media.length) {
+      await DB.clear();
+      for (const f of media) await DB.put(f.name.toLowerCase(), f);
+      S.media = media.map((f) => f.name.toLowerCase());
+      LS.set("turks-quiz-show:media", S.media);
+      Object.values(S.urls).forEach((u) => URL.revokeObjectURL(u));
+      S.urls = {};
+      await preloadMedia();
+      notes.push(`${media.length} photo / video file(s) loaded.`);
+    } else if (sheet && S.media.length) {
+      notes.push(`The ${S.media.length} photo / video file(s) loaded before are kept.`);
+    }
+    if (other.length) notes.push(`Not used: ${other.map((f) => f.name).join(", ")}`);
+    if (!sheet && !media.length) notes.push("No spreadsheet or photo / video was picked.");
+  } catch (e) {
+    notes.push(`Could not read the files: ${e.message || e}.` +
+      (sheet && /\.numbers$/i.test(sheet.name) ? " For a Numbers file: File > Advanced > Change File Type > Single File, or File > Export To > Excel." : ""));
+  }
+  $("#toast").hidden = true;
+  S.loadNote = notes;
+  parseCurrent();
+  renderSetup();
+}
+
+async function preloadMedia() {
+  try {
+    for (const k of await DB.keys()) {
+      if (S.urls[k]) continue;
+      const blob = await DB.get(k);
+      if (blob) S.urls[k] = URL.createObjectURL(blob);
+    }
+  } catch (e) { /* no IndexedDB (private window): media is not available */ }
+}
+
+async function photoData(file, size) {          // a square, centred JPEG of a picked photo
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const c = document.createElement("canvas");
+    c.width = c.height = size;
+    const s = Math.min(img.naturalWidth, img.naturalHeight);
+    c.getContext("2d").drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, size, size);
+    return c.toDataURL("image/jpeg", 0.85);
+  } finally { URL.revokeObjectURL(url); }
+}
+
+// ------------------------------------------------------------------------------------------------ the game rules
+function buildIndex() {
+  S.index = {};
+  if (!S.game) return;
+  for (const R of Object.values(S.game.rounds)) for (const cat of R.cats) for (const c of cat.clues) S.index[c.id] = c;
+  if (S.game.final) S.index.final = S.game.final;
+}
+const roundClues = (rd) => (S.game && S.game.rounds[rd] ? S.game.rounds[rd].cats.flatMap((c) => c.clues) : []);
+const topValue = (rd) => Math.max(0, ...roundClues(rd).map((c) => c.points));
+function roundDone() {
+  const p = S.play;
+  return p && !p.cur && (p.round === "first" || p.round === "second") && roundClues(p.round).every((c) => p.used.includes(c.id));
+}
+function nextRound(rd) {
+  const order = ["first", "second", "final", "end"];
+  for (let i = order.indexOf(rd) + 1; i < order.length; i++) {
+    const r = order[i];
+    if (r === "end" || (r === "final" ? S.game.final : S.game.rounds[r])) return r;
+  }
+  return "end";
+}
+function buzzerCounts() {     // how many buzzer phones each player / team has
+  if (S.role === "one" || S.role === "tv") {
+    const n = {};
+    for (const c of S.conns) if (c.open && c.whatisRole === "player" && c.whatisPlayer != null) n[c.whatisPlayer] = (n[c.whatisPlayer] || 0) + 1;
+    return n;
+  }
+  return S.counts || {};
+}
+function phones(i) { const n = buzzerCounts()[i] || 0; return n ? (n > 1 ? ` 📱×${n}` : " 📱") : ""; }
+function buzzers() {          // the players who have a buzzer phone linked
+  if (S.role === "one" || S.role === "tv") {
+    return [...new Set(S.conns.filter((c) => c.open && c.whatisRole === "player" && c.whatisPlayer != null).map((c) => c.whatisPlayer))].sort();
+  }
+  return S.joined || [];
+}
+function newBuzz(auto) { return { open: !!auto, winner: null, locked: {} }; }
+function startTimer(t, secs) { t.timerSecs = secs; t.timerEnd = secs > 0 ? Date.now() + secs * 1000 : null; }
+function activeTimer() {
+  const p = S.play;
+  if (!p) return null;
+  if (p.round === "final" && p.final && p.final.stage === "clue") return p.final;
+  if (p.cur && p.cur.stage === "clue") return p.cur;
+  return null;
+}
+
+/* Every change to the game goes through apply (on the phone that owns the game: one or tv). */
+function apply(a) {
+  const p = S.play;
+  if (!p || !S.game) return;
+  const before = JSON.stringify(p);
+  let changed = true;
+  switch (a.type) {
+    case "pick": {
+      if (p.cur || p.used.includes(a.id) || !S.index[a.id] || p.round === "final" || p.round === "end") { changed = false; break; }
+      const bonus = p.bonus.includes(a.id);
+      p.cur = { id: a.id, stage: bonus ? "bonus" : "clue", judged: {}, player: null, bet: null, timerEnd: null,
+                buzz: newBuzz(!bonus && S.settings.buzzOpen === "auto" && buzzers().length > 0) };
+      if (!bonus) startTimer(p.cur, S.settings.timer);
+      break;
+    }
+    case "openBuzz":
+      if (!p.cur || p.cur.stage !== "clue" || p.cur.player != null) { changed = false; break; }
+      p.cur.buzz = Object.assign(p.cur.buzz || newBuzz(false), { open: true, winner: null });
+      break;
+    case "buzz": {          // from a player's phone (the player is the phone's, never the message's)
+      const c = p.cur, i = a.player;
+      if (!c || c.stage !== "clue" || c.player != null || c.judged[i] || !c.buzz || c.buzz.winner != null) { changed = false; break; }
+      const now = Date.now();
+      if (!c.buzz.open) {                                   // too early: locked out for a moment
+        if (S.settings.buzzLock > 0) c.buzz.locked[i] = now + S.settings.buzzLock; else changed = false;
+        break;
+      }
+      if ((c.buzz.locked[i] || 0) > now) { changed = false; break; }
+      c.buzz.winner = i; c.buzz.open = false;
+      buzzSound();
+      break;
+    }
+    case "finalBet": {      // a player's private bet (until the clue is shown)
+      const f = p.final;
+      if (!f || f.stage !== "category" || !f.players.includes(a.player)) { changed = false; break; }
+      const bet = Math.floor(Number(a.bet));
+      if (!(bet >= 0 && bet <= p.scores[a.player])) { changed = false; break; }
+      f.sub = f.sub || {};
+      f.sub[a.player] = Object.assign(f.sub[a.player] || {}, { bet });
+      break;
+    }
+    case "finalAnswer": {   // a player's private answer (until the question is shown)
+      const f = p.final;
+      if (!f || f.stage !== "clue" || !f.players.includes(a.player)) { changed = false; break; }
+      f.sub = f.sub || {};
+      f.sub[a.player] = Object.assign(f.sub[a.player] || {}, { answer: String(a.text || "").slice(0, 120) });
+      break;
+    }
+    case "bonusBet":
+      if (!p.cur || p.cur.stage !== "bonus") { changed = false; break; }
+      p.cur.player = a.player; p.cur.bet = a.bet; p.cur.stage = "clue";
+      startTimer(p.cur, S.settings.timer);
+      break;
+    case "reveal":
+      if (!p.cur) { changed = false; break; }
+      p.cur.stage = "question"; p.cur.timerEnd = null;
+      if (p.cur.buzz) p.cur.buzz.open = false;
+      break;
+    case "judge": {
+      const c = p.cur;
+      if (!c || c.stage === "bonus" || c.judged[a.player]) { changed = false; break; }
+      const val = c.bet != null ? c.bet : S.index[c.id].points;
+      c.judged[a.player] = a.right ? "right" : "wrong";
+      p.scores[a.player] += a.right ? val : -val;
+      if (a.right) { c.stage = "question"; c.timerEnd = null; if (c.buzz) c.buzz.open = false; }
+      else if (c.buzz && c.player == null) {                 // wrong: the buzzers open again for the others
+        c.buzz.winner = null;
+        c.buzz.open = buzzers().some((i) => !c.judged[i]);
+      }
+      break;
+    }
+    case "close":
+      if (!p.cur) { changed = false; break; }
+      p.used.push(p.cur.id); p.cur = null;
+      break;
+    case "next":
+      if (p.cur) { p.used.push(p.cur.id); p.cur = null; }
+      p.round = nextRound(p.round);
+      if (p.round === "final") {
+        p.final = { stage: "category", players: range(p.scores.length).filter((i) => p.scores[i] > 0),
+                    bets: {}, judged: {}, sub: {}, timerEnd: null };
+      }
+      break;
+    case "finalClue":
+      if (!p.final) { changed = false; break; }
+      p.final.stage = "clue";
+      startTimer(p.final, S.settings.finalTimer);
+      break;
+    case "finalReveal":
+      if (!p.final) { changed = false; break; }
+      p.final.stage = "question"; p.final.timerEnd = null;
+      break;
+    case "finalJudge": {
+      const f = p.final;
+      if (!f || f.judged[a.player]) { changed = false; break; }
+      f.bets[a.player] = a.bet; f.judged[a.player] = a.right ? "right" : "wrong";
+      p.scores[a.player] += a.right ? a.bet : -a.bet;
+      break;
+    }
+    case "end":
+      p.cur = null; p.round = "end";
+      break;
+    case "adjust":
+      p.scores[a.player] = a.score;
+      break;
+    case "settings": {
+      const v = a.values || {};
+      if (SKINS.some(([k]) => k === v.skin)) S.settings.skin = v.skin;
+      for (const k of ["timer", "finalTimer", "buzzLock"]) if (Number.isFinite(v[k]) && v[k] >= 0 && v[k] <= 120000) S.settings[k] = v[k];
+      if (v.buzzOpen === "host" || v.buzzOpen === "auto") S.settings.buzzOpen = v.buzzOpen;
+      if (typeof v.oneBuzzer === "boolean") S.settings.oneBuzzer = v.oneBuzzer;
+      saveSettings();
+      applySkin(S.settings.skin);
+      break;
+    }
+    case "timer": {
+      const t = p.round === "final" ? p.final : p.cur;
+      if (!t) { changed = false; break; }
+      if (a.on) startTimer(t, (p.round === "final" ? S.settings.finalTimer : S.settings.timer) || (p.round === "final" ? 30 : 15));
+      else t.timerEnd = null;
+      break;
+    }
+    case "undo": {
+      const prev = S.history.pop();
+      if (!prev) { toast("Nothing to undo."); return; }
+      S.play = JSON.parse(prev);
+      savePlay(); renderAll(); broadcast();
+      return;
+    }
+    default:
+      changed = false;
+  }
+  if (!changed) return;
+  if (!["timer", "buzz", "finalBet", "finalAnswer", "settings"].includes(a.type)) { S.history.push(before); if (S.history.length > 60) S.history.shift(); }
+  savePlay(); renderAll(); broadcast();
+}
+
+/* A button press: the host's phone sends it to the TV phone; the others apply it here. */
+function act(a) {
+  if (S.role === "host") { sendToTV({ t: "act", a }); return; }
+  apply(a);
+}
+
+// ------------------------------------------------------------------------------------------------ sound, video, keep awake
+function mediaSession() {         // newer iPhones: this page plays media, so its beeps sound even with the phone on silent
+  try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; }
+  catch (e) { /* older phones: beeps follow the silent switch */ }
+}
+function unlockMedia() {          // called straight from a tap, so the phone lets sound and video play later
+  mediaSession();
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!S.audio && AC) S.audio = new AC();
+    if (S.audio) {
+      if (S.audio.state === "suspended") S.audio.resume();
+      const o = S.audio.createOscillator(), g = S.audio.createGain();
+      g.gain.value = 0; o.connect(g); g.connect(S.audio.destination); o.start(); o.stop(S.audio.currentTime + 0.02);
+    }
+  } catch (e) { /* no sound: fine */ }
+  const vid = $("#vid");
+  const first = S.media.find((n) => VID_EXT.test(n) && S.urls[n]);
+  if (first) {
+    vid.muted = false; vid.src = S.urls[first];
+    const pr = vid.play();
+    if (pr) pr.then(() => { vid.pause(); vid.currentTime = 0; }).catch(() => {});
+    S.shownKey = "-unlock-";
+  }
+}
+function beep(freq, secs, type) {
+  if (!S.audio || (S.role !== "one" && S.role !== "tv")) return;
+  try {
+    const o = S.audio.createOscillator(), g = S.audio.createGain(), t = S.audio.currentTime, d = secs || 0.7;
+    o.type = type || "sine"; o.frequency.value = freq || 660;
+    g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(g); g.connect(S.audio.destination); o.start(t); o.stop(t + d);
+  } catch (e) { /* fine */ }
+}
+function buzzSound() { beep(880, 0.35, "square"); }
+async function keepAwake() {          // 1. the proper way (iOS 16.4+ in Safari, 18.4+ from the Home Screen)
+  if ("wakeLock" in navigator) {
+    try {
+      if (!S.wake || S.wake.released) S.wake = await navigator.wakeLock.request("screen");
+      stopAwakeVideo();
+      return;
+    } catch (e) { /* refused (older Home Screen apps): the backup below */ }
+  }
+  startAwakeVideo();                   // 2. the backup: a tiny silent video on a loop (works on many older devices)
+}
+function startAwakeVideo() {
+  let v = $("#awake");
+  if (!v) {
+    v = h("video", { id: "awake", src: "awake.mp4", muted: true, loop: true, playsinline: true, "webkit-playsinline": true,
+                     preload: "auto", "aria-hidden": "true" });
+    v.muted = true;
+    document.body.append(v);
+  }
+  if (v.paused) v.play().catch(() => {});
+}
+function stopAwakeVideo() { const v = $("#awake"); if (v && !v.paused) v.pause(); }
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && S.role) keepAwake();      // every role: back from another app or a lock
+});
+
+function setMedia(name, key) {           // the photo or video of the clue on the TV screen (synchronous: urls preloaded)
+  if (key === S.shownKey) return;
+  S.shownKey = key;
+  const box = $("#clueMedia"), img = $("#img"), vid = $("#vid"), miss = $("#mediaMissing"), snd = $("#soundBtn");
+  img.hidden = vid.hidden = miss.hidden = snd.hidden = true;
+  box.classList.remove("on");
+  if (!vid.paused) vid.pause();
+  if (!name) return;
+  box.classList.add("on");
+  const url = S.urls[name.toLowerCase()];
+  if (!url) { miss.textContent = `(the file ${name} is not loaded on this phone)`; miss.hidden = false; return; }
+  if (VID_EXT.test(name)) {
+    vid.hidden = false; vid.muted = false; vid.src = url; vid.currentTime = 0;
+    const pr = vid.play();
+    if (pr) pr.catch(() => {          // the phone blocked sound: play it silently and offer a tap for sound
+      vid.muted = true;
+      vid.play().catch(() => {});
+      snd.hidden = false;
+    });
+  } else {
+    img.src = url; img.hidden = false;
+  }
+}
+$("#soundBtn").addEventListener("click", () => {
+  const vid = $("#vid");
+  vid.muted = false; vid.currentTime = 0; vid.play().catch(() => {});
+  $("#soundBtn").hidden = true;
+});
+$("#vid").addEventListener("click", () => { const v = $("#vid"); if (v.paused) { v.currentTime = v.ended ? 0 : v.currentTime; v.play().catch(() => {}); } });
+
+// ------------------------------------------------------------------------------------------------ the timer
+setInterval(() => {
+  const t = activeTimer();
+  document.querySelectorAll(".timer").forEach((el) => {
+    if (!t || !t.timerEnd) { el.hidden = true; return; }
+    el.hidden = false;
+    const end = t.timerEnd + (S.role === "host" ? S.clockOffset : 0);
+    const left = end - Date.now();
+    el.classList.toggle("up", left <= 0);
+    el.querySelector("i").style.width = `${Math.max(0, Math.min(100, (left / (t.timerSecs * 1000)) * 100))}%`;
+    el.querySelector("b").textContent = left > 0 ? Math.ceil(left / 1000) : "Time's up";
+  });
+  if (t && t.timerEnd && Date.now() >= t.timerEnd && S.beeped !== t.timerEnd && (S.role === "one" || S.role === "tv")) {
+    S.beeped = t.timerEnd;
+    beep();
+  }
+}, 200);
+
+function applySkin(name) {
+  document.documentElement.dataset.skin = SKINS.some(([k]) => k === name) ? name : "original";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#12131a";
+}
+
+// ------------------------------------------------------------------------------------------------ screens
+function view(name) {
+  for (const id of ["setup", "show", "host"]) $("#" + id).hidden = id !== name;
+  document.body.dataset.view = name;
+  document.body.style.overflow = name === "show" ? "hidden" : "";
+  const home = $("#homeBtn");
+  if (home) home.hidden = name === "setup";
+  const sub = $("#hsub");
+  if (sub) sub.textContent = name === "host" ? (S.role === "player" ? "Buzzer" : S.role === "hostview" ? "Host view" : "Host") : "Setup";
+}
+function renderAll() {
+  if (S.role === "one" || S.role === "tv") renderShow();
+  else if (S.role === "host") renderHost();
+  else if (S.role === "hostview") renderHostView();
+  else if (S.role === "player") renderPlayer();
+}
+function face(i, list) {
+  const pl = (list || players())[i] || {};
+  const src = pl.photo || pl.thumb;
+  return h("div", { class: "face", style: `background:${COLORS[i % COLORS.length]}` },
+    src ? h("img", { src, alt: "" }) : initial(pl.name));
+}
+function initial(name) {          // "Red Team" -> R, "Team 2" -> 2, "Mike" -> M
+  const nm = String(name || "?").trim();
+  return ((/^team\s+\S/i.test(nm) ? nm.replace(/^team\s+/i, "") : nm).charAt(0) || "?").toUpperCase();
+}
+
+// ---------------- the TV screen
+function renderShow() {
+  const p = S.play, g = S.game;
+  const n = p.scores.length;
+  const hot = hotPlayer();
+  const judged = p.round === "final" && p.final ? p.final.judged : p.cur ? p.cur.judged : {};
+  const bz = buzzers();
+  $("#scores").classList.toggle("many", n >= 5);
+  $("#scores").replaceChildren(...range(n).map((i) => {
+    const out = p.round === "final" && p.final && !p.final.players.includes(i);
+    return h("div", { class: `player${hot === i ? " hot" : ""}${judged[i] ? " " + judged[i] : ""}${out ? " out" : ""}` },
+      face(i), h("div", {}, h("div", { class: "nm" }, pname(i), phones(i) ? h("span", { class: "phone", text: phones(i) }) : null),
+        h("div", { class: "pts" + (p.scores[i] < 0 ? " neg" : ""), text: fmt(p.scores[i]) })));
+  }));
+  const cue = $("#buzzCue"), fres = $("#finalRes");
+  cue.hidden = fres.hidden = true;
+  const board = $("#board"), clue = $("#clue"), banner = $("#banner");
+  board.hidden = clue.hidden = banner.hidden = true;
+  const showBanner = (...kids) => { banner.hidden = false; banner.replaceChildren(...kids); setMedia(null, null); };
+
+  if (p.round === "end") {
+    const order = range(n).sort((a, b) => p.scores[b] - p.scores[a]);
+    const best = p.scores[order[0]];
+    const winners = order.filter((i) => p.scores[i] === best);
+    showBanner(h("div", { class: "big-label", text: "Final scores" }),
+      h("div", { class: "banner-main", text: winners.length > 1 ? "It's a tie!" : `${pname(winners[0])} wins!` }),
+      h("div", { class: "ranks" }, order.map((i) => h("div", { class: "rank" + (winners.includes(i) ? " win" : "") },
+        face(i), h("div", { text: pname(i) }), h("div", { class: "pts", text: fmt(p.scores[i]) })))));
+  } else if (p.round === "final") {
+    const f = p.final, fc = g.final;
+    const sub = f.sub || {};
+    const inLine = (key) => f.players.filter((i) => bz.includes(i))
+      .map((i) => `${pname(i)} ${sub[i] && sub[i][key] != null && sub[i][key] !== "" ? "✓" : "…"}`).join("   ");
+    if (f.stage === "category") {
+      const phones = f.players.some((i) => bz.includes(i)), paper = f.players.some((i) => !bz.includes(i));
+      showBanner(h("div", { class: "big-label", text: "Final" }), h("div", { class: "banner-main", text: fc.category }),
+        h("div", { class: "banner-sub", text: !f.players.length ? T("Nobody has", "No team has") + " more than 0 points, so there is no final."
+          : phones && !paper ? "Enter your bet on your phone (up to your score)"
+          : phones ? "Bet on your phone, or write it down (up to your score)" : "Write down your bet (up to your score)" }),
+        phones ? h("div", { class: "banner-sub", text: `Bets in:   ${inLine("bet")}` }) : null);
+    } else {
+      fillClue(`Final · ${fc.category}`, fc, f.stage === "question", "final");
+      if (f.stage === "clue" && f.players.some((i) => bz.includes(i))) {
+        fres.hidden = false; fres.textContent = `Answers in:   ${inLine("answer")}`;
+      }
+      if (f.stage === "question") {
+        const done = f.players.filter((i) => f.judged[i]);
+        if (done.length) {
+          fres.hidden = false;
+          fres.replaceChildren(...done.map((i) => h("div", { class: f.judged[i] === "right" ? "ok" : "err" },
+            `${pname(i)}: ${sub[i] && sub[i].answer ? `"${sub[i].answer}"  ` : ""}${f.judged[i] === "right" ? "✓ +" : "✗ -"}${fmt(f.bets[i])}`)));
+        }
+      }
+    }
+  } else if (p.cur) {
+    const c = S.index[p.cur.id];
+    if (p.cur.stage === "bonus") {
+      showBanner(h("div", { class: "bonus-word", text: "Bonus!" }), h("div", { class: "banner-sub", text: `${c.category} · ${c.points}` }),
+        h("div", { class: "banner-sub", text: "How much will you bet?" }));
+    } else {
+      const label = p.cur.bet != null ? `${c.category} · Bonus: ${pname(p.cur.player)} bets ${fmt(p.cur.bet)}` : `${c.category} · ${c.points}`;
+      fillClue(label, c, p.cur.stage === "question", c.id);
+      const b = p.cur.buzz;
+      if (b && p.cur.stage === "clue" && p.cur.player == null && bz.length) {
+        if (b.winner != null) { cue.hidden = false; cue.className = "win"; cue.textContent = `${pname(b.winner)} buzzed first!`; }
+        else if (b.open) { cue.hidden = false; cue.className = "open"; cue.textContent = "Buzz now!"; }
+      }
+    }
+  } else if (roundDone()) {
+    const nx = nextRound(p.round);
+    showBanner(h("div", { class: "big-label", text: `End of the ${ROUND_NAME[p.round]}` }),
+      h("div", { class: "banner-main", text: nx === "second" ? "Next: the second round" : nx === "final" ? "Next: the final" : "Last round done" }));
+  } else {
+    board.hidden = false;
+    drawBoard(board);
+    setMedia(null, null);
+  }
+  const ctl = $("#controls");
+  ctl.hidden = S.role !== "one";
+  ctl.classList.toggle("many", n >= 5);
+  if (S.role === "one") ctl.replaceChildren(...controlItems());
+  renderCode();
+}
+
+function fillClue(label, c, showQuestion, key) {
+  const clue = $("#clue");
+  clue.hidden = false;
+  clue.classList.toggle("withmedia", !!c.media);
+  $("#clueHead").textContent = label;
+  const t = $("#clueText");
+  t.textContent = c.answer;
+  const len = c.answer.length;
+  t.className = len < 40 ? "s" : len < 90 ? "m" : len < 160 ? "l" : "xl";
+  const q = $("#clueQuestion");
+  q.hidden = !showQuestion;
+  q.textContent = c.question;
+  setMedia(c.media || null, c.media ? key : null);
+}
+
+function drawBoard(board) {
+  const p = S.play, R = S.game.rounds[p.round];
+  const rows = Math.max(...R.cats.map((c) => c.clues.length));
+  board.style.gridTemplateColumns = `repeat(${R.cats.length}, minmax(0, 1fr))`;
+  board.style.gridTemplateRows = `1.15fr repeat(${rows}, 1fr)`;
+  const cells = [];
+  R.cats.forEach((cat, ci) => cells.push(h("div", { class: `cat col${ci % 6}`, style: `grid-column:${ci + 1};grid-row:1`, text: cat.name })));
+  R.cats.forEach((cat, ci) => {
+    for (let r = 0; r < rows; r++) {
+      const c = cat.clues[r];
+      const pos = `grid-column:${ci + 1};grid-row:${r + 2}`;
+      if (!c) { cells.push(h("div", { class: "tile empty", style: pos })); continue; }
+      const used = p.used.includes(c.id);
+      cells.push(h("button", { class: `tile col${ci % 6}` + (used ? " used" : ""), style: pos, text: used ? "" : c.points,
+                               onclick: () => act({ type: "pick", id: c.id }) }));
+    }
+  });
+  board.replaceChildren(...cells);
+}
+
+function hotPlayer() {          // the player answering now: the bonus player, or the first to buzz
+  const c = S.play && S.play.cur;
+  if (!c) return null;
+  if (c.player != null) return c.player;
+  return c.buzz && c.buzz.winner != null ? c.buzz.winner : null;
+}
+function renderCode() {
+  const el = $("#tvcode");
+  const on = S.role === "tv" || S.role === "one";
+  el.hidden = !on;
+  if (!on) return;
+  const hosts = S.conns.filter((c) => c.open && c.whatisRole === "host").length;
+  const bz = buzzers(), total = Object.values(buzzerCounts()).reduce((a, b) => a + b, 0);
+  el.title = bz.length ? `Buzzers: ${bz.map((i) => pname(i) + phones(i)).join(", ")}` : "";
+  el.replaceChildren("Code ", h("b", { text: S.code || "...." }),
+    h("div", { text: [hosts ? "host ✓" : S.tvStatus, total ? `${total} buzzer${total > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ") }));
+}
+
+// ---------------- the buttons (bottom of the TV screen in one-phone mode; the host's phone when linked)
+function controlItems() {
+  const p = S.play, items = [];
+  const B = (text, a, cls, dis) => h("button", { class: "c " + (cls || ""), disabled: dis, onclick: () => act(a) }, text);
+  if (!(p.cur && p.cur.stage === "bonus")) S.ui.bonusPlayer = null;
+  if (p.round === "end") {
+    items.push(S.role === "host" ? h("button", { class: "c go", onclick: () => leaveGame(false) }, "Disconnect")
+                                 : h("button", { class: "c go", onclick: () => leaveGame(true) }, "New game / setup"));
+    return items;
+  }
+  if (p.round === "final") {
+    const f = p.final;
+    if (f.stage === "category") {
+      if (f.players.length) items.push(B("Show clue", { type: "finalClue" }, "go"));
+      else items.push(B("Final scores", { type: "end" }, "go"));
+    } else if (f.stage === "clue") {
+      items.push(B("Show question", { type: "finalReveal" }, "go"));
+      if (!f.timerEnd) items.push(B("Start timer", { type: "timer", on: true }));
+    } else {
+      for (const i of f.players) items.push(finalJudgeItem(i));
+      const all = f.players.every((i) => f.judged[i]);
+      items.push(B("Final scores", { type: "end" }, all ? "go" : ""));
+    }
+    return items;
+  }
+  if (p.cur) {
+    const c = p.cur;
+    if (c.stage === "bonus") return [bonusItem()];
+    const b = c.buzz;
+    if (c.stage === "clue" && c.player == null && b && !b.open && b.winner == null && buzzers().some((i) => !c.judged[i]))
+      items.push(B("Open buzzers", { type: "openBuzz" }, "go"));
+    if (c.stage !== "question") items.push(B("Show question", { type: "reveal" }, b && b.winner == null && b.open ? "" : "go"));
+    let who = c.player != null ? [c.player] : range(p.scores.length);
+    if (b && b.winner != null) who = [b.winner, ...who.filter((i) => i !== b.winner)];
+    for (const i of who) items.push(judgeItem(i, c));
+    if (c.stage === "clue") items.push(c.timerEnd ? B("Stop timer", { type: "timer", on: false }) : B("Start timer", { type: "timer", on: true }));
+    items.push(B("Board", { type: "close" }, c.stage === "question" ? "go" : ""));
+    return items;
+  }
+  if (roundDone()) {
+    const nx = nextRound(p.round);
+    items.push(B(nx === "second" ? "Start the second round" : nx === "final" ? "Go to the final" : "Final scores", { type: "next" }, "go"));
+    return items;
+  }
+  if (S.role === "one") items.push(h("span", { class: "note", text: "Tap a square" }));
+  return items;
+}
+function judgeItem(i, c) {
+  const res = c.judged[i];
+  return h("div", { class: "judge" }, h("span", { text: pname(i) }),
+    res ? h("span", { class: "res " + (res === "right" ? "ok" : "err"), text: res === "right" ? "✓ right" : "✗ wrong" })
+        : [h("button", { class: "c ok", onclick: () => act({ type: "judge", player: i, right: true }) }, "✓"),
+           h("button", { class: "c no", onclick: () => act({ type: "judge", player: i, right: false }) }, "✗")]);
+}
+function bonusItem() {
+  const p = S.play;
+  const sel = S.ui.bonusPlayer;
+  const max = sel != null ? Math.max(p.scores[sel], topValue(p.round)) : null;
+  const input = h("input", { type: "number", inputmode: "numeric", min: 0, placeholder: max != null ? `0 to ${max}` : "bet" });
+  const ok = () => {
+    if (S.ui.bonusPlayer == null) return toast("First tap who found the bonus.");
+    const pl = S.ui.bonusPlayer, mx = Math.max(p.scores[pl], topValue(p.round));
+    const bet = parseInt(input.value, 10);
+    if (!(bet >= 0 && bet <= mx)) return toast(`${pname(pl)} can bet 0 to ${fmt(mx)}.`);
+    S.ui.bonusPlayer = null;
+    act({ type: "bonusBet", player: pl, bet });
+  };
+  return h("div", { class: "judge" }, h("span", { text: "Who?" }),
+    range(p.scores.length).map((i) => h("button", { class: "c" + (sel === i ? " on" : ""),
+      onclick: () => { S.ui.bonusPlayer = i; renderAll(); } }, pname(i))),
+    input, h("button", { class: "c go", onclick: ok }, "Bet"));
+}
+function finalJudgeItem(i) {
+  const f = S.play.final, res = f.judged[i];
+  if (res) return h("div", { class: "judge" }, h("span", { text: pname(i) }),
+    h("span", { class: "res " + (res === "right" ? "ok" : "err"), text: `${res === "right" ? "✓ +" : "✗ -"}${fmt(f.bets[i])}` }));
+  const sub = (f.sub || {})[i] || {};
+  const input = h("input", { type: "number", inputmode: "numeric", min: 0, placeholder: "bet", value: sub.bet != null ? sub.bet : null });
+  const go = (right) => {
+    const max = S.play.scores[i];
+    const bet = parseInt(input.value, 10);
+    if (!(bet >= 0 && bet <= max)) return toast(`${pname(i)} can bet 0 to ${fmt(max)}.`);
+    act({ type: "finalJudge", player: i, bet, right });
+  };
+  return h("div", { class: "judge" }, h("span", { text: pname(i) }),
+    sub.answer ? h("span", { class: "said", text: `"${sub.answer}"` }) : null, input,
+    h("button", { class: "c ok", onclick: () => go(true) }, "✓"), h("button", { class: "c no", onclick: () => go(false) }, "✗"));
+}
+
+// ---------------- the menu (TV screen ☰ and the host's buttons)
+function openMenu() {
+  const close = () => { $("#modal").hidden = true; };
+  const item = (text, fn) => h("button", { class: "btn", onclick: () => { close(); fn(); } }, text);
+  const p = S.play;
+  const canSkip = p && (p.round === "first" || p.round === "second" || p.round === "final");
+  const sheet = h("div", { class: "sheet" }, h("h3", { text: "Menu" }),
+    item("Undo the last step", () => act({ type: "undo" })),
+    item("Change scores ...", adjustScores),
+    item("Settings (skin, timer, buzzers) ...", gameSettings),
+    canSkip ? item(p.round === "final" ? "Skip to the final scores" : `Skip to the ${ROUND_NAME[nextRound(p.round)] || "end"}`,
+      () => { if (confirm("Skip the rest of this round?")) act(p.round === "final" ? { type: "end" } : { type: "next" }); }) : null,
+    item(S.role === "host" ? "Disconnect (back to setup)" : "Back to setup (the game is kept)", () => leaveGame(false)),
+    item("All Turk's Puzzles", () => askLeave(() => { location.href = "../"; }, {
+      title: "Leave this game?",
+      body: "You'll go to all of Turk's Puzzles. Your saved game stays on this phone.",
+      leaveLabel: "Leave",
+    })),
+    h("button", { class: "btn", onclick: close }, "Close"));
+  $("#modal").replaceChildren(sheet);
+  $("#modal").hidden = false;
+}
+$("#menuBtn").addEventListener("click", openMenu);
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("#modal").hidden = true; });
+
+/* Settings that can change during a game.  The TV phone keeps them; the host's phone sends its changes there. */
+function gameSettings() {
+  const cur = S.role === "host" ? S.rules : S.settings;
+  const sel = (val, opts) => h("select", {}, opts.map(([v, t]) => h("option", { value: v, selected: String(v) === String(val), text: t })));
+  const f = {
+    skin: sel(cur.skin || "original", SKINS),
+    timer: sel(cur.timer || 0, [[0, "Off"], [10, "10 seconds"], [15, "15 seconds"], [20, "20 seconds"], [30, "30 seconds"], [45, "45 seconds"], [60, "60 seconds"]]),
+    finalTimer: sel(cur.finalTimer || 0, [[0, "Off"], [30, "30 seconds"], [45, "45 seconds"], [60, "60 seconds"], [90, "90 seconds"]]),
+    buzzOpen: sel(cur.buzzOpen || "host", [["host", "when the host taps Open buzzers"], ["auto", "automatically when the clue appears"]]),
+    buzzLock: sel(cur.buzzLock == null ? 500 : cur.buzzLock, [[0, "no lockout"], [250, "0.25 second"], [500, "0.5 second"], [1000, "1 second"]]),
+    oneBuzzer: sel(cur.oneBuzzer ? "one" : "any", [["any", "any number"], ["one", "one"]]),
+  };
+  const save = () => {
+    const values = { skin: f.skin.value, timer: +f.timer.value, finalTimer: +f.finalTimer.value, buzzOpen: f.buzzOpen.value,
+                     buzzLock: +f.buzzLock.value, oneBuzzer: f.oneBuzzer.value === "one" };
+    $("#modal").hidden = true;
+    act({ type: "settings", values });
+  };
+  const row = (label, el) => h("div", { class: "srow" }, h("span", { text: label }), el);
+  $("#modal").replaceChildren(h("div", { class: "sheet" }, h("h3", { text: "Settings" }),
+    row("Skin", f.skin), row("Clue timer", f.timer), row("Final timer", f.finalTimer),
+    row("Buzzers open", f.buzzOpen), row("Early-buzz lockout", f.buzzLock), row("Buzzer phones per player / team", f.oneBuzzer),
+    h("div", { class: "muted", style: "margin:6px 0", text: "A new timer setting starts with the next clue. The number of players / teams cannot change during a game." }),
+    h("div", { class: "row" }, h("button", { class: "btn go", onclick: save }, "Save"),
+      h("button", { class: "btn", onclick: () => { $("#modal").hidden = true; } }, "Cancel"))));
+  $("#modal").hidden = false;
+}
+
+function adjustScores() {
+  const p = S.play;
+  const inputs = range(p.scores.length).map((i) => h("input", { type: "number", inputmode: "numeric", value: p.scores[i] }));
+  const save = () => {
+    inputs.forEach((inp, i) => {
+      const v = parseInt(inp.value, 10);
+      if (Number.isFinite(v) && v !== S.play.scores[i]) act({ type: "adjust", player: i, score: v });
+    });
+    $("#modal").hidden = true;
+  };
+  $("#modal").replaceChildren(h("div", { class: "sheet" }, h("h3", { text: "Change scores" }),
+    range(p.scores.length).map((i) => h("div", { class: "prow" }, face(i), h("span", { style: "flex:1", text: pname(i) }), inputs[i])),
+    h("div", { class: "row" }, h("button", { class: "btn go", onclick: save }, "Save"),
+      h("button", { class: "btn", onclick: () => { $("#modal").hidden = true; } }, "Cancel"))));
+  $("#modal").hidden = false;
+}
+
+// ---------------- the host's phone, linked
+function renderHost() {
+  const el = $("#host");
+  const kids = [h("div", { class: "row" }, h("b", { style: "font-size:22px", text: "Turk's Quiz Show · host" }),
+    h("span", { style: "flex:1" }), h("button", { class: "btn small", onclick: openMenu }, "☰ Menu"))];
+  kids.push(h("div", { class: "status" }, S.hostStatus,
+    S.hostConn && S.hostConn.open ? null : h("button", { class: "btn small", style: "margin-left:8px",
+      onclick: () => startHost(LS.get("turks-quiz-show:hostcode", "")) }, "Reconnect")));
+  const p = S.play;
+  if (!p || !S.game) { kids.push(h("p", { class: "muted", text: "Waiting for the TV phone ..." })); el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles")); return; }
+  const hot = hotPlayer(), bz = buzzers();
+  kids.push(h("div", { class: "hscores" }, range(p.scores.length).map((i) =>
+    h("div", { class: "hscore" + (hot === i ? " hot" : "") }, face(i), h("span", { text: pname(i) + phones(i) }),
+      h("b", { text: fmt(p.scores[i]) })))));
+  const card = (label, c, extra) => h("div", { class: "qcard" }, h("div", { class: "lbl", text: label }),
+    h("div", { class: "clue", text: c.answer }),
+    c.media ? h("div", { class: "media", text: `${VID_EXT.test(c.media) ? "🎬 video" : "📷 photo"}: ${c.media}` }) : null,
+    h("div", { class: "q" }, h("small", { text: "The question (only on your phone until you show it)" }), c.question),
+    extra || null, h("div", { class: "timer", hidden: true }, h("i"), h("b")));
+  if (p.round === "end") {
+    kids.push(h("div", { class: "qcard" }, h("div", { class: "lbl", text: "Game over" })));
+  } else if (p.round === "final") {
+    const f = p.final, sub = f.sub || {};
+    const ins = f.players.filter((i) => bz.includes(i)).map((i) => {
+      const s = sub[i] || {};
+      return `${pname(i)}: bet ${s.bet != null ? "✓" : "…"}${f.stage !== "category" ? `, answer ${s.answer ? "✓" : "…"}` : ""}`;
+    }).join(" · ");
+    kids.push(card(`Final · ${S.game.final.category}`, S.game.final,
+      h("div", {}, h("div", { class: "muted", text: f.stage === "category" ? "The TV shows the category only." :
+        f.stage === "clue" ? "The TV shows the clue." : "The TV shows the question." }),
+        ins ? h("div", { class: "muted", text: `From the players' phones: ${ins}` }) : null)));
+  } else if (p.cur) {
+    const c = S.index[p.cur.id], b = p.cur.buzz;
+    const buzzLine = !bz.length || p.cur.player != null || p.cur.stage !== "clue" || !b ? null
+      : b.winner != null ? h("div", { class: "ok", text: `🔔 ${pname(b.winner)} buzzed first` })
+      : h("div", { class: "muted", text: b.open ? "Buzzers are open" : "Buzzers are closed: tap Open buzzers after reading the clue" });
+    kids.push(card(`${c.category} · ${p.cur.bet != null ? `Bonus: ${pname(p.cur.player)} bets ${fmt(p.cur.bet)}` : c.points}`, c,
+      p.cur.stage === "bonus" ? h("div", { class: "warn", text: "Bonus square! The TV shows only BONUS until the bet is in." }) : buzzLine));
+  } else if (roundDone()) {
+    kids.push(h("div", { class: "qcard" }, h("div", { class: "lbl", text: `End of the ${ROUND_NAME[p.round]}` })));
+  } else {
+    const R = S.game.rounds[p.round];
+    const rows = Math.max(...R.cats.map((c) => c.clues.length));
+    const grid = h("div", { class: "hboard", style: `grid-template-columns:repeat(${R.cats.length},minmax(0,1fr))` });
+    R.cats.forEach((cat) => grid.append(h("div", { class: "hcat", text: cat.name })));
+    for (let r = 0; r < rows; r++) R.cats.forEach((cat) => {
+      const c = cat.clues[r];
+      if (!c) { grid.append(h("div")); return; }
+      const used = p.used.includes(c.id);
+      grid.append(h("button", { class: "htile" + (used ? " used" : ""), disabled: used, onclick: () => act({ type: "pick", id: c.id }) },
+        c.points, p.bonus.includes(c.id) && !used ? h("span", { class: "star", text: "★" }) : null));
+    });
+    kids.push(h("div", { class: "muted", text: `${ROUND_NAME[p.round][0].toUpperCase()}${ROUND_NAME[p.round].slice(1)} · tap the square the player picks (★ = bonus)` }), grid);
+  }
+  kids.push(h("div", { class: "ctl" }, controlItems()));
+  el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+}
+
+// ---------------- a player's phone: the buzzer, and the private final bet and answer
+function renderPlayer() {
+  const p = S.play, me = S.myPlayer;
+  const tvNow = Date.now() - S.clockOffset;                     // the TV phone's clock
+  const c = p && p.cur, f = p && p.final;
+  const lockedFor = c && c.buzz && me != null ? (c.buzz.locked[me] || 0) - tvNow : 0;
+  // redraw only when something this screen shows has changed (so typing is not wiped out)
+  const key = JSON.stringify([S.hostStatus, !!(S.hostConn && S.hostConn.open), me, !!S.game, p && p.round, p && p.scores,
+    c && [c.id, c.stage, c.player, c.judged[me], c.buzz && [c.buzz.open, c.buzz.winner]], lockedFor > 0,
+    f && [f.stage, f.players, (f.sub || {})[me], f.judged[me]], me == null ? S.counts : null, S.rules, players().map((x) => x && x.name)]);
+  if (key === S.playerKey) return;
+  S.playerKey = key;
+  const el = $("#host");
+  const kids = [h("div", { class: "row" }, h("b", { style: "font-size:22px", text: "Turk's Quiz Show · buzzer" }), h("span", { style: "flex:1" }),
+    me != null && p ? h("button", { class: "btn small", onclick: () => { S.myPlayer = null; LS.del("turks-quiz-show:myplayer"); S.playerKey = null; renderPlayer(); } }, "Change player") : null,
+    h("button", { class: "btn small", onclick: () => leaveGame(false) }, "Leave"))];
+  kids.push(h("div", { class: "status" }, S.hostStatus, S.hostConn && S.hostConn.open ? null : h("button", { class: "btn small", style: "margin-left:8px",
+    onclick: () => startRemote(LS.get("turks-quiz-show:hostcode", ""), "player") }, "Reconnect")));
+  if (!p || !S.game) { kids.push(h("p", { class: "muted", text: "Waiting for the TV phone ..." })); el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles")); return; }
+  if (me == null) {
+    kids.push(h("h2", { text: T("Who are you?", "Which team are you on?") }), ...range(p.scores.length).map((i) => {
+      const n = buzzerCounts()[i] || 0, taken = S.rules.oneBuzzer && n > 0;
+      return h("button", { class: "btn pickme", disabled: taken,
+        onclick: () => { S.myPlayer = i; LS.set("turks-quiz-show:myplayer", i); sendToTV({ t: "claim", player: i }); S.playerKey = null; renderPlayer(); } },
+        face(i), h("span", { text: pname(i) + (taken ? "   (has its buzzer)" : n ? `   (${n} phone${n > 1 ? "s" : ""})` : "") }));
+    }));
+    el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+    return;
+  }
+  kids.push(h("div", { class: "me" }, face(me), h("div", {}, h("div", { class: "nm", text: pname(me) }),
+    h("div", { class: "pts" + (p.scores[me] < 0 ? " neg" : ""), text: fmt(p.scores[me]) }))));
+  const box = (cls, text, onTap) => h("button", { class: `buzz ${cls}`, onpointerdown: onTap ? (e) => { e.preventDefault(); onTap(e); } : null }, text);
+  const buzz = (e) => { if (sendToTV({ t: "buzz" })) { e.currentTarget.classList.add("sent"); } };
+  let big;
+  if (p.round === "end") {
+    const best = Math.max(...p.scores);
+    big = box(p.scores[me] === best ? "first" : "wait", p.scores[me] === best ? T("You win! 🎉", "Your team wins! 🎉") : `Game over · ${fmt(p.scores[me])}`);
+  } else if (p.round === "final") {
+    big = playerFinal(me);
+  } else if (!c) {
+    big = box("wait", "Wait for the clue");
+  } else if (c.stage === "bonus" || c.player != null) {
+    big = c.player === me ? box("first", T("Your bonus: answer now!", "Your team's bonus: answer now!")) : box("wait", c.player != null ? `${pname(c.player)}'s bonus square` : "Bonus square!");
+  } else if (c.judged[me]) {
+    big = box(c.judged[me], c.judged[me] === "right" ? "✓ Right!" : "✗ Wrong");
+  } else if (c.stage === "question") {
+    big = box("wait", "The question is on the TV");
+  } else if (c.buzz && c.buzz.winner === me) {
+    big = box("first", T("You're first! Answer now", "Your team is first! Answer now"));
+  } else if (c.buzz && c.buzz.winner != null) {
+    big = box("wait", `${pname(c.buzz.winner)} was first`);
+  } else if (lockedFor > 0) {
+    big = box("locked", "Too early! Wait ...");
+    setTimeout(() => { S.playerKey = null; renderPlayer(); }, lockedFor + 60);
+  } else if (c.buzz && c.buzz.open) {
+    big = box("open", "BUZZ!", buzz);
+  } else {
+    big = box("ready", "Get ready ...", buzz);             // tapping now locks you out for a moment
+  }
+  kids.push(big);
+  el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+}
+function playerFinal(me) {
+  const p = S.play, f = p.final, sub = (f.sub || {})[me] || {}, fc = S.game.final;
+  const boxEl = (...k) => h("div", { class: "fbox" }, h("div", { class: "lbl", text: `Final · ${fc.category}` }), ...k);
+  if (!f.players.includes(me)) return boxEl(h("div", { text: T("You sit out", "Your team sits out") + " the final (0 points or less)." }));
+  if (f.stage === "category") {
+    const mx = p.scores[me];
+    const inp = h("input", { type: "number", inputmode: "numeric", min: 0, placeholder: `0 to ${mx}`, value: sub.bet != null ? sub.bet : null });
+    return boxEl(h("div", { text: `${T("Your", "Your team's")} secret bet (0 to ${fmt(mx)}):` }), inp,
+      h("button", { class: "btn primary", onclick: () => {
+        const v = parseInt(inp.value, 10);
+        if (!(v >= 0 && v <= mx)) return toast(`Bet 0 to ${fmt(mx)}.`);
+        sendToTV({ t: "finalBet", bet: v });
+      } }, sub.bet != null ? "Change bet" : "Send bet"),
+      sub.bet != null ? h("div", { class: "ok", text: `✓ Bet in: ${fmt(sub.bet)}. You can change it until the clue is shown.` }) : null);
+  }
+  if (f.stage === "clue") {
+    const inp = h("input", { type: "text", placeholder: "What is ...?", maxlength: 120, value: sub.answer || null, autocomplete: "off" });
+    return boxEl(h("div", { class: "fclue", text: fc.answer }),
+      sub.bet == null ? h("div", { class: "warn", text: "No bet was sent: tell the host your bet." }) : h("div", { class: "muted", text: `Your bet: ${fmt(sub.bet)}` }),
+      h("div", { text: T("Your answer:", "Your team's answer:") }), inp,
+      h("button", { class: "btn primary", onclick: () => {
+        if (!inp.value.trim()) return toast("Type your answer first.");
+        sendToTV({ t: "finalAnswer", text: inp.value.trim() });
+      } }, sub.answer ? "Change answer" : "Send answer"),
+      sub.answer ? h("div", { class: "ok", text: "✓ Answer in. You can change it until the question is shown." }) : null);
+  }
+  const res = f.judged[me];
+  return boxEl(h("div", { class: "fclue", text: fc.answer }),
+    h("div", { text: `${T("Your", "Your team's")} answer: ${sub.answer || "(none sent)"}` }),
+    h("div", { text: `${T("Your", "Your team's")} bet: ${sub.bet != null ? fmt(sub.bet) : "(none sent)"}` }),
+    res ? h("div", { class: res === "right" ? "ok" : "err", style: "font-size:24px;font-weight:800",
+      text: res === "right" ? `✓ Right! +${fmt(f.bets[me])}` : `✗ Wrong. -${fmt(f.bets[me])}` })
+        : h("div", { class: "muted", text: "Waiting for the host ..." }));
+}
+
+// ---------------- the host's phone, not linked (host view)
+function renderHostView() {
+  const el = $("#host"), g = S.parsed && S.parsed.game, hv = S.hv;
+  const kids = [h("div", { class: "row" }, h("b", { style: "font-size:22px", text: "Turk's Quiz Show · host view" }), h("span", { style: "flex:1" }),
+    h("button", { class: "btn small", onclick: () => leaveGame(false) }, "Setup"))];
+  if (!g) { kids.push(h("p", { text: "Load the game first (Setup > Load game)." })); el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles")); return; }
+  kids.push(h("div", { class: "status", text: "Not linked: when a player picks a square on the TV, tap the same square here to see its question." }));
+  const tabs = ["first", "second", "final"].filter((r) => (r === "final" ? g.final : g.rounds[r]));
+  kids.push(h("div", { class: "tabs" }, tabs.map((r) => h("button", { class: "c" + (hv.round === r ? " on" : ""),
+    onclick: () => { hv.round = r; hv.open = null; LS.set("turks-quiz-show:hv", hv); renderHostView(); } }, r === "first" ? "First" : r === "second" ? "Second" : "Final")),
+    h("span", { style: "flex:1" }), h("button", { class: "c", onclick: () => { if (confirm("Clear the used squares?")) { hv.used = []; hv.open = null; LS.set("turks-quiz-show:hv", hv); renderHostView(); } } }, "Reset")));
+  const index = {};
+  for (const R of Object.values(g.rounds)) for (const cat of R.cats) for (const c of cat.clues) index[c.id] = c;
+  const openId = hv.round === "final" ? "final" : hv.open;
+  const c = openId === "final" ? g.final : index[openId];
+  if (c) {
+    kids.push(h("div", { class: "qcard" }, h("div", { class: "lbl", text: openId === "final" ? `Final · ${c.category}` : `${c.category} · ${c.points}${c.bonus === "Y" ? " · bonus (Y)" : ""}` }),
+      h("div", { class: "clue", text: c.answer }),
+      c.media ? h("div", { class: "media", text: `${VID_EXT.test(c.media) ? "🎬 video" : "📷 photo"}: ${c.media}` }) : null,
+      h("div", { class: "q" }, h("small", { text: "The question" }), c.question)));
+    if (openId !== "final") kids.push(h("div", { class: "ctl" },
+      h("button", { class: "c go", onclick: () => { hv.used.push(openId); hv.open = null; LS.set("turks-quiz-show:hv", hv); renderHostView(); } }, "Done"),
+      h("button", { class: "c", onclick: () => { hv.open = null; LS.set("turks-quiz-show:hv", hv); renderHostView(); } }, "Back")));
+  } else {
+    const R = g.rounds[hv.round];
+    const rows = Math.max(...R.cats.map((x) => x.clues.length));
+    const grid = h("div", { class: "hboard", style: `grid-template-columns:repeat(${R.cats.length},minmax(0,1fr))` });
+    R.cats.forEach((cat) => grid.append(h("div", { class: "hcat", text: cat.name })));
+    for (let r = 0; r < rows; r++) R.cats.forEach((cat) => {
+      const x = cat.clues[r];
+      if (!x) { grid.append(h("div")); return; }
+      const used = hv.used.includes(x.id);
+      grid.append(h("button", { class: "htile" + (used ? " used" : ""), onclick: () => { hv.open = x.id; LS.set("turks-quiz-show:hv", hv); renderHostView(); } }, x.points));
+    });
+    kids.push(grid);
+  }
+  el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+}
+
+// ------------------------------------------------------------------------------------------------ linking (PeerJS)
+function startPeerTV() {
+  if (S.peer) return;
+  if (typeof Peer === "undefined") { S.tvStatus = "linking is not available (no internet?)"; renderCode(); return; }
+  if (!S.code) { S.code = newCode(); LS.set("turks-quiz-show:code", S.code); }
+  let tries = 0;
+  const open = () => {
+    const peer = new Peer(PEER_PREFIX + S.code);
+    S.peer = peer;
+    S.tvStatus = "connecting ..."; renderCode();
+    peer.on("open", () => { S.tvStatus = "ready"; renderCode(); });
+    peer.on("connection", (conn) => {
+      conn.whatisRole = "host";
+      conn.on("open", () => { S.conns.push(conn); sendFull(conn); renderCode(); });
+      conn.on("data", (msg) => {
+        if (!msg) return;
+        if (msg.t === "hello") { conn.whatisRole = msg.role === "player" ? "player" : "host"; sendFull(conn); renderCode(); return; }
+        if (conn.whatisRole === "player") {
+          if (msg.t === "claim") {
+            const i = Number(msg.player);
+            const valid = Number.isInteger(i) && S.play && i >= 0 && i < S.play.scores.length;
+            const taken = valid && S.settings.oneBuzzer &&
+              S.conns.some((o) => o !== conn && o.open && o.whatisRole === "player" && o.whatisPlayer === i);
+            conn.whatisPlayer = valid && !taken ? i : null;
+            if (taken) conn.send({ t: "claimRefused", player: i });
+            renderAll(); broadcast(); return;
+          }
+          const me = conn.whatisPlayer;
+          if (me == null) return;
+          if (msg.t === "buzz") apply({ type: "buzz", player: me });
+          else if (msg.t === "finalBet") apply({ type: "finalBet", player: me, bet: msg.bet });
+          else if (msg.t === "finalAnswer") apply({ type: "finalAnswer", player: me, text: msg.text });
+          return;
+        }
+        if (msg.t === "act" && msg.a && !["buzz", "finalBet", "finalAnswer"].includes(msg.a.type)) apply(msg.a);
+      });
+      conn.on("close", () => { S.conns = S.conns.filter((c) => c !== conn); renderAll(); broadcast(); });
+      conn.on("error", () => {});
+    });
+    peer.on("disconnected", () => { if (!peer.destroyed && S.peer === peer) setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
+    peer.on("error", (err) => {
+      if (err.type === "unavailable-id") {             // the code is still held from before a reload: wait, then retry
+        peer.destroy(); S.peer = null;
+        if (++tries < 6) { S.tvStatus = "code still in use, retrying ..."; renderCode(); setTimeout(open, 5000); }
+        else { S.code = newCode(); LS.set("turks-quiz-show:code", S.code); tries = 0; open(); }
+      } else if (err.type !== "peer-unavailable") { S.tvStatus = `link problem (${err.type})`; renderCode(); }
+    });
+  };
+  open();
+}
+function stopPeer() {
+  if (S.peer) { try { S.peer.destroy(); } catch (e) { /* fine */ } }
+  S.peer = null; S.conns = []; S.hostConn = null;
+}
+function sendFull(conn) {
+  if (!conn.open || !S.play) return;
+  conn.send({ t: "full", game: S.game, players: S.players.slice(0, S.play.scores.length).map((p) => ({ name: p.name, thumb: p.thumb })),
+              play: S.play, joined: buzzers(), counts: buzzerCounts(), rules: rules(), now: Date.now() });
+}
+const rules = () => ({ mode: S.settings.mode, oneBuzzer: !!S.settings.oneBuzzer, skin: S.settings.skin, timer: S.settings.timer,
+                       finalTimer: S.settings.finalTimer, buzzOpen: S.settings.buzzOpen, buzzLock: S.settings.buzzLock });
+function broadcast() {
+  if (S.role !== "tv" && S.role !== "one") return;
+  const msg = { t: "state", play: S.play, joined: buzzers(), counts: buzzerCounts(), rules: rules(), now: Date.now() };
+  for (const c of S.conns) if (c.open) c.send(msg);
+}
+
+/* The host's phone (role "host") or a player's buzzer phone (role "player") joins the TV phone by its code. */
+function startRemote(code, role) {
+  code = String(code || "").trim().toUpperCase();
+  if (!/^[A-Z]{4}$/.test(code)) { toast("The code is the 4 letters shown at the top of the TV."); return; }
+  LS.set("turks-quiz-show:hostcode", code);
+  S.role = role; S.play = null; S.game = null; S.joined = []; S.playerKey = null;
+  if (role === "player") { S.myPlayer = LS.get("turks-quiz-show:myplayer", null); S.sent = {}; }
+  keepAwake();                                   // buzzers and the host's phone stay on too
+  view("host");
+  stopPeer();
+  const what = role === "player" ? "buzzer" : "host";
+  if (typeof Peer === "undefined") { S.hostStatus = "Linking is not available (no internet?)."; renderAll(); return; }
+  S.hostStatus = `Connecting to the TV phone (${code}) ...`; renderAll();
+  const peer = new Peer();
+  S.peer = peer;
+  peer.on("open", () => {
+    const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
+    S.hostConn = conn;
+    conn.on("open", () => {
+      S.hostStatus = `Connected to the TV phone (${code}) as the ${what}.`;
+      conn.send({ t: "hello", role });
+      if (role === "player" && S.myPlayer != null) conn.send({ t: "claim", player: S.myPlayer });
+      renderAll();
+    });
+    conn.on("data", (msg) => {
+      if (!msg) return;
+      if (msg.t === "full") { S.game = msg.game; S.hostPlayers = msg.players; }
+      if (msg.play) { S.play = msg.play; S.clockOffset = Date.now() - msg.now; buildIndex(); }
+      if (msg.joined) S.joined = msg.joined;
+      if (msg.counts) S.counts = msg.counts;
+      if (msg.rules) { S.rules = msg.rules; applySkin(msg.rules.skin); }   // linked phones follow the TV phone's skin
+      if (msg.t === "claimRefused") {
+        S.myPlayer = null; LS.del("turks-quiz-show:myplayer"); S.playerKey = null;
+        toast(`${pname(msg.player)} already has its buzzer (one phone each in this game).`, 4000);
+      }
+      if (role === "player" && S.myPlayer != null && S.play && S.myPlayer >= S.play.scores.length) S.myPlayer = null;
+      renderAll();
+    });
+    conn.on("close", () => { S.hostStatus = "Lost the TV phone."; S.hostConn = null; renderAll(); });
+  });
+  peer.on("error", (err) => {
+    S.hostStatus = err.type === "peer-unavailable" ? `No TV phone is showing the code ${code}. Check the code on the TV.`
+                                                   : `Link problem (${err.type}).`;
+    renderAll();
+  });
+  peer.on("disconnected", () => { if (!peer.destroyed && S.peer === peer) setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
+}
+const startHost = (code) => startRemote(code, "host");
+function sendToTV(msg) {
+  if (S.hostConn && S.hostConn.open) { S.hostConn.send(msg); return true; }
+  toast("Not connected to the TV phone.");
+  return false;
+}
+
+// ------------------------------------------------------------------------------------------------ start and leave
+function startGame(role, fresh) {
+  unlockMedia();                                 // first: still inside the tap
+  if (fresh) {
+    S.game = JSON.parse(JSON.stringify(S.parsed.game));
+    LS.set("turks-quiz-show:game", S.game);
+    S.play = { round: "first", scores: Array(S.settings.count).fill(0), used: [], bonus: chooseBonus(S.game),
+               cur: null, final: null, started: new Date().toLocaleString() };
+    S.history = [];
+  }
+  S.play.role = role;
+  savePlay();
+  buildIndex();
+  S.role = role;
+  S.ui.bonusPlayer = null;
+  keepAwake();
+  view("show");
+  renderShow();
+  startPeerTV();                                 // both modes: the host's phone and the players' buzzers join with its code
+}
+function leaveGame(finished) {          // finished: the game is over, so it is not offered as "Continue"
+  if (finished && S.role !== "host") LS.del("turks-quiz-show:play");
+  stopPeer();
+  try { if (S.wake) S.wake.release(); } catch (e) { /* fine */ }
+  stopAwakeVideo();
+  setMedia(null, null);
+  S.role = null;
+  applySkin(S.settings.skin);
+  S.game = LS.get("turks-quiz-show:game", null);           // this phone's own saved game (the host's phone showed the TV's)
+  S.play = LS.get("turks-quiz-show:play", null);
+  if (S.play && !S.game) S.play = null;
+  view("setup");
+  renderSetup();
+}
+
+// ------------------------------------------------------------------------------------------------ setup screen
+function renderSetup() {
+  const el = $("#setup");
+  const pr = S.parsed, ok = pr && pr.game && !pr.errors.length;
+  const n = S.settings.count;
+  const kids = [h("h1", { class: "logo" }, "Turk's ", h("span", { text: "Quiz Show" })),
+    h("div", { class: "sub", text: "A family quiz show. The clue goes on the TV, and you answer with a question." }),
+    h("div", { class: "row" }, h("span", { text: "Skin:" }),
+      h("select", { onchange: (e) => { S.settings.skin = e.target.value; saveSettings(); applySkin(S.settings.skin); } },
+        SKINS.map(([v, t]) => h("option", { value: v, selected: v === S.settings.skin, text: t }))))];
+
+  // joining someone else's game (host's phone, buzzer, host view): nothing else on this screen is needed
+  const codeIn = h("input", { class: "code", maxlength: 4, placeholder: "CODE", value: LS.get("turks-quiz-show:hostcode", "") || "", autocapitalize: "characters", autocomplete: "off" });
+  kids.push(h("details", { class: "card join" }, h("summary", {}, h("b", { text: "Joining a game shown on another phone? " }), h("span", { class: "muted", text: "(host's phone or buzzer)" })),
+    h("div", { class: "row" }, h("span", { text: "Code from the top of the TV:" }), codeIn),
+    h("div", { class: "row" }, h("button", { class: "btn go", onclick: () => startHost(codeIn.value) }, "Host's phone"),
+      h("button", { class: "btn go", onclick: () => startRemote(codeIn.value, "player") }, "Buzzer (player or team)")),
+    h("div", { class: "muted", text: "Not linking? Host view: load the same game below (1. The game), then:" }),
+    h("div", { class: "row" }, h("button", { class: "btn", disabled: !(pr && pr.game), onclick: () => { S.role = "hostview"; view("host"); renderHostView(); } }, "Host view (not linked)"))));
+
+  // the game: a ready-made pick list, and the original upload
+  const gameCard = h("div", { class: "card" }, h("h2", { text: "1. The game" }));
+  if (CATALOG === null) gameCard.append(h("p", { class: "muted", text: "Loading ready-made games..." }));
+  else if (CATALOG.length) {
+    gameCard.append(h("p", { class: "pickhint", text: "Pick a ready-made game, or upload your own spreadsheet." }));
+    gameCard.append(h("div", { class: "picks", role: "listbox", "aria-label": "Ready-made games" }, CATALOG.map((g) => {
+      const on = S.book && S.book.builtin === g.file;
+      return h("button", { type: "button", class: "pick" + (on ? " on" : ""), role: "option", "aria-selected": on ? "true" : "false",
+        onclick: () => selectBuiltin(g) },
+        h("span", { class: "pick-title", text: g.title }),
+        g.audience ? h("span", { class: "aud " + (String(g.audience).toLowerCase() === "adults" ? "adults" : "kids"), text: g.audience }) : null);
+    })));
+  }
+  if (S.catalogError) gameCard.append(h("p", { class: "warn", text: S.catalogError }));
+  gameCard.append(h("div", { class: "or", text: "Or upload your own" }),
+    h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: () => $("#files").click() }, "Load spreadsheet..."),
+      h("span", { class: "muted", text: "Excel, Numbers or CSV, plus any photos and videos (tap Select, then the files)." })));
+  if (S.book) {
+    const when = S.book.builtin ? "ready-made" : `loaded ${S.book.loaded || ""}`;
+    gameCard.append(h("div", { class: "loadedline" }, h("b", { text: S.book.file }), h("span", { class: "muted", text: `  · ${when}` })));
+    if (S.book.sheets && S.book.sheets.length > 1) {
+      const sel = h("select", { onchange: (e) => { S.book.sheet = +e.target.value; LS.set("turks-quiz-show:book", S.book); parseCurrent(); renderSetup(); } },
+        S.book.sheets.map((s, i) => h("option", { value: i, selected: i === S.book.sheet, text: s.name })));
+      gameCard.append(h("div", { class: "row" }, h("span", { text: "Sheet:" }), sel));
+    }
+    if (pr && pr.game) {
+      const g = pr.game, R1 = g.rounds.first, R2 = g.rounds.second;
+      const desc = (R, name) => (R ? `${name}: ${R.cats.length} categories, ${R.cats.reduce((s, c) => s + c.clues.length, 0)} clues` : `${name}: none`);
+      gameCard.append(h("div", { class: "muted", text: `${desc(R1, "First round")} · ${desc(R2, "second round")} · final: ${g.final ? "yes" : "none"} · photos / videos: ${S.media.length}` }));
+    }
+    if (pr && (pr.errors.length || pr.warnings.length)) {
+      gameCard.append(h("ul", { class: "probs" }, pr.errors.map((e) => h("li", { class: "err", text: e })),
+        pr.warnings.map((w) => h("li", { class: "warn", text: w }))));
+    } else if (ok) gameCard.append(h("div", { class: "ok", text: "✓ Ready to play." }));
+  } else if (CATALOG !== null) gameCard.append(h("p", { class: "muted", text: "No game selected yet." }));
+  if (S.loadNote && S.loadNote.length) gameCard.append(h("div", { class: "muted", style: "margin-top:6px" }, S.loadNote.join(" ")));
+  kids.push(gameCard);
+
+  // players
+  const setMode = (mode) => {
+    const from = S.settings.mode === "teams" ? "Team" : "Player", to = mode === "teams" ? "Team" : "Player";
+    S.players.forEach((pl, i) => { if (pl.name === `${from} ${i + 1}`) pl.name = `${to} ${i + 1}`; });
+    S.settings.mode = mode; saveSettings(); savePlayers(); renderSetup();
+  };
+  const pc = h("div", { class: "card" }, h("h2", { text: "2. Players or teams" }),
+    h("div", { class: "row" }, h("span", { text: "Playing as:" }),
+      h("select", { onchange: (e) => setMode(e.target.value) },
+        h("option", { value: "players", selected: !teams(), text: "players" }),
+        h("option", { value: "teams", selected: teams(), text: "teams (several people each)" }))),
+    h("div", { class: "row" }, h("span", { text: T("How many players:", "How many teams:") }), h("select", { onchange: (e) => { S.settings.count = +e.target.value; saveSettings(); renderSetup(); } },
+      range(MAX_PLAYERS).map((k) => k + 1).map((k) => h("option", { value: k, selected: k === n, text: k })))));
+  for (let i = 0; i < n; i++) {
+    const pl = S.players[i];
+    pc.append(h("div", { class: "prow" },
+      h("button", { class: "face", style: `background:${COLORS[i]}`, title: "Choose a photo",
+        onclick: () => { S.photoFor = i; $("#photo").click(); } }, pl.photo ? h("img", { src: pl.photo, alt: "" }) : "📷"),
+      h("input", { type: "text", value: pl.name, maxlength: 18, onchange: (e) => { pl.name = e.target.value.trim() || defaultName(i); savePlayers(); } }),
+      pl.photo ? h("button", { class: "btn small", onclick: () => { pl.photo = pl.thumb = null; savePlayers(); renderSetup(); } }, "No photo") : null));
+  }
+  pc.append(h("div", { class: "muted", text: "Tap a circle to choose a photo. Names and photos are remembered on this phone." }));
+  kids.push(pc);
+
+  // settings
+  const tsel = (val, opts, fn) => h("select", { onchange: (e) => fn(+e.target.value) },
+    opts.map(([v, t]) => h("option", { value: v, selected: v === val, text: t })));
+  const buzzCard = h("div", { class: "card" }, h("h2", { text: "Buzzers (players' phones)" }),
+    h("div", { class: "row" }, h("span", { text: "Buzzers open:" }),
+      h("select", { onchange: (e) => { S.settings.buzzOpen = e.target.value; saveSettings(); } },
+        h("option", { value: "host", selected: S.settings.buzzOpen !== "auto", text: "when the host taps Open buzzers" }),
+        h("option", { value: "auto", selected: S.settings.buzzOpen === "auto", text: "automatically when the clue appears" }))),
+    h("div", { class: "row" }, h("span", { text: "Buzzing too early locks the player out for:" }),
+      h("select", { onchange: (e) => { S.settings.buzzLock = +e.target.value; saveSettings(); } },
+        [[0, "no lockout"], [250, "0.25 second"], [500, "0.5 second"], [1000, "1 second"]].map(([v, t]) =>
+          h("option", { value: v, selected: v === S.settings.buzzLock, text: t })))),
+    h("div", { class: "row" }, h("span", { text: "Buzzer phones per player / team:" }),
+      h("select", { onchange: (e) => { S.settings.oneBuzzer = e.target.value === "one"; saveSettings(); } },
+        h("option", { value: "any", selected: !S.settings.oneBuzzer, text: "any number" }),
+        h("option", { value: "one", selected: !!S.settings.oneBuzzer, text: "one (the fairest for teams)" }))),
+    h("div", { class: "muted", text: "Optional: if no player joins with a phone, the game plays without buzzers." }));
+  kids.push(h("div", { class: "card" }, h("h2", { text: "3. Timer" }),
+    h("div", { class: "row" }, h("span", { text: "Clue timer:" }),
+      tsel(S.settings.timer, [[0, "Off"], [10, "10 seconds"], [15, "15 seconds"], [20, "20 seconds"], [30, "30 seconds"], [45, "45 seconds"], [60, "60 seconds"]],
+        (v) => { S.settings.timer = v; saveSettings(); }),
+      h("span", { text: "Final:" }),
+      tsel(S.settings.finalTimer, [[0, "Off"], [30, "30 seconds"], [45, "45 seconds"], [60, "60 seconds"], [90, "90 seconds"]],
+        (v) => { S.settings.finalTimer = v; saveSettings(); })),
+    h("div", { class: "muted", text: "With the timer off you can still start it from the buttons for a single clue." })));
+  kids.push(buzzCard);
+
+  // play: how, then Go (the last thing on the screen, so everything above can be set first)
+  const playCard = h("div", { class: "card" }, h("h2", { text: "4. Play" }));
+  const saved = S.play && S.game;
+  const pm = S.settings.playMode === "tv" ? "tv" : "one";
+  const radio = (v, title, note) => h("label", { class: "choice" },
+    h("input", { type: "radio", name: "playmode", value: v, checked: pm === v,
+      onchange: () => { S.settings.playMode = v; saveSettings(); } }), h("span", {}, h("b", { text: title }), h("br"), h("span", { class: "muted", text: note })));
+  playCard.append(h("div", { text: "Play on:" }),
+    radio("one", "One phone", "This phone is the board and the buttons (buzzers can still join)."),
+    radio("tv", "TV phone, linked", "This phone shows the game; the host's phone runs it."));
+  if (saved) {
+    const p = S.play;
+    playCard.append(h("div", { class: "muted", style: "margin-top:10px", text: `Game in progress (${ROUND_NAME[p.round]}, started ${p.started || ""}): ` +
+      range(p.scores.length).map((i) => `${pname(i)} ${fmt(p.scores[i])}`).join(", ") }),
+      h("button", { class: "btn go wide", onclick: () => startGame(S.settings.playMode === "tv" ? "tv" : "one", false) }, "Continue the game in progress"));
+  }
+  playCard.append(h("button", { class: "btn primary gobig", disabled: !ok, onclick: () => {
+    if (saved && !confirm("Start a new game? The game in progress will be lost.")) return;
+    startGame(S.settings.playMode === "tv" ? "tv" : "one", true);
+  } }, saved ? "Go! (new game)" : "Go!"));
+  if (!ok) playCard.append(h("div", { class: "muted", text: "Pick a ready-made game, or load a spreadsheet, first (1. The game)." }));
+  kids.push(playCard);
+
+  kids.push(helpCard());
+  kids.push(h("div", { class: "ver" }, `Turk's Quiz Show · ${VERSION}`));
+  el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+}
+
+function helpCard() {
+  const t = (rows) => h("table", {}, rows.map((r, i) => h("tr", {}, r.map((c) => h(i ? "td" : "th", { text: c })))));
+  return h("div", { class: "card help" }, h("h2", { text: "How to play" }),
+    h("details", {}, h("summary", { text: "The spreadsheet" }),
+      h("p", { text: "One sheet holds the whole game. The first row has these headings (any order):" }),
+      t([["Column", "What to put in it"],
+         ["Comment", "Blank = use the row. Anything typed here = skip the row."],
+         ["Round", "first, second or final"],
+         ["Category", "The category (spelled the same for all its clues)"],
+         ["Points", "For example 100-500 in the first round, 200-1000 in the second. Blank for the final."],
+         ["Question", "What the players must say, like \"What is Paris?\" (the host sees it)"],
+         ["Answer", "The clue shown on the TV"],
+         ["Bonus", "Y = a bonus square. N = never a bonus. Blank: if no square of the round is Y, the game picks 1 at random in the first round and 2 in the second."],
+         ["Note", "Yours. Turk's Quiz Show ignores it."],
+         ["Media", "Optional: the file name of a photo or video shown with the clue (the final can have one too)."]]),
+      h("p", { text: "Put the spreadsheet and its photos and videos in one folder (OneDrive, iCloud ...). Load game > Browse > that folder > Select > tap the spreadsheet and every photo / video > Open. Load only the spreadsheet again later and the photos already loaded are kept." }),
+      h("p", { text: "Ready-made games are listed under 1. The game. To add another one later, drop a JSON file in games/ and add one line to games/index.json (see the quiz-show README)." }),
+      h("p", {}, "A sample spreadsheet to copy, with pictures and a video: ", h("a", { href: "sample/quiz-show-sample.zip", text: "quiz-show-sample.zip" }),
+        ". On the iPhone: tap it, Download, then open it in Files to unzip it.")),
+    h("details", {}, h("summary", { text: "Playing" }),
+      h("p", { text: "Tap a square: the clue fills the screen. The players answer out loud with a question. Tap ✓ or ✗ for a player: right adds the points, wrong takes them away, and others can still try. Show question shows it on the TV. Board goes back to the board." }),
+      h("p", { text: "Bonus square: tap who found it and type the bet (up to their score, or up to the round's top value if that is more). Right adds the bet, wrong takes it away." }),
+      h("p", { text: "Final: players with more than 0 points write their bet on paper after seeing the category. After the question is shown, type each bet and tap ✓ or ✗." }),
+      h("p", { text: "Home (during a game) asks before going back to this screen, and it keeps the saved game. ☰ (top right) has Undo, Change scores, Settings (skin, timers, buzzers - they can change during a game), Skip, Back to setup and All Turk's Puzzles. The game is saved as you play: closing the page does not lose it, and Back to setup > Continue picks it up again. Starting a new game asks before it replaces the saved one." })),
+    h("details", {}, h("summary", { text: "On the TV" }),
+      h("p", { text: "Turn the phone sideways, Rotation Lock off. Control Center > Screen Mirroring > your TV. Best opened from the Home Screen icon (Share > Add to Home Screen): no Safari bars. The Home Screen icon keeps its own saved game, players and photos, separate from Safari." }),
+      h("p", { text: "Settings > Display & Brightness > Auto-Lock > Never while playing: if the phone locks, mirroring stops." }),
+      h("p", { text: "Skin (top of this screen, or ☰ > Settings during a game): Original, Christmas (with falling snow) or Easter (pastel colors and confetti). The host's phone and the buzzers follow the TV phone's skin." }),
+      h("p", { text: "Video sound: if a video plays without sound, tap \"Tap for sound\" on the TV phone." }),
+      h("p", { text: "Sounds: video sound, the timer's beep (when the clue timer is on) and the buzz-in sound. On newer iPhones they play even with the phone on silent; on older ones the beeps need the silent switch off. While mirroring, the sound comes from the TV: check its volume." })),
+    h("details", {}, h("summary", { text: "Two phones (linked)" }),
+      h("p", { text: "TV phone: 4. Play > TV phone, linked > Go!. A 4-letter code shows at the top of the TV. Host's phone: open Turk's Quiz Show, tap “Joining a game shown on another phone?”, type the code, tap Host's phone. The host's phone shows the board, the question of each clue (privately), and all the buttons. Both phones need the internet (best: the same Wi-Fi)." }),
+      h("p", { text: "If linking does not work: run the game on the TV phone as one phone, and on the host's phone load the same game and use Host view: tap the same square to see its question." })),
+    h("details", {}, h("summary", { text: "Buzzers (players' phones)" }),
+      h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button. The TV shows 📱 next to players with a buzzer (📱×3 = three phones)." }),
+      h("p", { text: "Teams: set Playing as to teams and name the teams (a team photo is fun). Each team member picks the team on their own phone. All of a team's phones are one buzzer: the first of them to buzz counts for the team, and they all show \"Your team is first!\". In the final, any team member can send the team's bet and answer; every phone of the team shows what was sent, and the latest one counts. The setting Buzzer phones per player / team can allow only one phone each, so a team with more phones has no edge." }),
+      h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first buzz to arrive wins: the TV beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off)." }),
+      h("p", { text: "Screens stay on during the game: newer iPhones and iPads are asked to keep the screen on, and older ones play a tiny invisible silent video, which keeps most of them awake. If one still locks, set Settings > Display & Brightness > Auto-Lock to Never for game night." }),
+      h("p", { text: "Tap ✓ or ✗ as usual. After a wrong answer the buzzers open again for the players who have not answered. Players without a phone still play: the host taps their name." }),
+      h("p", { text: "Final: players with a buzzer type their bet on their phone after seeing the category, and their answer after seeing the clue - both secret. The TV shows only who is in. After Show question, the host sees each answer and bet and taps ✓ or ✗. Everyone should be on the home Wi-Fi: the first buzz to arrive wins, and Wi-Fi keeps that fair." })),
+    h("details", {}, h("summary", { text: "Privacy" }),
+      h("p", { text: "The spreadsheet, photos and videos are read on the phone and kept there. Nothing is uploaded. When two phones link, the game goes directly from one phone to the other; a free introduction service (PeerJS) only passes the 4-letter code." })));
+}
+
+$("#files").addEventListener("change", (e) => { const f = e.target.files; loadFiles(f).finally(() => { e.target.value = ""; }); });
+$("#photo").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (!f || S.photoFor == null) return;
+  try {
+    const pl = S.players[S.photoFor];
+    pl.photo = await photoData(f, 240);
+    pl.thumb = await photoData(f, 72);
+    savePlayers();
+  } catch (err) { toast("That photo could not be read."); }
+  renderSetup();
+});
+
+// ------------------------------------------------------------------------------------------------ home (back to setup) and All Turk's Puzzles
+let leaveTo = null;
+function gameInProgress() {
+  if (!S.role) return false;
+  if (S.role === "hostview") return true;
+  return !!(S.play && S.play.round && S.play.round !== "end");
+}
+function askLeave(go, opts) {
+  opts = opts || {};
+  if (!gameInProgress()) { go(); return; }
+  leaveTo = go;
+  $("#leaveT").textContent = opts.title || "Leave this game?";
+  $("#leaveP").textContent = opts.body || "You'll go back to the setup screen. Your saved game is kept, so you can continue it.";
+  $("#bLeave").textContent = opts.leaveLabel || "Back to setup";
+  $("#leave").hidden = false;
+  if ($("#bStay").focus) $("#bStay").focus();
+}
+function closeLeave() { leaveTo = null; $("#leave").hidden = true; }
+function goHome() {
+  closeLeave();
+  leaveGame(false);   // setup again; the saved game stays until a confirmed new game replaces it
+}
+$("#homeBtn").addEventListener("click", () => askLeave(goHome));
+$("#bStay").addEventListener("click", closeLeave);
+$("#bLeave").addEventListener("click", () => { const go = leaveTo; closeLeave(); if (go) go(); });
+$("#leave").addEventListener("click", (e) => { if (e.target.id === "leave") closeLeave(); });
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a.dash");
+  if (!a || !gameInProgress()) return;
+  e.preventDefault();
+  const href = a.href;
+  askLeave(() => { location.href = href; }, {
+    title: "Leave this game?",
+    body: "You'll go to all of Turk's Puzzles. Your saved game stays on this phone.",
+    leaveLabel: "Leave",
+  });
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#leave").hidden) { e.preventDefault(); closeLeave(); } });
+
+// ------------------------------------------------------------------------------------------------ go
+applySkin(S.settings.skin);
+mediaSession();
+parseCurrent();
+preloadMedia();
+if (S.play && !S.game) S.play = null;
+view("setup");
+renderSetup();
+loadCatalog();
+if (window.__WHATIS_TEST__) window.__WHATIS_TEST__({ S, parseSheet, chooseBonus, apply, startGame, renderShow, controlItems, buildIndex, gameInProgress, goHome });
