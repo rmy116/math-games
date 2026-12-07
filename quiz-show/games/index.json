@@ -1,0 +1,14 @@
+{
+  "games": [
+    {
+      "file": "family-game-1.json",
+      "title": "Family Game 1",
+      "audience": "Kids"
+    },
+    {
+      "file": "family-game-2.json",
+      "title": "Family Game 2",
+      "audience": "Kids"
+    }
+  ]
+}

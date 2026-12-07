@@ -1,0 +1,685 @@
+{
+  "title": "Family Game 2",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Pets",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Pets",
+                "question": "What is a cat?",
+                "answer": "This pet says \"meow.\"",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Pets",
+                "question": "What is a puppy?",
+                "answer": "A young dog.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Pets",
+                "question": "What is a hamster?",
+                "answer": "This small pet runs on a wheel and stores food in its cheeks.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Pets",
+                "question": "What are gills?",
+                "answer": "Goldfish breathe with these.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Pets",
+                "question": "What is a guide dog?",
+                "answer": "A dog trained to help a person who cannot see.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Fruit",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Fruit",
+                "question": "What is a banana?",
+                "answer": "Monkeys are famous for loving this yellow fruit.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Fruit",
+                "question": "What is an apple?",
+                "answer": "\"One a day keeps the doctor away.\"",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Fruit",
+                "question": "What is a strawberry?",
+                "answer": "This red fruit has its seeds on the outside.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Fruit",
+                "question": "What are grapes?",
+                "answer": "Raisins are dried versions of this fruit.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Fruit",
+                "question": "What is a pineapple?",
+                "answer": "This spiky tropical fruit wears a crown of leaves.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Sports",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Sports",
+                "question": "What is a bat?",
+                "answer": "You need this to hit a baseball.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Sports",
+                "question": "What is a puck?",
+                "answer": "Hockey players hit this instead of a ball.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Sports",
+                "question": "What are pins?",
+                "answer": "A bowler tries to knock down ten of these.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Sports",
+                "question": "What is love?",
+                "answer": "In tennis, a score of zero is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Sports",
+                "question": "What is 18?",
+                "answer": "The number of holes in a full round of golf.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Pittsburgh",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Pittsburgh",
+                "question": "Who are the Pirates?",
+                "answer": "Pittsburgh's baseball team.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Pittsburgh",
+                "question": "Who are the Penguins?",
+                "answer": "Pittsburgh's hockey team.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Pittsburgh",
+                "question": "Who is Mister Rogers?",
+                "answer": "This TV neighbor's show for children was made in Pittsburgh.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Pittsburgh",
+                "question": "What are bridges?",
+                "answer": "With more than 400 of them, Pittsburgh is called the \"City of\" these.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Pittsburgh",
+                "question": "What are the inclines?",
+                "answer": "The Duquesne and the Monongahela ones carry riders up Mount Washington.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Getting Around",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Getting Around",
+                "question": "What is a bicycle?",
+                "answer": "It has two wheels and pedals.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Getting Around",
+                "question": "What is a helicopter?",
+                "answer": "It flies with spinning blades on top.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Getting Around",
+                "question": "What are tracks?",
+                "answer": "Trains run on these.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Getting Around",
+                "question": "What is a submarine?",
+                "answer": "A boat that can travel underwater.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Getting Around",
+                "question": "What is Apollo 11?",
+                "answer": "The mission that first landed people on the Moon.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Opposites",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Opposites",
+                "question": "What is cold?",
+                "answer": "The opposite of \"hot.\"",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Opposites",
+                "question": "What is late?",
+                "answer": "The opposite of \"early.\"",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Opposites",
+                "question": "What is modern?",
+                "answer": "The opposite of \"ancient.\"",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Opposites",
+                "question": "What is selfish?",
+                "answer": "The opposite of \"generous.\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Opposites",
+                "question": "What is an antonym?",
+                "answer": "A word that means the opposite of another word.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Dinosaurs",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Dinosaurs",
+                "question": "What is Tyrannosaurus rex?",
+                "answer": "Its name means \"tyrant lizard king.\"",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Dinosaurs",
+                "question": "What is Triceratops?",
+                "answer": "This dinosaur had three horns on its face.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Dinosaurs",
+                "question": "What is Stegosaurus?",
+                "answer": "This dinosaur had big plates along its back.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Dinosaurs",
+                "question": "Who are paleontologists?",
+                "answer": "Scientists who study dinosaur fossils.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Dinosaurs",
+                "question": "What is 66 million?",
+                "answer": "The dinosaurs died out about this many million years ago.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Capital Cities",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Capital Cities",
+                "question": "What is Paris?",
+                "answer": "The capital of France.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Capital Cities",
+                "question": "What is Tokyo?",
+                "answer": "The capital of Japan.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Capital Cities",
+                "question": "What is Madrid?",
+                "answer": "The capital of Spain.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Capital Cities",
+                "question": "What is Cairo?",
+                "answer": "The capital of Egypt.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Capital Cities",
+                "question": "What is Canberra?",
+                "answer": "The capital of Australia (not Sydney!).",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "TV Shows",
+            "clues": [
+              {
+                "row": 42,
+                "category": "TV Shows",
+                "question": "Who is Big Bird?",
+                "answer": "The big yellow bird on \"Sesame Street.\"",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "TV Shows",
+                "question": "What is The Price Is Right?",
+                "answer": "On this game show, contestants are told to \"Come on down!\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "TV Shows",
+                "question": "Who is Vanna White?",
+                "answer": "She has turned the letters on \"Wheel of Fortune\" since 1982.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "TV Shows",
+                "question": "What is Friends?",
+                "answer": "The friends in this show meet at a coffee shop called Central Perk.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "TV Shows",
+                "question": "What is Blue's Clues?",
+                "answer": "A blue puppy leaves paw prints as clues in this show.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "The Elements",
+            "clues": [
+              {
+                "row": 47,
+                "category": "The Elements",
+                "question": "What is water?",
+                "answer": "H2O is better known as this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "The Elements",
+                "question": "What is oxygen?",
+                "answer": "O is the symbol for this gas that we breathe.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "The Elements",
+                "question": "What is gold?",
+                "answer": "Au is the symbol for this precious metal.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "The Elements",
+                "question": "What is hydrogen?",
+                "answer": "The lightest element.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "The Elements",
+                "question": "What is Pb?",
+                "answer": "The chemical symbol for lead.",
+                "media": "",
+                "bonus": "Y",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Christmas",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Christmas",
+                "question": "Who is Rudolph?",
+                "answer": "Santa's reindeer with a shiny red nose.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Christmas",
+                "question": "Who is Max?",
+                "answer": "The Grinch's dog.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Christmas",
+                "question": "What is a button?",
+                "answer": "Frosty the Snowman has a \"___ nose.\"",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Christmas",
+                "question": "What is a partridge in a pear tree?",
+                "answer": "On the first day of Christmas, my true love gave to me this.",
+                "media": "",
+                "bonus": "Y",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Christmas",
+                "question": "Who is Ebenezer Scrooge?",
+                "answer": "He says \"Bah! Humbug!\" in \"A Christmas Carol.\"",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "American History",
+            "clues": [
+              {
+                "row": 57,
+                "category": "American History",
+                "question": "What is 1776?",
+                "answer": "The year the United States declared its independence.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "American History",
+                "question": "Who is Betsy Ross?",
+                "answer": "Legend says she sewed the first American flag.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "American History",
+                "question": "Who is Paul Revere?",
+                "answer": "\"One if by land, two if by sea\" sent him on his midnight ride.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "American History",
+                "question": "Who is Abraham Lincoln?",
+                "answer": "He was president during the Civil War.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "American History",
+                "question": "What is the Bill of Rights?",
+                "answer": "The first ten amendments to the Constitution.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Pittsburgh Firsts",
+      "question": "Who is Jonas Salk?",
+      "answer": "In the 1950s, at the University of Pittsburgh, he developed the first polio vaccine.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
