@@ -772,6 +772,7 @@ function renderShow() {
   if (S.role === "one") ctl.replaceChildren(...controlItems());
   renderCode();
   fitShowText();
+  fitScoreRow();
 }
 
 function fillClue(label, c, showQuestion, key) {
@@ -873,6 +874,31 @@ function fitShowText() {
     }
   }
 }
+/* Keep the score cards between the link code and the Home / menu buttons. */
+function fitScoreRow() {
+  const scores = $("#scores");
+  const show = $("#show");
+  if (!scores || !show || show.hidden) return;
+  const showR = show.getBoundingClientRect();
+  const gap = 14;
+  let left = 8;
+  let right = 8;
+  const code = $("#tvcode");
+  if (code && !code.hidden) {
+    const r = code.getBoundingClientRect();
+    if (r.width) left = Math.max(left, r.right - showR.left + gap);
+  }
+  for (const el of [$("#homeBtn"), $("#menuBtn")]) {
+    if (!el || el.hidden) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width) right = Math.max(right, showR.right - r.left + gap);
+  }
+  scores.style.marginLeft = left + "px";
+  scores.style.marginRight = right + "px";
+  scores.querySelectorAll(".nm, .pts").forEach((el) => {
+    shrinkToFit(el, () => el.scrollWidth <= el.clientWidth, 0.45);
+  });
+}
 let fitFrame = 0;
 window.addEventListener("resize", () => {
   cancelAnimationFrame(fitFrame);
@@ -881,6 +907,7 @@ window.addEventListener("resize", () => {
     fitTiles($("#board"));
     fitLabels($("#host"));
     fitShowText();
+    fitScoreRow();
   });
 });
 
@@ -923,6 +950,7 @@ function renderCode() {
   el.title = bz.length ? `Buzzers: ${bz.map((i) => pname(i) + phones(i)).join(", ")}` : "";
   el.replaceChildren("Code ", h("b", { text: S.code || "...." }),
     h("div", { text: [hosts ? "host ✓" : S.tvStatus, total ? `${total} buzzer${total > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ") }));
+  fitScoreRow();
 }
 
 // ---------------- the buttons (bottom of the TV screen in one-phone mode; the host's phone when linked)
