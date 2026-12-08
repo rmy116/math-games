@@ -82,7 +82,7 @@ details summary { cursor: pointer; font-weight: 600; }
 .btn.wide { display: block; width: 100%; margin-top: 8px; }
 .btn.gobig { display: block; width: 100%; margin-top: 14px; padding: 16px; font-size: 24px; font-weight: 800; }
 .srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0; font-size: 15px; }
-.srow select { max-width: 62%; font-size: 15px; padding: 5px 8px; }
+.srow select { max-width: 62%; font-size: 16px; padding: 5px 8px; }
 #modal .sheet h3 { margin-bottom: 6px; }
 @media (max-height: 500px) { #modal .sheet { padding: 10px 14px; } #modal .sheet .muted { font-size: 12px; } }
 
@@ -175,7 +175,7 @@ details summary { cursor: pointer; font-weight: 600; }
 #controls .c { font-size: 3.4vh; height: 10vh; padding: 0 1.6vw; border-radius: 1.4vh; }
 #controls .judge { height: 10vh; padding: 0 .6vw; border-radius: 1.4vh; }
 #controls .judge .c { height: 8vh; font-size: 3.6vh; padding: 0 1.2vw; }
-#controls .judge input { width: 9vw; font-size: 3.2vh; padding: .6vh .5vw; }
+#controls .judge input { width: 9vw; font-size: max(16px, 3.2vh); padding: .6vh .5vw; }
 #controls .note { font-size: 3vh; }
 .c { border: 0; background: #fff; color: var(--blue); font-weight: 900; white-space: nowrap; flex: none;
     border-radius: 999px; box-shadow: 0 .45vh 0 var(--line); }
