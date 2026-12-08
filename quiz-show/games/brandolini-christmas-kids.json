@@ -306,8 +306,8 @@
               {
                 "row": 29,
                 "category": "Barbie",
-                "question": "Chelsea",
-                "answer": "What is the name of Barbie's youngest sister?",
+                "question": "Skipper",
+                "answer": "Barbie's teenage sister starts with S, and her name sounds like a boat captain. Who is she?",
                 "media": "",
                 "bonus": "",
                 "points": 300,
@@ -326,8 +326,8 @@
               {
                 "row": 31,
                 "category": "Barbie",
-                "question": "Skipper",
-                "answer": "Barbie's teenage sister starts with S, and her name sounds like a boat captain. Who is she?",
+                "question": "Chelsea",
+                "answer": "What is the name of Barbie's youngest sister?",
                 "media": "",
                 "bonus": "",
                 "points": 500,
@@ -365,8 +365,8 @@
               {
                 "row": 34,
                 "category": "Christmas",
-                "question": "Max",
-                "answer": "What is the name of the Grinch's dog?",
+                "question": "Elves",
+                "answer": "Who are Santa's little helpers who make the toys?",
                 "media": "",
                 "bonus": "",
                 "points": 600,
@@ -375,8 +375,8 @@
               {
                 "row": 35,
                 "category": "Christmas",
-                "question": "Elves",
-                "answer": "Who are Santa's little helpers who make the toys?",
+                "question": "Max",
+                "answer": "What is the name of the Grinch's dog?",
                 "media": "",
                 "bonus": "",
                 "points": 800,
