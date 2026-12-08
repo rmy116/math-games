@@ -9,6 +9,21 @@
       "file": "family-game-2.json",
       "title": "Family Game 2",
       "audience": "Kids"
+    },
+    {
+      "file": "test1.json",
+      "title": "test1",
+      "audience": "Kids"
+    },
+    {
+      "file": "brandolini-christmas-adults.json",
+      "title": "Brandolini Christmas Day (Adults)",
+      "audience": "Adults"
+    },
+    {
+      "file": "brandolini-christmas-kids.json",
+      "title": "Brandolini Christmas Day (Kids)",
+      "audience": "Kids"
     }
   ]
 }

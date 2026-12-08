@@ -1,0 +1,685 @@
+{
+  "title": "test1",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Fuller House",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Fuller House",
+                "question": "What is a dog?",
+                "answer": "Cosmo, the family pet in \"Fuller House,\" is this kind of animal.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Fuller House",
+                "question": "What is San Francisco?",
+                "answer": "The Tanner family's house in \"Fuller House\" is in this California city with the Golden Gate Bridge.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Fuller House",
+                "question": "What is \"How rude!\"?",
+                "answer": "Stephanie Tanner's famous two-word catchphrase.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Fuller House",
+                "question": "Who is Kimmy Gibbler?",
+                "answer": "D.J.'s silly best friend, who moves in with her daughter Ramona.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Fuller House",
+                "question": "Who is Max?",
+                "answer": "D.J.'s three sons are Jackson, baby Tommy Jr., and this middle son.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Victorious",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Victorious",
+                "question": "Who is Rex (Rex Powers)?",
+                "answer": "Robbie carries this wisecracking puppet everywhere.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Victorious",
+                "question": "What is Hollywood Arts?",
+                "answer": "The name of the special high school Tori goes to for singers, dancers and actors.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Victorious",
+                "question": "Who is Trina (Vega)?",
+                "answer": "Tori's big sister, who thinks she is the most talented girl at school.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Victorious",
+                "question": "Who is Cat Valentine?",
+                "answer": "Ariana Grande played this sweet, red-haired character.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Victorious",
+                "question": "What is \"Make It Shine\"?",
+                "answer": "The name of the show's theme song.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Multiplication Facts",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Multiplication Facts",
+                "question": "What is 6?",
+                "answer": "2 × 3",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Multiplication Facts",
+                "question": "What is 20?",
+                "answer": "5 × 4",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Multiplication Facts",
+                "question": "What is 24?",
+                "answer": "3 × 8",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Multiplication Facts",
+                "question": "What is 56?",
+                "answer": "7 × 8",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Multiplication Facts",
+                "question": "What is 144?",
+                "answer": "12 × 12",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Swimming",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Swimming",
+                "question": "What is backstroke?",
+                "answer": "You swim this stroke lying face-up on your back.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Swimming",
+                "question": "What is butterfly?",
+                "answer": "In this stroke, both arms swing over together and your legs do a dolphin kick.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Swimming",
+                "question": "Who is Michael Phelps?",
+                "answer": "This American swimmer has won the most Olympic gold medals ever: 23.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Swimming",
+                "question": "What is 50 (meters)?",
+                "answer": "One length of an Olympic-size pool is this many meters.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Swimming",
+                "question": "What is freestyle?",
+                "answer": "In an individual medley, you swim butterfly, then backstroke, then breaststroke, and finish with this.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Spelling",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Spelling",
+                "question": "J-U-M-P (word: jump)",
+                "answer": "Spell the word the host says. It means to leap up off the ground.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Spelling",
+                "question": "H-A-P-P-Y (word: happy)",
+                "answer": "Spell the word the host says. It means feeling glad.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Spelling",
+                "question": "F-R-I-E-N-D (word: friend)",
+                "answer": "Spell the word the host says. It means someone you like to spend time with.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Spelling",
+                "question": "B-E-A-U-T-I-F-U-L (word: beautiful)",
+                "answer": "Spell the word the host says. It means very pretty.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Spelling",
+                "question": "N-E-C-E-S-S-A-R-Y (word: necessary)",
+                "answer": "Spell the word the host says. It means something you must have.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "NFL Teams",
+            "clues": [
+              {
+                "row": 27,
+                "category": "NFL Teams",
+                "question": "Who are the (Green Bay) Packers?",
+                "answer": "Fans of this Green Bay team wear foam cheese on their heads.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "NFL Teams",
+                "question": "Who are the (Miami) Dolphins?",
+                "answer": "This Miami team is named after a smart sea animal.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "NFL Teams",
+                "question": "Who are the (Dallas) Cowboys?",
+                "answer": "This Dallas team has a blue star on its helmets.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "NFL Teams",
+                "question": "Who are the (Kansas City) Chiefs?",
+                "answer": "This Kansas City team has a red arrowhead on its helmets.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "NFL Teams",
+                "question": "Who are the (Baltimore) Ravens?",
+                "answer": "This Baltimore team is named after a poem by Edgar Allan Poe.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Liv and Maddie",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Liv and Maddie",
+                "question": "What are twins?",
+                "answer": "Liv and Maddie look exactly alike because they are this kind of sisters.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Liv and Maddie",
+                "question": "What is basketball?",
+                "answer": "Maddie's best sport, the one her dad coaches.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Liv and Maddie",
+                "question": "Who is Dove Cameron?",
+                "answer": "This actress plays both Liv and Maddie.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Liv and Maddie",
+                "question": "What is Wisconsin?",
+                "answer": "The Rooneys live in Stevens Point, a town in this Midwest state.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Liv and Maddie",
+                "question": "What is \"Sing It Loud!\"?",
+                "answer": "Liv starred in this Hollywood TV show before she moved back home.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "NBA Players",
+            "clues": [
+              {
+                "row": 37,
+                "category": "NBA Players",
+                "question": "Who is Stephen (Steph) Curry?",
+                "answer": "This Golden State Warriors star, No. 30, is famous for making three-pointers.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "NBA Players",
+                "question": "Who is LeBron James?",
+                "answer": "The NBA's all-time leading scorer left the Lakers and joined the 76ers this season.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "NBA Players",
+                "question": "Who is Victor Wembanyama (Wemby)?",
+                "answer": "This 7-foot-4 star from France blocks shots for the San Antonio Spurs.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "NBA Players",
+                "question": "Who is Luka Dončić?",
+                "answer": "This Los Angeles Lakers star is from the European country of Slovenia.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "NBA Players",
+                "question": "Who is Nikola Jokić?",
+                "answer": "This Denver Nuggets center from Serbia is famous for his triple-doubles.",
+                "media": "",
+                "bonus": "Y",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Soccer Stars",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Soccer Stars",
+                "question": "Who is Lionel Messi?",
+                "answer": "This Argentina superstar wears No. 10 for Inter Miami.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Soccer Stars",
+                "question": "Who is Cristiano Ronaldo?",
+                "answer": "This Portugal star, famous for his \"Siuuu!\" goal celebration, plays for Al Nassr in Saudi Arabia.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Soccer Stars",
+                "question": "Who is Kylian Mbappé?",
+                "answer": "This French superstar scores goals for Real Madrid.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Soccer Stars",
+                "question": "Who is Erling Haaland?",
+                "answer": "This tall goal machine from Norway plays for Manchester City.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Soccer Stars",
+                "question": "Who is Christian Pulisic?",
+                "answer": "Born in Hershey, PA, this U.S. star nicknamed \"Captain America\" plays for AC Milan.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "State Capitals",
+            "clues": [
+              {
+                "row": 47,
+                "category": "State Capitals",
+                "question": "What is Harrisburg?",
+                "answer": "The capital of Pennsylvania.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "State Capitals",
+                "question": "What is Boston?",
+                "answer": "The capital of Massachusetts.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "State Capitals",
+                "question": "What is Tallahassee?",
+                "answer": "The capital of Florida.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "State Capitals",
+                "question": "What is Frankfort?",
+                "answer": "The capital of Kentucky.",
+                "media": "",
+                "bonus": "Y",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "State Capitals",
+                "question": "What is Pierre?",
+                "answer": "The capital of South Dakota.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Philly Sports",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Philly Sports",
+                "question": "Who are the (Philadelphia) Eagles?",
+                "answer": "Philadelphia's NFL football team.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Philly Sports",
+                "question": "Who are the (Philadelphia) Phillies?",
+                "answer": "The Phillie Phanatic is the furry green mascot of this baseball team.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Philly Sports",
+                "question": "Who are the (Philadelphia) 76ers (Sixers)?",
+                "answer": "Philly's NBA team is named for 1776, the year of the Declaration of Independence.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Philly Sports",
+                "question": "Who are the (Philadelphia) Flyers?",
+                "answer": "Gritty, the googly-eyed orange mascot, cheers for this hockey team.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Philly Sports",
+                "question": "What is the (Philadelphia) Union?",
+                "answer": "Philly's Major League Soccer team, which plays in Chester, PA.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Pop Stars",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Pop Stars",
+                "question": "Who is Taylor Swift?",
+                "answer": "This superstar sings \"Shake It Off\" and \"Love Story.\"",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Pop Stars",
+                "question": "Who are Huntrix (HUNTR/X)?",
+                "answer": "In \"KPop Demon Hunters,\" Rumi, Mira and Zoey form this girl group that sings \"Golden.\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Pop Stars",
+                "question": "Who is Ed Sheeran?",
+                "answer": "This red-haired British singer sings \"Shape of You\" and \"Perfect.\"",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Pop Stars",
+                "question": "Who is Olivia Rodrigo?",
+                "answer": "Before singing \"drivers license,\" this star played Nini on Disney+'s \"High School Musical: The Musical: The Series.\"",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Pop Stars",
+                "question": "Who is Bruno Mars?",
+                "answer": "This \"24K Magic\" singer teamed up with Lady Gaga on \"Die with a Smile.\"",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Christmas",
+      "question": "What is three?",
+      "answer": "In Dr. Seuss's \"How the Grinch Stole Christmas!,\" the Grinch's small heart grows this many sizes that day.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
