@@ -1,0 +1,685 @@
+{
+  "title": "Brandolini Christmas Day (Adults)",
+  "audience": "Adults",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Christmas Cheer",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Christmas Cheer",
+                "question": "What is a button?",
+                "answer": "Frosty the Snowman has two eyes made out of coal and this kind of nose.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Christmas Cheer",
+                "question": "What is syrup?",
+                "answer": "In \"Elf,\" Buddy says the four main food groups are candy, candy canes, candy corns and this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Christmas Cheer",
+                "question": "What are five golden rings?",
+                "answer": "In \"The Twelve Days of Christmas,\" this is the gift on the fifth day.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Christmas Cheer",
+                "question": "What is a (Red Ryder) BB gun?",
+                "answer": "In \"A Christmas Story,\" Ralphie is told \"You'll shoot your eye out!\" about this gift he wants.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Christmas Cheer",
+                "question": "What is Paris?",
+                "answer": "In \"Home Alone,\" the McCallisters fly from Chicago to this city and leave Kevin behind.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Weld Done",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Weld Done",
+                "question": "What is a welding helmet (hood, mask)?",
+                "answer": "Welders protect their face and eyes with this headgear that has a dark lens.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Weld Done",
+                "question": "What is tungsten?",
+                "answer": "The \"T\" in TIG welding stands for this metal, used for the electrode that does not melt.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Weld Done",
+                "question": "What is arc?",
+                "answer": "Stick welding's formal name is SMAW: shielded metal ___ welding.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Weld Done",
+                "question": "What is slag?",
+                "answer": "After a stick weld, welders chip off this crusty layer of hardened flux.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Weld Done",
+                "question": "What is acetylene?",
+                "answer": "Mixed with oxygen in a torch, this fuel gas burns at over 3,000°C, the hottest of the common fuel gases.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Ocean City, NJ",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Ocean City, NJ",
+                "question": "What is salt water taffy?",
+                "answer": "Shriver's, open since 1898 and the oldest business on the Ocean City boardwalk, is famous for this chewy candy.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Ocean City, NJ",
+                "question": "What is family?",
+                "answer": "Ocean City's official slogan calls it \"America's Greatest ___ Resort.\"",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Ocean City, NJ",
+                "question": "What is a dry town?",
+                "answer": "You can't buy a beer or a glass of wine anywhere in Ocean City, because it is this kind of town.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Ocean City, NJ",
+                "question": "What is a hermit crab?",
+                "answer": "Martin Z. Mollusk, who each May \"predicts\" whether summer will come early, is this kind of crustacean.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Ocean City, NJ",
+                "question": "What is Night in Venice?",
+                "answer": "This July boat parade of decorated boats along the bay is Ocean City's biggest summer party.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Jupiter, FL",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Jupiter, FL",
+                "question": "What is the Jupiter Inlet Lighthouse?",
+                "answer": "First lit in 1860, this red-brick landmark is the oldest structure in Palm Beach County.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Jupiter, FL",
+                "question": "What is Palm Beach County?",
+                "answer": "Jupiter sits in this Florida county, which also includes Boca Raton and Delray Beach.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Jupiter, FL",
+                "question": "Who are the (Miami) Marlins?",
+                "answer": "The St. Louis Cardinals share spring training in Jupiter's Roger Dean Chevrolet Stadium with this Florida team.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Jupiter, FL",
+                "question": "Who is Burt Reynolds?",
+                "answer": "This \"Smokey and the Bandit\" star called Jupiter home; a county park there bears his name.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Jupiter, FL",
+                "question": "Who are the Jobe (Hobe)?",
+                "answer": "Jupiter got its name when English mapmakers misread this Native tribe's name as \"Jove.\"",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Big Families",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Big Families",
+                "question": "What is \"Cheaper by the Dozen\"?",
+                "answer": "Steve Martin and Bonnie Hunt raise 12 kids in this 2003 comedy.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Big Families",
+                "question": "What is seven?",
+                "answer": "In \"The Sound of Music,\" Captain von Trapp has this many children.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Big Families",
+                "question": "Who are the Gosselins?",
+                "answer": "Jon and Kate, of \"Jon & Kate Plus 8,\" share this last name.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Big Families",
+                "question": "What is nine?",
+                "answer": "Joe and Rose Kennedy had this many children, including John F. Kennedy.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Big Families",
+                "question": "What is 20?",
+                "answer": "Composer Johann Sebastian Bach fathered this many children with his two wives.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Shop Talk",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Shop Talk",
+                "question": "What is Target?",
+                "answer": "This store's logo is a red bullseye.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Shop Talk",
+                "question": "What is Cyber Monday?",
+                "answer": "In 2005, the Monday after Thanksgiving got this online-shopping nickname.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Shop Talk",
+                "question": "What is $1.50?",
+                "answer": "Costco's hot dog and soda combo has cost this price since 1985.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Shop Talk",
+                "question": "What is Nordstrom?",
+                "answer": "This department store chain began as a Seattle shoe store in 1901.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Shop Talk",
+                "question": "What is Bloomington?",
+                "answer": "The Mall of America is in this Minnesota city, not Minneapolis.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Christmas Expert",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Christmas Expert",
+                "question": "What is \"All I Want for Christmas Is You\"?",
+                "answer": "Mariah Carey's 1994 holiday song finally hit No. 1 on the Billboard Hot 100 in December 2019.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Christmas Expert",
+                "question": "Who is Jacob Marley?",
+                "answer": "In \"A Christmas Carol,\" this dead business partner of Scrooge visits first, wrapped in chains.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Christmas Expert",
+                "question": "What is Norway?",
+                "answer": "Since 1947, this country has sent London a Christmas tree for Trafalgar Square to thank Britain for its help in World War II.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Christmas Expert",
+                "question": "What is Austria?",
+                "answer": "\"Silent Night\" was first sung in 1818 in a village church in this country.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Christmas Expert",
+                "question": "Who is Sir Henry Cole?",
+                "answer": "In 1843, this Englishman commissioned the first commercial Christmas card.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Friends: Deep Cuts",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Friends: Deep Cuts",
+                "question": "What is Hugsy?",
+                "answer": "Joey's beloved stuffed penguin.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Friends: Deep Cuts",
+                "question": "Who is Dr. Drake Ramoray?",
+                "answer": "Joey's neurosurgeon character on \"Days of Our Lives.\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Friends: Deep Cuts",
+                "question": "Who is Regina Phalange?",
+                "answer": "Phoebe's go-to fake name whenever she pretends to be someone else.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Friends: Deep Cuts",
+                "question": "What is a transponster?",
+                "answer": "In the apartment-bet trivia game, Rachel guesses Chandler's job is this made-up word.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Friends: Deep Cuts",
+                "question": "What is Muriel?",
+                "answer": "Chandler Bing's embarrassing middle name.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "True Crime TV",
+            "clues": [
+              {
+                "row": 42,
+                "category": "True Crime TV",
+                "question": "What is \"Making a Murderer\"?",
+                "answer": "This 2015 Netflix docuseries followed Steven Avery's case in Wisconsin.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "True Crime TV",
+                "question": "What is \"Tiger King\"?",
+                "answer": "Joe Exotic and Carole Baskin became household names in 2020 through this Netflix docuseries.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "True Crime TV",
+                "question": "What is \"The Jinx\"?",
+                "answer": "HBO's 2015 docuseries on real estate heir Robert Durst ended with a startling hot-mic moment.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "True Crime TV",
+                "question": "Who is Robert Stack?",
+                "answer": "This trench-coated actor hosted the original \"Unsolved Mysteries\" from 1987 to 2002.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "True Crime TV",
+                "question": "Who is Peter Thomas?",
+                "answer": "This narrator's deep voice told every case on \"Forensic Files.\"",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Malvern Today",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Malvern Today",
+                "question": "What is King Street?",
+                "answer": "Restaurant Alba, the Flying Pig Saloon and The Buttery all sit on this royally named Malvern main street.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Malvern Today",
+                "question": "What is Vanguard?",
+                "answer": "This giant investment company, founded by John Bogle, has its headquarters in Malvern.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Malvern Today",
+                "question": "What is People's Light?",
+                "answer": "This Malvern theater on Conestoga Road is staging \"Cinderella: A Musical Panto\" this holiday season.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Malvern Today",
+                "question": "Who are the Augustinians?",
+                "answer": "Malvern Prep, the all-boys Catholic school, follows the tradition of this religious order.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Malvern Today",
+                "question": "Who is Ichabod?",
+                "answer": "Great Valley High School's Patriot mascot goes by this first name.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Newport Beach",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Newport Beach",
+                "question": "What is \"The O.C.\"?",
+                "answer": "This Fox teen drama about Ryan Atwood and the Cohen family was set in Newport Beach.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Newport Beach",
+                "question": "What is a frozen banana?",
+                "answer": "Balboa Island's Sugar 'n Spice is famous for this chocolate-dipped treat, which inspired the Bluths' stand on \"Arrested Development.\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Newport Beach",
+                "question": "What is the Christmas Boat Parade?",
+                "answer": "Every December, lit-up yachts sail around the harbor in this event, which holds its 118th edition in 2026.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Newport Beach",
+                "question": "Who is John Wayne?",
+                "answer": "This Western film legend lived in Newport Beach until his death in 1979; Orange County's airport is named for him.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Newport Beach",
+                "question": "What is the Wedge?",
+                "answer": "At the tip of the Balboa Peninsula, bodysurfers brave huge waves that bounce off the jetty at this spot.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Geography",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Geography",
+                "question": "What is Ottawa?",
+                "answer": "This city is the capital of Canada.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Geography",
+                "question": "What is Canberra?",
+                "answer": "This city, not Sydney, is the capital of Australia.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Geography",
+                "question": "What is Morocco?",
+                "answer": "The Strait of Gibraltar separates Spain from this African country.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Geography",
+                "question": "What is Lesotho?",
+                "answer": "This mountain kingdom is completely surrounded by South Africa.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Geography",
+                "question": "What is France?",
+                "answer": "Counting its overseas territories, this country has 12 time zones, more than any other.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 63,
+      "category": "Christmas",
+      "question": "What is the Christmas Truce?",
+      "answer": "In 1914, British and German soldiers on World War I's Western Front put down their weapons, swapped gifts and sang carols during this unofficial ceasefire.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

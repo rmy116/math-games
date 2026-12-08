@@ -1,0 +1,685 @@
+{
+  "title": "Brandolini Christmas Day (Kids)",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Christmas",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Christmas",
+                "question": "A sleigh",
+                "answer": "What does Santa ride across the sky on Christmas Eve?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Christmas",
+                "question": "Ho ho ho!",
+                "answer": "What does Santa say when he laughs?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Christmas",
+                "question": "Rudolph",
+                "answer": "Which reindeer has a shiny red nose?",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Christmas",
+                "question": "The North Pole",
+                "answer": "Where does Santa live?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Christmas",
+                "question": "Nine (accept 9, or 8 plus Rudolph)",
+                "answer": "How many reindeer pull Santa's sleigh, counting Rudolph?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Disney",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Disney",
+                "question": "A mouse",
+                "answer": "What kind of animal is Mickey?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Disney",
+                "question": "Anna",
+                "answer": "In Frozen, what is the name of Elsa's little sister?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Disney",
+                "question": "Olaf",
+                "answer": "In Frozen, which snowman loves warm hugs?",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Disney",
+                "question": "Sebastian",
+                "answer": "In The Little Mermaid, what is the name of Ariel's crab friend?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Disney",
+                "question": "Maui",
+                "answer": "In Moana, what is the name of the big, strong demigod with magic tattoos?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Dinosaurs",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Dinosaurs",
+                "question": "Tyrannosaurus rex (accept T. rex)",
+                "answer": "Which big dinosaur had giant teeth and tiny little arms?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Dinosaurs",
+                "question": "Eggs",
+                "answer": "Baby dinosaurs hatched out of what?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Dinosaurs",
+                "question": "Triceratops",
+                "answer": "Which dinosaur had three horns on its face?",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Dinosaurs",
+                "question": "Stegosaurus",
+                "answer": "Which dinosaur had big plates down its back and spikes on its tail?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Dinosaurs",
+                "question": "Fossils",
+                "answer": "Dinosaur bones that turned to stone are called what?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Sesame Street",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Sesame Street",
+                "question": "Red",
+                "answer": "What color is Elmo?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Sesame Street",
+                "question": "Yellow",
+                "answer": "What color is Big Bird?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Sesame Street",
+                "question": "Oscar (the Grouch)",
+                "answer": "Who is the grouchy green guy who lives in a trash can?",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Sesame Street",
+                "question": "Ernie",
+                "answer": "Who is Bert's best friend?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Sesame Street",
+                "question": "Dorothy",
+                "answer": "What is the name of Elmo's pet goldfish?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Things That Go",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Things That Go",
+                "question": "A school bus (accept bus)",
+                "answer": "What big yellow ride takes kids to school?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Things That Go",
+                "question": "A fire truck (accept fire engine)",
+                "answer": "Which red truck has a long ladder and sprays water?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Things That Go",
+                "question": "A train",
+                "answer": "What rides on tracks and goes choo-choo?",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Things That Go",
+                "question": "A helicopter",
+                "answer": "What flies with spinning blades on top instead of wings?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Things That Go",
+                "question": "The caboose",
+                "answer": "On an old-fashioned train, what is the last car called?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Barbie",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Barbie",
+                "question": "Ken",
+                "answer": "Who is Barbie's boyfriend?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Barbie",
+                "question": "Pink",
+                "answer": "What is Barbie's favorite color?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Barbie",
+                "question": "Skipper",
+                "answer": "Barbie's teenage sister starts with S, and her name sounds like a boat captain. Who is she?",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Barbie",
+                "question": "Dreamhouse",
+                "answer": "Barbie's big pink house is called the Barbie what?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Barbie",
+                "question": "Chelsea",
+                "answer": "What is the name of Barbie's youngest sister?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Christmas",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Christmas",
+                "question": "Stockings",
+                "answer": "What do we hang by the fireplace for Santa to fill?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Christmas",
+                "question": "Cookies (accept milk and cookies)",
+                "answer": "What snack do kids leave out for Santa?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Christmas",
+                "question": "Elves",
+                "answer": "Who are Santa's little helpers who make the toys?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Christmas",
+                "question": "Max",
+                "answer": "What is the name of the Grinch's dog?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Christmas",
+                "question": "A hat (an old silk hat)",
+                "answer": "Frosty the Snowman came to life when kids put what on his head?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Sports",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Sports",
+                "question": "Basketball",
+                "answer": "In what sport do you bounce the ball and shoot it through a hoop?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Sports",
+                "question": "The goal (accept net)",
+                "answer": "In soccer, you kick the ball into what to score?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Sports",
+                "question": "Three (3)",
+                "answer": "In baseball, how many strikes until you're out?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Sports",
+                "question": "A touchdown",
+                "answer": "In football, what is it called when you carry the ball into the end zone?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Sports",
+                "question": "A puck",
+                "answer": "In hockey, players hit a small, flat, black disk. What is it called?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Superheroes",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Superheroes",
+                "question": "Spider-Man",
+                "answer": "Which hero shoots webs and climbs walls?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Superheroes",
+                "question": "Superman",
+                "answer": "Which hero wears a red cape, flies, and is called the Man of Steel?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Superheroes",
+                "question": "The Hulk",
+                "answer": "Which big green hero gets bigger and stronger when he gets mad?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Superheroes",
+                "question": "A shield",
+                "answer": "Captain America carries a round what?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Superheroes",
+                "question": "Gotham City (accept Gotham)",
+                "answer": "What is the name of the city Batman protects?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Fairy Tales",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Fairy Tales",
+                "question": "Goldilocks",
+                "answer": "Who ate the Three Bears' porridge?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Fairy Tales",
+                "question": "Little Red Riding Hood",
+                "answer": "Which girl carried a basket of treats through the woods to visit her grandma?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Fairy Tales",
+                "question": "A glass slipper (accept shoe)",
+                "answer": "What did Cinderella leave behind at the ball?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Fairy Tales",
+                "question": "A beanstalk",
+                "answer": "What did Jack climb to get up to the giant's castle in the clouds?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Fairy Tales",
+                "question": "Bricks",
+                "answer": "The third little pig built the strongest house. What was it made of?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Super Mario",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Super Mario",
+                "question": "Luigi",
+                "answer": "What is the name of Mario's brother?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Super Mario",
+                "question": "Princess Peach (accept Peach)",
+                "answer": "Which princess does Mario go to save?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Super Mario",
+                "question": "Yoshi",
+                "answer": "What is the name of Mario's dinosaur friend with the long tongue?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Super Mario",
+                "question": "Bowser",
+                "answer": "Who is the big spiky turtle king who keeps causing trouble?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Super Mario",
+                "question": "A mushroom (Super Mushroom)",
+                "answer": "What does Mario eat to grow big?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Candy and Treats",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Candy and Treats",
+                "question": "A lollipop (accept sucker)",
+                "answer": "What candy on a stick do you lick?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Candy and Treats",
+                "question": "A candy cane",
+                "answer": "What red and white striped candy is shaped like a hook?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Candy and Treats",
+                "question": "Cotton candy",
+                "answer": "What fluffy, sugary treat do you get at the fair, often pink or blue?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Candy and Treats",
+                "question": "A marshmallow",
+                "answer": "What white, puffy treat do you roast over a campfire?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Candy and Treats",
+                "question": "Peanut butter",
+                "answer": "Reese's Cups are chocolate filled with what?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Christmas",
+      "question": "The chimney",
+      "answer": "What does Santa slide down to bring presents into the house?",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
