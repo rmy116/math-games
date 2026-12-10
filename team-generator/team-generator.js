@@ -2,20 +2,6 @@
 (function () {
   const KEY = "turks-team-generator";
   const DEFAULT_NAMES = ["Penny", "Kaia", "Bodhi", "Turk", "Nicole", "Krissy", "Kyle E", "Claire", "Kyle A", "Adam", "Janna", "Harper", "Major", "Sawyer", "Hunter", "Raymond"];
-  const POOL = [
-    { name: "Red Dragons", color: "#ef3340", ink: "#fff" },
-    { name: "Blue Sharks", color: "#1f4fbf", ink: "#fff" },
-    { name: "Green Geckos", color: "#159a52", ink: "#fff" },
-    { name: "Gold Eagles", color: "#ffc83d", ink: "#1a2350" },
-    { name: "Purple Unicorns", color: "#7a3ff2", ink: "#fff" },
-    { name: "Orange Tigers", color: "#f07316", ink: "#fff" },
-    { name: "Pink Dolphins", color: "#e84393", ink: "#fff" },
-    { name: "Teal Turtles", color: "#0e9f8e", ink: "#fff" },
-    { name: "Silver Foxes", color: "#5b6b8a", ink: "#fff" },
-    { name: "Yellow Lions", color: "#f2d31b", ink: "#1a2350" },
-    { name: "Navy Whales", color: "#163a91", ink: "#fff" },
-    { name: "Coral Crabs", color: "#ff6b6b", ink: "#1a2350" },
-  ];
 
   const $ = (id) => document.getElementById(id);
   let state = load();
@@ -139,13 +125,22 @@
       input.value = g.name;
       input.maxLength = 24;
       input.setAttribute("aria-label", "Group name");
-      input.addEventListener("input", () => {
-        g.name = input.value;
+      const commitGroup = () => {
+        const issue = TeamAssign.groupNameIssue(state.groups, input.value, g.id);
+        if (issue) {
+          toast(issue);
+          input.value = g.name;
+          return;
+        }
+        g.name = input.value.trim();
+        input.value = g.name;
         save();
         document.querySelectorAll('.chip[data-group="' + g.id + '"]').forEach((chip) => {
-          chip.textContent = g.name.trim() || "Group";
+          chip.textContent = g.name;
         });
-      });
+      };
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); input.blur(); } });
+      input.addEventListener("change", commitGroup);
       const del = document.createElement("button");
       del.type = "button";
       del.className = "x";
@@ -170,11 +165,10 @@
     add.append(field, button);
     add.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = field.value.trim();
-      if (!name) return;
+      const issue = TeamAssign.groupNameIssue(state.groups, field.value);
+      if (issue) { toast(issue); return; }
       if (state.groups.length >= 8) { toast("Eight groups is the limit."); return; }
-      if (state.groups.some((g) => g.name.toLowerCase() === name.toLowerCase())) { toast("That group is already there."); return; }
-      state.groups.push({ id: "g" + state.nextGroup++, name: name });
+      state.groups.push({ id: "g" + state.nextGroup++, name: field.value.trim() });
       save();
       renderGroups();
       renderPeople();
@@ -268,8 +262,9 @@
     saveBtn.className = "btn small";
     saveBtn.textContent = "Save";
     const commit = () => {
-      const name = input.value.trim();
-      if (name) person.name = name;
+      const issue = TeamAssign.personNameIssue(state.people, input.value, person.id);
+      if (issue) { toast(issue); input.value = person.name; return; }
+      person.name = input.value.trim();
       save();
       renderPeople();
       renderRules();
@@ -342,9 +337,12 @@
       state.together.splice(i, 1); save(); renderRules();
     }));
     box.append(pinMaker());
-    box.append(ruleList(state.pins, (pin) => personName(pin.id) + " is pinned to Team " + pin.team, (i) => {
+    box.append(ruleList(state.pins, (pin) => {
+      const stale = pin.team > state.teamCount;
+      return personName(pin.id) + " is pinned to Team " + pin.team + (stale ? " — skipped, only " + state.teamCount + " teams" : "");
+    }, (i) => {
       state.pins.splice(i, 1); save(); renderRules();
-    }));
+    }, (pin) => pin.team > state.teamCount));
   }
 
   function personName(id) {
@@ -441,11 +439,12 @@
     return wrap;
   }
 
-  function ruleList(items, label, onRemove) {
+  function ruleList(items, label, onRemove, isStale) {
     const ul = document.createElement("ul");
     ul.className = "rulelist";
     items.forEach((item, i) => {
       const li = document.createElement("li");
+      if (isStale && isStale(item)) li.className = "stale";
       const span = document.createElement("span");
       span.textContent = label(item);
       const btn = document.createElement("button");
@@ -468,7 +467,7 @@
     if (!result.ok && result.message) lines.push(result.message, "");
     else if (result.note) lines.push(result.note, "");
     result.teams.forEach((team, i) => {
-      lines.push(names[i].name);
+      lines.push("Team " + (i + 1) + " · " + names[i].name);
       team.forEach((p) => lines.push(p.name));
       lines.push("");
     });
@@ -476,15 +475,7 @@
   }
 
   function pickNames(k) {
-    const order = POOL.map((item, i) => ({ item: item, n: Math.random() + i * 0.0001 }));
-    order.sort((a, b) => a.n - b.n);
-    const names = [];
-    for (let i = 0; i < k; i++) {
-      const base = order[i % order.length].item;
-      const lap = Math.floor(i / order.length);
-      names.push({ name: base.name + (lap ? " " + (lap + 1) : ""), color: base.color, ink: base.ink });
-    }
-    return names;
+    return TeamAssign.pickTeamLooks(k);
   }
 
   function clearTimers() {
@@ -561,6 +552,10 @@
       head.className = "team-head";
       const look = show.names[index];
       head.style.background = look.color;
+      const kicker = document.createElement("div");
+      kicker.className = "team-kicker";
+      kicker.textContent = "Team " + (index + 1);
+      kicker.style.color = look.ink;
       const input = document.createElement("input");
       input.type = "text";
       input.value = look.name;
@@ -568,7 +563,7 @@
       input.style.color = look.ink;
       input.setAttribute("aria-label", "Team " + (index + 1) + " name");
       input.addEventListener("input", () => { look.name = input.value; });
-      head.append(input);
+      head.append(kicker, input);
       const ul = document.createElement("ul");
       ul.className = "members";
       team.forEach((p) => {
@@ -649,8 +644,9 @@
   $("addForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const input = $("addName");
+    const issue = TeamAssign.personNameIssue(state.people, input.value);
+    if (issue) { toast(issue); return; }
     const name = input.value.trim();
-    if (!name) return;
     state.people.unshift({ id: "p" + state.nextId++, name: name.slice(0, 24), here: true, groupId: null });
     input.value = "";
     clampTeams();

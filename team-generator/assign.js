@@ -40,7 +40,57 @@
   }
 
   function emptyResult(message) {
-    return { ok: false, teams: [], message: message, note: "" };
+    return { ok: false, teams: [], message: message, note: "", ignoredPins: [] };
+  }
+
+  function personNameIssue(people, name, exceptId) {
+    const trimmed = String(name == null ? "" : name).trim();
+    if (!trimmed) return "Type a name.";
+    const key = trimmed.toLowerCase();
+    const taken = (people || []).some((p) => p && p.id !== exceptId && String(p.name || "").trim().toLowerCase() === key);
+    return taken ? trimmed + " is already on the list." : "";
+  }
+
+  function groupNameIssue(groups, name, exceptId) {
+    const trimmed = String(name == null ? "" : name).trim();
+    if (!trimmed) return "Type a group name.";
+    const key = trimmed.toLowerCase();
+    const taken = (groups || []).some((g) => g && g.id !== exceptId && String(g.name || "").trim().toLowerCase() === key);
+    return taken ? "That group name is already used." : "";
+  }
+
+  /* One look per color family, so a lineup never pairs navy with blue, gold with yellow, or red with coral. */
+  const TEAM_LOOKS = [
+    { name: "Red Dragons", color: "#dc2626", ink: "#fff", family: "red" },
+    { name: "Orange Tigers", color: "#ea580c", ink: "#fff", family: "orange" },
+    { name: "Gold Eagles", color: "#d97706", ink: "#1a2350", family: "gold" },
+    { name: "Lime Lizards", color: "#65a30d", ink: "#fff", family: "lime" },
+    { name: "Green Geckos", color: "#15803d", ink: "#fff", family: "green" },
+    { name: "Teal Turtles", color: "#0f766e", ink: "#fff", family: "teal" },
+    { name: "Blue Sharks", color: "#1d4ed8", ink: "#fff", family: "blue" },
+    { name: "Indigo Iguanas", color: "#4338ca", ink: "#fff", family: "indigo" },
+    { name: "Purple Unicorns", color: "#7c3aed", ink: "#fff", family: "purple" },
+    { name: "Pink Dolphins", color: "#db2777", ink: "#fff", family: "pink" },
+    { name: "Magenta Macaws", color: "#c026d3", ink: "#fff", family: "magenta" },
+    { name: "Brown Bears", color: "#92400e", ink: "#fff", family: "brown" },
+    { name: "Silver Foxes", color: "#475569", ink: "#fff", family: "silver" },
+    { name: "Black Panthers", color: "#1c1917", ink: "#fff", family: "black" },
+    { name: "White Wolves", color: "#f1f5f9", ink: "#1a2350", family: "white" },
+    { name: "Tan Toads", color: "#d6b184", ink: "#1a2350", family: "tan" },
+  ];
+
+  function pickTeamLooks(count, rng) {
+    const n = Math.max(0, count | 0);
+    const order = shuffle(TEAM_LOOKS, rng || Math.random);
+    const used = {};
+    const out = [];
+    for (let i = 0; i < order.length && out.length < n; i++) {
+      const item = order[i];
+      if (used[item.family]) continue;
+      used[item.family] = true;
+      out.push({ name: item.name, color: item.color, ink: item.ink, family: item.family });
+    }
+    return out;
   }
 
   function assignTeams(opts) {
@@ -116,18 +166,23 @@
 
     const blocks = [];
     const pinConflicts = [];
-    const badPins = [];
+    const stalePins = [];
     Object.keys(memberMap).forEach((rootId) => {
       const members = memberMap[rootId];
       const targets = [];
       members.forEach((m) => {
-        if (Object.prototype.hasOwnProperty.call(pinOf, m.id)) targets.push({ person: m, team: pinOf[m.id] });
+        if (!Object.prototype.hasOwnProperty.call(pinOf, m.id)) return;
+        const team = pinOf[m.id];
+        if (team < 0 || team >= k) {
+          stalePins.push({ id: m.id, name: m.name, team: team + 1 });
+          return;
+        }
+        targets.push({ person: m, team: team });
       });
       const uniq = [];
       targets.forEach((t) => { if (uniq.indexOf(t.team) < 0) uniq.push(t.team); });
       let pin = null;
       if (uniq.length > 1) pinConflicts.push({ members: members, targets: targets });
-      else if (uniq.length === 1 && (uniq[0] < 0 || uniq[0] >= k)) badPins.push({ members: members, team: uniq[0] });
       else if (uniq.length === 1) pin = uniq[0];
       blocks.push({ members: members, pin: pin, size: members.length });
     });
@@ -186,9 +241,7 @@
       const bits = c.targets.map((t) => t.person.name + " is pinned to Team " + (t.team + 1));
       issues.push(bits.join(" and ") + ", but they have to be on the same team.");
     });
-    badPins.forEach((c) => {
-      issues.push(nameList(c.members) + (c.members.length === 1 ? " is" : " are") + " pinned to Team " + (c.team + 1) + ", but you're only making " + k + " teams.");
-    });
+    const staleNote = stalePins.map((p) => p.name + " is pinned to Team " + p.team + ", but you're only making " + k + " teams, so that pin was skipped.").join(" ");
     pinOverflow.forEach((c) => {
       issues.push("Team " + (c.team + 1) + " only has room for " + c.cap + " " + (c.cap === 1 ? "person" : "people") + ", but " + nameList(c.people) + " " + (c.people.length === 1 ? "is" : "are") + " pinned to it.");
     });
@@ -203,6 +256,7 @@
     const sizeNote = oversized.length
       ? "Teams aren't the same size because " + nameList(oversized[0].members) + " have to stay together."
       : "";
+    const note = [sizeNote, staleNote].filter(Boolean).join(" ");
 
     const ctx = {
       rng: rng,
@@ -220,7 +274,7 @@
       const solved = oversized.length
         ? attempt(ctx, { groups: true, balance: false, apart: true, pins: true, together: true })
         : attempt(ctx, { groups: true, balance: true, apart: true, pins: true, together: true });
-      if (solved) return { ok: true, teams: solved, message: "", note: oversized.length ? sizeNote : "" };
+      if (solved) return { ok: true, teams: solved, message: "", note: note, ignoredPins: stalePins };
     }
 
     const modes = [
@@ -238,10 +292,10 @@
       if (teams) break;
     }
     if (!teams) teams = deal(people, caps, rng);
-    const message = issues.length
+    const message = (issues.length
       ? issues.join(" ")
-      : "These rules can't all be kept at the same time. Here's the closest mix.";
-    return { ok: false, teams: teams, message: message, note: "" };
+      : "These rules can't all be kept at the same time. Here's the closest mix.") + (staleNote ? " " + staleNote : "");
+    return { ok: false, teams: teams, message: message, note: "", ignoredPins: stalePins };
   }
 
   function findApartClique(ids, apartSet, need) {
@@ -410,5 +464,12 @@
     return teams;
   }
 
-  return { assignTeams: assignTeams, teamCapacities: teamCapacities };
+  return {
+    assignTeams: assignTeams,
+    teamCapacities: teamCapacities,
+    personNameIssue: personNameIssue,
+    groupNameIssue: groupNameIssue,
+    pickTeamLooks: pickTeamLooks,
+    TEAM_LOOKS: TEAM_LOOKS,
+  };
 });

@@ -129,6 +129,7 @@ h2 { margin: 0 0 8px; font-size: 22px; }
 .pair select, .pin-row select { flex: 1 1 140px; min-width: 0; }
 .rulelist { list-style: none; margin: 0 0 12px; padding: 0; }
 .rulelist li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; font-weight: 800; }
+.rulelist li.stale { background: #fff6d8; border: 2px solid var(--gold); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
 .rulelist button { border: 0; background: #ffe4e6; color: var(--red); font-weight: 900; border-radius: 999px; min-height: 36px; padding: 0 12px; }
 #reveal { width: min(1100px, 100%); }
 .banner {
@@ -150,7 +151,8 @@ h2 { margin: 0 0 8px; font-size: 22px; }
 }
 .team-card.show { animation: pop .55s ease forwards; }
 @keyframes pop { to { opacity: 1; transform: none; } }
-.team-head { display: flex; align-items: center; gap: 8px; padding: 12px; }
+.team-head { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 12px 8px; }
+.team-kicker { font-size: 13px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
 .team-head input {
   width: 100%;
   border: 0;
@@ -188,6 +190,19 @@ h2 { margin: 0 0 8px; font-size: 22px; }
   animation: fall 1.8s linear forwards;
 }
 @keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: .2; } }
+@media (max-width: 720px) {
+  #setup { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  #toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
+  #go {
+    position: fixed;
+    z-index: 4;
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: auto;
+    margin: 0;
+  }
+}
 @media (min-width: 800px) {
   #teams { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }

@@ -1,5 +1,5 @@
 /* Headless checks for the team assignment rules. Run: node team-generator/test.js */
-const { assignTeams, teamCapacities } = require("./assign.js");
+const { assignTeams, teamCapacities, personNameIssue, groupNameIssue, pickTeamLooks, TEAM_LOOKS } = require("./assign.js");
 
 let passed = 0;
 let failed = 0;
@@ -130,6 +130,43 @@ const spread = assignTeams({
 const olderCounts = spread.teams.map((t) => t.filter((p) => p.group === "Older").length).sort((a, b) => a - b);
 const youngerCounts = spread.teams.map((t) => t.filter((p) => p.group === "Younger").length).sort((a, b) => a - b);
 check("4 Older and 2 Younger across 3 teams stay as even as possible", spread.ok && olderCounts.join(",") === "1,1,2" && youngerCounts.join(",") === "0,1,1");
+
+const roster = [{ id: "1", name: "Penny" }, { id: "2", name: "Kaia" }];
+check("blank person names are refused", personNameIssue(roster, "   ") === "Type a name.");
+check("duplicate person names are refused ignoring case and spaces", /already on the list/.test(personNameIssue(roster, " penny ")));
+check("renaming someone to their own name is allowed", personNameIssue(roster, "Penny", "1") === "");
+check("a different name is allowed", personNameIssue(roster, "Sam") === "");
+
+const groups = [{ id: "g1", name: "Older" }, { id: "g2", name: "Younger" }];
+check("blank group names are refused", groupNameIssue(groups, "  ") === "Type a group name.");
+check("duplicate group names are refused ignoring case", /already used/.test(groupNameIssue(groups, "OLDER", "g2")));
+check("a group can keep its own name", groupNameIssue(groups, "Older", "g1") === "");
+check("a new group name is allowed", groupNameIssue(groups, "Cousins") === "");
+
+const lookNames = TEAM_LOOKS.map((look) => look.name.toLowerCase());
+const lookFamilies = TEAM_LOOKS.map((look) => look.family);
+check("the color palette uses one entry per family", new Set(lookFamilies).size === lookFamilies.length);
+check("the palette does not pair navy with blue, gold with yellow, or red with coral",
+  !(lookNames.some((n) => n.includes("navy")) && lookNames.some((n) => n.includes("blue"))) &&
+  !(lookNames.some((n) => n.includes("gold")) && lookNames.some((n) => n.includes("yellow"))) &&
+  !(lookNames.some((n) => n.includes("red")) && lookNames.some((n) => n.includes("coral"))));
+let colorOk = 0;
+for (let i = 0; i < 40; i++) {
+  const looks = pickTeamLooks(8, rng(7000 + i));
+  const families = looks.map((look) => look.family);
+  if (looks.length === 8 && new Set(families).size === 8) colorOk += 1;
+}
+check("eight teams in one result never share a color family (" + colorOk + "/40)", colorOk === 40);
+
+const stale = assignTeams({
+  people: eight.slice(0, 4),
+  teamCount: 2,
+  pins: { Penny: 5, Kaia: 0 },
+  rng: rng(21),
+});
+check("a pin past the team count is skipped and the lineup still succeeds",
+  stale.ok && teamOf(stale.teams, "Penny") >= 0 && teamOf(stale.teams, "Penny") < 2 && teamOf(stale.teams, "Kaia") === 0 && /pin was skipped/i.test(stale.note) && /Team 6/.test(stale.note));
+check("the skipped pin is reported", stale.ignoredPins.some((pin) => pin.id === "Penny" && pin.team === 6));
 
 console.log(passed + " passed, " + failed + " failed");
 if (failed) process.exit(1);
