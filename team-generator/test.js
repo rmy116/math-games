@@ -1,0 +1,205 @@
+/* Headless checks for the team assignment rules. Run: node team-generator/test.js */
+const { assignTeams, teamCapacities, personNameIssue, groupNameIssue, pickTeamLooks, TEAM_LOOKS } = require("./assign.js");
+
+let passed = 0;
+let failed = 0;
+function check(name, cond) {
+  if (cond) passed += 1;
+  else { failed += 1; console.error("FAIL", name); }
+}
+
+function rng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function ids(teams) {
+  return teams.flat().map((p) => p.id);
+}
+
+function sameTeam(teams, a, b) {
+  return teams.some((team) => team.some((p) => p.id === a) && team.some((p) => p.id === b));
+}
+
+function teamOf(teams, id) {
+  return teams.findIndex((team) => team.some((p) => p.id === id));
+}
+
+const older = ["o1", "o2", "o3"].map((id, i) => ({ id: id, name: "Older " + (i + 1), group: "Older" }));
+const younger = ["y1", "y2", "y3"].map((id, i) => ({ id: id, name: "Younger " + (i + 1), group: "Younger" }));
+const six = older.concat(younger);
+
+let groupOk = 0;
+for (let i = 0; i < 200; i++) {
+  const res = assignTeams({ people: six, teamCount: 3, rng: rng(1000 + i) });
+  const good = res.ok && res.teams.length === 3 && res.teams.every((team) => {
+    return team.length === 2 && team.filter((p) => p.group === "Older").length === 1 && team.filter((p) => p.group === "Younger").length === 1;
+  });
+  if (good) groupOk += 1;
+}
+check("6 kids, 3 teams, 1 Older and 1 Younger on every team over 200 runs (" + groupOk + "/200)", groupOk === 200);
+
+const eight = ["Penny", "Kaia", "Bodhi", "Turk", "Nicole", "Krissy", "Claire", "Adam"].map((name) => ({ id: name, name: name, group: null }));
+let apartOk = 0;
+for (let i = 0; i < 100; i++) {
+  const res = assignTeams({
+    people: eight,
+    teamCount: 2,
+    apart: [["Penny", "Kaia"]],
+    rng: rng(2000 + i),
+  });
+  if (res.ok && !sameTeam(res.teams, "Penny", "Kaia") && ids(res.teams).length === 8) apartOk += 1;
+}
+check("keep-apart never puts Penny and Kaia together (" + apartOk + "/100)", apartOk === 100);
+
+let togetherOk = 0;
+for (let i = 0; i < 100; i++) {
+  const res = assignTeams({
+    people: eight,
+    teamCount: 3,
+    together: [["Penny", "Kaia"]],
+    rng: rng(3000 + i),
+  });
+  const sizes = res.teams.map((t) => t.length).sort((a, b) => a - b);
+  if (res.ok && sameTeam(res.teams, "Penny", "Kaia") && sizes.join(",") === "2,3,3") togetherOk += 1;
+}
+check("keep-together always honors Penny and Kaia and stays balanced (" + togetherOk + "/100)", togetherOk === 100);
+
+let pinOk = 0;
+for (let i = 0; i < 80; i++) {
+  const res = assignTeams({
+    people: eight,
+    teamCount: 3,
+    pins: { Claire: 2, Adam: 0 },
+    rng: rng(4000 + i),
+  });
+  if (res.ok && teamOf(res.teams, "Claire") === 2 && teamOf(res.teams, "Adam") === 0) pinOk += 1;
+}
+check("pins put Claire on team 3 and Adam on team 1 (" + pinOk + "/80)", pinOk === 80);
+
+const five = eight.slice(0, 5);
+const uneven = assignTeams({ people: five, teamCount: 2, rng: rng(5) });
+const unevenSizes = uneven.teams.map((t) => t.length).sort((a, b) => a - b);
+check("5 people and 2 teams are sized 2 and 3", uneven.ok && unevenSizes.join(",") === "2,3");
+check("capacity helper matches that split", teamCapacities(5, 2).slice().sort((a, b) => a - b).join(",") === "2,3");
+
+const sevenSizes = assignTeams({ people: eight.slice(0, 7), teamCount: 3, rng: rng(7) }).teams.map((t) => t.length).sort((a, b) => a - b);
+check("7 people and 3 teams are sized 2, 2, and 3", sevenSizes.join(",") === "2,2,3");
+
+const clash = assignTeams({
+  people: eight.slice(0, 4),
+  teamCount: 2,
+  together: [["Penny", "Kaia"]],
+  apart: [["Penny", "Kaia"]],
+  rng: rng(9),
+});
+check("together plus apart is reported, not silently ignored", clash.ok === false && /stay together/i.test(clash.message) && /stay apart/i.test(clash.message));
+check("the best-effort lineup still includes everyone", ids(clash.teams).sort().join(",") === ["Penny", "Kaia", "Bodhi", "Turk"].sort().join(","));
+
+const big = assignTeams({
+  people: [
+    { id: "a", name: "Penny", group: null },
+    { id: "b", name: "Kaia", group: null },
+    { id: "c", name: "Bodhi", group: null },
+    { id: "d", name: "Turk", group: null },
+  ],
+  teamCount: 2,
+  together: [["a", "b"], ["b", "c"]],
+  rng: rng(11),
+});
+const bigSizes = big.teams.map((t) => t.length).sort((a, b) => a - b);
+check("a keep-together trio can make sizes uneven and says so", big.ok && bigSizes.join(",") === "1,3" && /aren't the same size/i.test(big.note) && sameTeam(big.teams, "a", "b") && sameTeam(big.teams, "b", "c"));
+
+const spread = assignTeams({
+  people: [
+    { id: "a1", name: "A1", group: "Older" },
+    { id: "a2", name: "A2", group: "Older" },
+    { id: "a3", name: "A3", group: "Older" },
+    { id: "a4", name: "A4", group: "Older" },
+    { id: "b1", name: "B1", group: "Younger" },
+    { id: "b2", name: "B2", group: "Younger" },
+  ],
+  teamCount: 3,
+  rng: rng(12),
+});
+const olderCounts = spread.teams.map((t) => t.filter((p) => p.group === "Older").length).sort((a, b) => a - b);
+const youngerCounts = spread.teams.map((t) => t.filter((p) => p.group === "Younger").length).sort((a, b) => a - b);
+check("4 Older and 2 Younger across 3 teams stay as even as possible", spread.ok && olderCounts.join(",") === "1,1,2" && youngerCounts.join(",") === "0,1,1");
+
+const roster = [{ id: "1", name: "Penny" }, { id: "2", name: "Kaia" }];
+check("blank person names are refused", personNameIssue(roster, "   ") === "Type a name.");
+check("duplicate person names are refused ignoring case and spaces", /already on the list/.test(personNameIssue(roster, " penny ")));
+check("internal spaces collapse before the comparison", /already on the list/.test(personNameIssue([{ id: "1", name: "Kyle E" }], "Kyle  E")));
+check("a spaced name is stored without the extra gap", require("./assign.js").normalizeName("  Kyle  E  ") === "Kyle E");
+check("renaming someone to their own name is allowed", personNameIssue(roster, "Penny", "1") === "");
+check("a different name is allowed", personNameIssue(roster, "Sam") === "");
+
+const groups = [{ id: "g1", name: "Older" }, { id: "g2", name: "Younger" }];
+check("blank group names are refused", groupNameIssue(groups, "  ") === "Type a group name.");
+check("duplicate group names are refused ignoring case", /already used/.test(groupNameIssue(groups, "OLDER", "g2")));
+check("group names collapse internal spaces too", /already used/.test(groupNameIssue([{ id: "g", name: "Big Kids" }], "Big   Kids", "other")));
+check("a group can keep its own name", groupNameIssue(groups, "Older", "g1") === "");
+check("a new group name is allowed", groupNameIssue(groups, "Cousins") === "");
+
+const lookNames = TEAM_LOOKS.map((look) => look.name.toLowerCase());
+const lookFamilies = TEAM_LOOKS.map((look) => look.family);
+check("the color palette uses one entry per family", new Set(lookFamilies).size === lookFamilies.length);
+check("the palette does not pair navy with blue, gold with yellow, or red with coral",
+  !(lookNames.some((n) => n.includes("navy")) && lookNames.some((n) => n.includes("blue"))) &&
+  !(lookNames.some((n) => n.includes("gold")) && lookNames.some((n) => n.includes("yellow"))) &&
+  !(lookNames.some((n) => n.includes("red")) && lookNames.some((n) => n.includes("coral"))));
+let colorOk = 0;
+for (let i = 0; i < 40; i++) {
+  const looks = pickTeamLooks(8, rng(7000 + i));
+  const families = looks.map((look) => look.family);
+  if (looks.length === 8 && new Set(families).size === 8) colorOk += 1;
+}
+check("eight teams in one result never share a color family (" + colorOk + "/40)", colorOk === 40);
+
+const stale = assignTeams({
+  people: eight.slice(0, 4),
+  teamCount: 2,
+  pins: { Penny: 5, Kaia: 0 },
+  rng: rng(21),
+});
+check("a pin past the team count is skipped and the lineup still succeeds",
+  stale.ok && teamOf(stale.teams, "Penny") >= 0 && teamOf(stale.teams, "Penny") < 2 && teamOf(stale.teams, "Kaia") === 0 && /pin was skipped/i.test(stale.note) && /Team 6/.test(stale.note));
+check("the skipped pin is reported", stale.ignoredPins.some((pin) => pin.id === "Penny" && pin.team === 6));
+
+check("indigo is gone and blue is not paired with it", !TEAM_LOOKS.some((look) => look.family === "indigo" || /indigo/i.test(look.name)));
+check("no team color is nearly white", TEAM_LOOKS.every((look) => {
+  const r = parseInt(look.color.slice(1, 3), 16);
+  const g = parseInt(look.color.slice(3, 5), 16);
+  const b = parseInt(look.color.slice(5, 7), 16);
+  return (r * 299 + g * 587 + b * 114) / 1000 < 210;
+}));
+const blue = TEAM_LOOKS.find((look) => look.family === "blue");
+const lemon = TEAM_LOOKS.find((look) => look.family === "lemon");
+check("Blue Sharks and Lemon Lemurs are different families", blue && lemon && blue.color !== lemon.color && blue.family !== lemon.family);
+
+[17, 20, 30].forEach((n) => {
+  const people = [];
+  for (let i = 0; i < n; i++) people.push({ id: "p" + i, name: "Person " + i, group: null });
+  let threw = false;
+  let res = null;
+  let looks = null;
+  try {
+    res = assignTeams({ people: people, teamCount: n, rng: rng(9000 + n) });
+    looks = pickTeamLooks(n, rng(9100 + n));
+    looks.forEach((look) => { if (!look.color || !look.name || !look.ink) throw new Error("missing look"); });
+  } catch (e) {
+    threw = true;
+  }
+  const placed = res && res.teams && res.teams.length === n && ids(res.teams).length === n && new Set(ids(res.teams)).size === n;
+  const families = TEAM_LOOKS.length;
+  const suffixOk = looks && looks.slice(families).every((look) => / 2$/.test(look.name)) && looks.slice(0, families).every((look) => !/ \d+$/.test(look.name));
+  check(n + " teams place every person and every team has a look", !threw && placed && looks && looks.length === n && suffixOk);
+});
+
+console.log(passed + " passed, " + failed + " failed");
+if (failed) process.exit(1);

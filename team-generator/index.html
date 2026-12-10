@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Team Generator">
+<meta name="theme-color" content="#1f4fbf">
+<meta name="description" content="Team Generator: make fair random teams for Turk's Puzzles.">
+<title>Team Generator · Turk's Puzzles</title>
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="team-generator.css?v=20261210">
+</head>
+<body>
+  <div class="stripes"></div>
+  <header class="top">
+    <a class="dash" id="dash" href="../">All Turk's Puzzles</a>
+    <div class="brand">
+      <img src="icon-180.png" alt="" width="44" height="44">
+      <div>
+        <h1>Team Generator</h1>
+        <p>Fair teams, every time</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="muteBtn" aria-pressed="false">Sound on</button>
+      <button type="button" id="homeBtn" hidden>Home</button>
+    </div>
+  </header>
+
+  <main id="setup">
+    <section class="card add-card">
+      <h2>Who's here?</h2>
+      <form id="addForm" class="add-row" autocomplete="off">
+        <label class="grow" for="addName">Add name</label>
+        <input id="addName" name="name" type="text" maxlength="24" placeholder="Add a name" enterkeyhint="done" autocomplete="off">
+        <button type="submit" class="btn go">Add name</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Groups</h2>
+      <p class="help">Tap a group on someone to put them in it. Each person can be in one group. The generator spreads each group across the teams.</p>
+      <div id="groupBox"></div>
+    </section>
+
+    <section class="card">
+      <div class="row-head">
+        <h2>Roster</h2>
+        <div class="row-actions">
+          <button type="button" id="selectAll" class="btn small">Select all</button>
+          <button type="button" id="clearAll" class="btn small">Clear all</button>
+          <button type="button" id="resetBtn" class="btn small">Reset list</button>
+        </div>
+      </div>
+      <div id="peopleBox"></div>
+    </section>
+
+    <section class="card">
+      <h2>How many teams?</h2>
+      <div id="planBox"></div>
+    </section>
+
+    <section class="card">
+      <h2>Rules</h2>
+      <p class="help">Keep two people apart, keep two people together, or pin someone to a team number.</p>
+      <div id="rulesBox"></div>
+    </section>
+
+    <button type="button" id="go" class="btn giant">Make teams</button>
+  </main>
+
+  <main id="reveal" hidden>
+    <p id="banner" class="banner" hidden></p>
+    <div id="teams"></div>
+    <div class="reveal-actions">
+      <button type="button" id="reshuffle" class="btn giant">Reshuffle</button>
+      <button type="button" id="newNames" class="btn">New team names</button>
+      <button type="button" id="copyBtn" class="btn">Copy</button>
+      <button type="button" id="shareBtn" class="btn">Share</button>
+    </div>
+  </main>
+
+  <p id="toast" hidden></p>
+  <script src="assign.js"></script>
+  <script src="team-generator.js"></script>
+</body>
+</html>

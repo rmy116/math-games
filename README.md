@@ -13,3 +13,4 @@ GitHub Pages serves this repo from the `main` branch, root folder.
 - **[State Capitals](https://rmy116.github.io/math-games/state-capitals/)** — quiz on the U.S. state capitals.
 - **[Math Blast](https://rmy116.github.io/math-games/math-blast/)** — times tables and division facts.
 - **[Turk's Quiz Show](https://rmy116.github.io/math-games/quiz-show/)** — a family quiz show for the TV, with buzzers and ready-made games.
+- **[Team Generator](https://rmy116.github.io/math-games/team-generator/)** — make fair random teams, with groups, pins, and keep-together or keep-apart rules.
