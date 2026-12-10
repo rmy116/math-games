@@ -132,7 +132,7 @@
           input.value = g.name;
           return;
         }
-        g.name = input.value.trim();
+        g.name = TeamAssign.normalizeName(input.value).slice(0, 24);
         input.value = g.name;
         save();
         document.querySelectorAll('.chip[data-group="' + g.id + '"]').forEach((chip) => {
@@ -168,7 +168,7 @@
       const issue = TeamAssign.groupNameIssue(state.groups, field.value);
       if (issue) { toast(issue); return; }
       if (state.groups.length >= 8) { toast("Eight groups is the limit."); return; }
-      state.groups.push({ id: "g" + state.nextGroup++, name: field.value.trim() });
+      state.groups.push({ id: "g" + state.nextGroup++, name: TeamAssign.normalizeName(field.value).slice(0, 24) });
       save();
       renderGroups();
       renderPeople();
@@ -264,7 +264,7 @@
     const commit = () => {
       const issue = TeamAssign.personNameIssue(state.people, input.value, person.id);
       if (issue) { toast(issue); input.value = person.name; return; }
-      person.name = input.value.trim();
+      person.name = TeamAssign.normalizeName(input.value).slice(0, 24);
       save();
       renderPeople();
       renderRules();
@@ -646,7 +646,7 @@
     const input = $("addName");
     const issue = TeamAssign.personNameIssue(state.people, input.value);
     if (issue) { toast(issue); return; }
-    const name = input.value.trim();
+    const name = TeamAssign.normalizeName(input.value).slice(0, 24);
     state.people.unshift({ id: "p" + state.nextId++, name: name.slice(0, 24), here: true, groupId: null });
     input.value = "";
     clampTeams();

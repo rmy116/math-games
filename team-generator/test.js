@@ -134,12 +134,15 @@ check("4 Older and 2 Younger across 3 teams stay as even as possible", spread.ok
 const roster = [{ id: "1", name: "Penny" }, { id: "2", name: "Kaia" }];
 check("blank person names are refused", personNameIssue(roster, "   ") === "Type a name.");
 check("duplicate person names are refused ignoring case and spaces", /already on the list/.test(personNameIssue(roster, " penny ")));
+check("internal spaces collapse before the comparison", /already on the list/.test(personNameIssue([{ id: "1", name: "Kyle E" }], "Kyle  E")));
+check("a spaced name is stored without the extra gap", require("./assign.js").normalizeName("  Kyle  E  ") === "Kyle E");
 check("renaming someone to their own name is allowed", personNameIssue(roster, "Penny", "1") === "");
 check("a different name is allowed", personNameIssue(roster, "Sam") === "");
 
 const groups = [{ id: "g1", name: "Older" }, { id: "g2", name: "Younger" }];
 check("blank group names are refused", groupNameIssue(groups, "  ") === "Type a group name.");
 check("duplicate group names are refused ignoring case", /already used/.test(groupNameIssue(groups, "OLDER", "g2")));
+check("group names collapse internal spaces too", /already used/.test(groupNameIssue([{ id: "g", name: "Big Kids" }], "Big   Kids", "other")));
 check("a group can keep its own name", groupNameIssue(groups, "Older", "g1") === "");
 check("a new group name is allowed", groupNameIssue(groups, "Cousins") === "");
 
@@ -167,6 +170,36 @@ const stale = assignTeams({
 check("a pin past the team count is skipped and the lineup still succeeds",
   stale.ok && teamOf(stale.teams, "Penny") >= 0 && teamOf(stale.teams, "Penny") < 2 && teamOf(stale.teams, "Kaia") === 0 && /pin was skipped/i.test(stale.note) && /Team 6/.test(stale.note));
 check("the skipped pin is reported", stale.ignoredPins.some((pin) => pin.id === "Penny" && pin.team === 6));
+
+check("indigo is gone and blue is not paired with it", !TEAM_LOOKS.some((look) => look.family === "indigo" || /indigo/i.test(look.name)));
+check("no team color is nearly white", TEAM_LOOKS.every((look) => {
+  const r = parseInt(look.color.slice(1, 3), 16);
+  const g = parseInt(look.color.slice(3, 5), 16);
+  const b = parseInt(look.color.slice(5, 7), 16);
+  return (r * 299 + g * 587 + b * 114) / 1000 < 210;
+}));
+const blue = TEAM_LOOKS.find((look) => look.family === "blue");
+const lemon = TEAM_LOOKS.find((look) => look.family === "lemon");
+check("Blue Sharks and Lemon Lemurs are different families", blue && lemon && blue.color !== lemon.color && blue.family !== lemon.family);
+
+[17, 20, 30].forEach((n) => {
+  const people = [];
+  for (let i = 0; i < n; i++) people.push({ id: "p" + i, name: "Person " + i, group: null });
+  let threw = false;
+  let res = null;
+  let looks = null;
+  try {
+    res = assignTeams({ people: people, teamCount: n, rng: rng(9000 + n) });
+    looks = pickTeamLooks(n, rng(9100 + n));
+    looks.forEach((look) => { if (!look.color || !look.name || !look.ink) throw new Error("missing look"); });
+  } catch (e) {
+    threw = true;
+  }
+  const placed = res && res.teams && res.teams.length === n && ids(res.teams).length === n && new Set(ids(res.teams)).size === n;
+  const families = TEAM_LOOKS.length;
+  const suffixOk = looks && looks.slice(families).every((look) => / 2$/.test(look.name)) && looks.slice(0, families).every((look) => !/ \d+$/.test(look.name));
+  check(n + " teams place every person and every team has a look", !threw && placed && looks && looks.length === n && suffixOk);
+});
 
 console.log(passed + " passed, " + failed + " failed");
 if (failed) process.exit(1);

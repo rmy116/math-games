@@ -43,19 +43,23 @@
     return { ok: false, teams: [], message: message, note: "", ignoredPins: [] };
   }
 
+  function normalizeName(name) {
+    return String(name == null ? "" : name).trim().replace(/\s+/g, " ");
+  }
+
   function personNameIssue(people, name, exceptId) {
-    const trimmed = String(name == null ? "" : name).trim();
+    const trimmed = normalizeName(name);
     if (!trimmed) return "Type a name.";
     const key = trimmed.toLowerCase();
-    const taken = (people || []).some((p) => p && p.id !== exceptId && String(p.name || "").trim().toLowerCase() === key);
+    const taken = (people || []).some((p) => p && p.id !== exceptId && normalizeName(p.name).toLowerCase() === key);
     return taken ? trimmed + " is already on the list." : "";
   }
 
   function groupNameIssue(groups, name, exceptId) {
-    const trimmed = String(name == null ? "" : name).trim();
+    const trimmed = normalizeName(name);
     if (!trimmed) return "Type a group name.";
     const key = trimmed.toLowerCase();
-    const taken = (groups || []).some((g) => g && g.id !== exceptId && String(g.name || "").trim().toLowerCase() === key);
+    const taken = (groups || []).some((g) => g && g.id !== exceptId && normalizeName(g.name).toLowerCase() === key);
     return taken ? "That group name is already used." : "";
   }
 
@@ -68,27 +72,30 @@
     { name: "Green Geckos", color: "#15803d", ink: "#fff", family: "green" },
     { name: "Teal Turtles", color: "#0f766e", ink: "#fff", family: "teal" },
     { name: "Blue Sharks", color: "#1d4ed8", ink: "#fff", family: "blue" },
-    { name: "Indigo Iguanas", color: "#4338ca", ink: "#fff", family: "indigo" },
+    { name: "Lemon Lemurs", color: "#eab308", ink: "#1a2350", family: "lemon" },
     { name: "Purple Unicorns", color: "#7c3aed", ink: "#fff", family: "purple" },
     { name: "Pink Dolphins", color: "#db2777", ink: "#fff", family: "pink" },
     { name: "Magenta Macaws", color: "#c026d3", ink: "#fff", family: "magenta" },
     { name: "Brown Bears", color: "#92400e", ink: "#fff", family: "brown" },
     { name: "Silver Foxes", color: "#475569", ink: "#fff", family: "silver" },
     { name: "Black Panthers", color: "#1c1917", ink: "#fff", family: "black" },
-    { name: "White Wolves", color: "#f1f5f9", ink: "#1a2350", family: "white" },
+    { name: "Maroon Moose", color: "#9f1239", ink: "#fff", family: "maroon" },
     { name: "Tan Toads", color: "#d6b184", ink: "#1a2350", family: "tan" },
   ];
 
   function pickTeamLooks(count, rng) {
     const n = Math.max(0, count | 0);
+    if (!n || !TEAM_LOOKS.length) return [];
     const order = shuffle(TEAM_LOOKS, rng || Math.random);
-    const used = {};
     const out = [];
-    for (let i = 0; i < order.length && out.length < n; i++) {
-      const item = order[i];
-      if (used[item.family]) continue;
-      used[item.family] = true;
-      out.push({ name: item.name, color: item.color, ink: item.ink, family: item.family });
+    let lap = 0;
+    while (out.length < n) {
+      const suffix = lap === 0 ? "" : " " + (lap + 1);
+      for (let i = 0; i < order.length && out.length < n; i++) {
+        const item = order[i];
+        out.push({ name: item.name + suffix, color: item.color, ink: item.ink, family: item.family });
+      }
+      lap += 1;
     }
     return out;
   }
@@ -467,6 +474,7 @@
   return {
     assignTeams: assignTeams,
     teamCapacities: teamCapacities,
+    normalizeName: normalizeName,
     personNameIssue: personNameIssue,
     groupNameIssue: groupNameIssue,
     pickTeamLooks: pickTeamLooks,
