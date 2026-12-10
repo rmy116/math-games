@@ -1,0 +1,685 @@
+{
+  "title": "Claire and Kyle's House Kids",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Christmas Around the World",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Christmas Around the World",
+                "question": "Summer",
+                "answer": "In Australia, Christmas comes during which season?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Christmas Around the World",
+                "question": "Father Christmas",
+                "answer": "In England, Santa Claus is often called by this other name.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Christmas Around the World",
+                "question": "A piñata (accept pinata)",
+                "answer": "At Christmas parties in Mexico, kids swing at this paper animal or star stuffed with candy.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Christmas Around the World",
+                "question": "KFC (accept fried chicken or Kentucky Fried Chicken)",
+                "answer": "In Japan, lots of families eat this fast-food meal on Christmas.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Christmas Around the World",
+                "question": "Norway",
+                "answer": "Every year, this country sends London a giant Christmas tree as a thank-you gift.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Animal Kingdom",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Animal Kingdom",
+                "question": "The cheetah",
+                "answer": "What is the fastest land animal?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Animal Kingdom",
+                "question": "The blue whale",
+                "answer": "What is the biggest animal that has ever lived?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Animal Kingdom",
+                "question": "A pride",
+                "answer": "A group of lions is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Animal Kingdom",
+                "question": "The bat",
+                "answer": "What is the only mammal that can truly fly?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Animal Kingdom",
+                "question": "Three (3)",
+                "answer": "How many hearts does an octopus have?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Pixar and Disney Movies",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Pixar and Disney Movies",
+                "question": "Woody",
+                "answer": "In Toy Story, what is the name of the cowboy?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Pixar and Disney Movies",
+                "question": "A clownfish",
+                "answer": "In Finding Nemo, what kind of fish is Nemo?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Pixar and Disney Movies",
+                "question": "Sadness",
+                "answer": "In Inside Out, which emotion is blue?",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Pixar and Disney Movies",
+                "question": "Madrigal",
+                "answer": "In Encanto, what is Mirabel's family's last name?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Pixar and Disney Movies",
+                "question": "Remy",
+                "answer": "In Ratatouille, what is the name of the rat who dreams of being a chef?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Space",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Space",
+                "question": "Mars",
+                "answer": "Which planet is called the Red Planet?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Space",
+                "question": "Jupiter",
+                "answer": "What is the biggest planet in our solar system?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Space",
+                "question": "Mercury",
+                "answer": "Which planet is closest to the Sun?",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Space",
+                "question": "Neil Armstrong",
+                "answer": "Who was the first person to walk on the Moon, in 1969?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Space",
+                "question": "Venus",
+                "answer": "Which planet is the hottest, even though it isn't the closest to the Sun?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Video Games",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Video Games",
+                "question": "Pikachu",
+                "answer": "What is the name of the yellow electric Pokémon that's Ash's best buddy?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Video Games",
+                "question": "A Creeper",
+                "answer": "In Minecraft, what green monster sneaks up on you and explodes?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Video Games",
+                "question": "Tails",
+                "answer": "What is the name of Sonic the Hedgehog's two-tailed fox friend?",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Video Games",
+                "question": "Blue (the blue shell, or Spiny Shell)",
+                "answer": "In Mario Kart, what color is the shell that flies straight to the racer in first place?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Video Games",
+                "question": "The Ender Dragon",
+                "answer": "In Minecraft, what giant boss do you fight in The End?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Sports Superstars",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Sports Superstars",
+                "question": "Lionel Messi (accept Messi)",
+                "answer": "Which soccer superstar led Argentina to win the 2022 World Cup?",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Sports Superstars",
+                "question": "Tom Brady",
+                "answer": "Which quarterback won 7 Super Bowls, the most of any player ever?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Sports Superstars",
+                "question": "Simone Biles",
+                "answer": "Which American is the most decorated gymnast ever, with several moves named after her?",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Sports Superstars",
+                "question": "Michael Phelps",
+                "answer": "Which American swimmer won 23 Olympic gold medals, the most ever?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Sports Superstars",
+                "question": "Serena Williams",
+                "answer": "Which tennis star won 23 Grand Slam singles titles and often teamed up with her sister Venus?",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Christmas Movies",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Christmas Movies",
+                "question": "A (magic) hat",
+                "answer": "In Frosty the Snowman, what does Frosty need on his head to come to life?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Christmas Movies",
+                "question": "Whoville",
+                "answer": "In How the Grinch Stole Christmas, what is the name of the town where the Whos live?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Christmas Movies",
+                "question": "Buddy",
+                "answer": "In the movie Elf, what is the name of the human raised by elves at the North Pole?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Christmas Movies",
+                "question": "A bell (a sleigh bell)",
+                "answer": "In The Polar Express, what is the first gift of Christmas that the boy gets from Santa?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Christmas Movies",
+                "question": "The Island of Misfit Toys",
+                "answer": "In the classic TV movie Rudolph the Red-Nosed Reindeer, what island is home to unwanted toys?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Weird but True Science",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Weird but True Science",
+                "question": "Eight (8)",
+                "answer": "How many legs does a spider have?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Weird but True Science",
+                "question": "A diamond",
+                "answer": "What is the hardest natural material on Earth?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Weird but True Science",
+                "question": "Your skin",
+                "answer": "Your body's biggest organ isn't inside you. What is it?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Weird but True Science",
+                "question": "A wombat",
+                "answer": "Which furry Australian animal makes poop shaped like little cubes?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Weird but True Science",
+                "question": "206",
+                "answer": "How many bones are in a grown-up's body?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Harry Potter",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Harry Potter",
+                "question": "Quidditch",
+                "answer": "What sport do Hogwarts students play on flying broomsticks?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Harry Potter",
+                "question": "Gryffindor",
+                "answer": "Which Hogwarts house is Harry sorted into?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Harry Potter",
+                "question": "Hedwig",
+                "answer": "What is the name of Harry's snowy white owl?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Harry Potter",
+                "question": "Nine and three-quarters (9¾)",
+                "answer": "Which platform at King's Cross does the Hogwarts Express leave from?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Harry Potter",
+                "question": "Fluffy",
+                "answer": "What is the name of Hagrid's giant three-headed dog?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "US States",
+            "clues": [
+              {
+                "row": 47,
+                "category": "US States",
+                "question": "Hawaii",
+                "answer": "Which state is made up of islands in the Pacific Ocean?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "US States",
+                "question": "Alaska",
+                "answer": "What is the biggest state?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "US States",
+                "question": "Florida",
+                "answer": "Which state is nicknamed the Sunshine State?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "US States",
+                "question": "Rhode Island",
+                "answer": "What is the smallest state?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "US States",
+                "question": "Harrisburg",
+                "answer": "What is the capital of Pennsylvania?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Food Fun",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Food Fun",
+                "question": "Pizza",
+                "answer": "What food has a crust, tomato sauce, and melted cheese, often with pepperoni on top?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Food Fun",
+                "question": "Tomatoes (accept tomato)",
+                "answer": "Ketchup is made mostly from this red fruit.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Food Fun",
+                "question": "Avocado",
+                "answer": "Guacamole is made by mashing up this green fruit.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Food Fun",
+                "question": "Philadelphia (accept Philly)",
+                "answer": "Which city is famous for the cheesesteak sandwich?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Food Fun",
+                "question": "Chickpeas (accept garbanzo beans)",
+                "answer": "Hummus is made mostly from these beans.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Riddles and Brain Teasers",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Riddles and Brain Teasers",
+                "question": "A clock",
+                "answer": "What has hands but can't clap?",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Riddles and Brain Teasers",
+                "question": "A towel",
+                "answer": "What gets wetter the more it dries?",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Riddles and Brain Teasers",
+                "question": "A piano (accept keyboard)",
+                "answer": "What has keys but can't open locks?",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Riddles and Brain Teasers",
+                "question": "An egg",
+                "answer": "What has to be broken before you can use it?",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Riddles and Brain Teasers",
+                "question": "A candle",
+                "answer": "I'm tall when I'm young and short when I'm old. What am I?",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Christmas",
+      "question": "A partridge in a pear tree",
+      "answer": "In the song \"The Twelve Days of Christmas,\" what does my true love give me on the first day?",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
