@@ -1,0 +1,685 @@
+{
+  "title": "Kids Quiz Show 3",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "SpongeBob SquarePants",
+            "clues": [
+              {
+                "row": 2,
+                "category": "SpongeBob SquarePants",
+                "question": "What is the ocean? (accept the sea)",
+                "answer": "SpongeBob and his friends live at the bottom of this big, salty place.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "SpongeBob SquarePants",
+                "question": "Who is Patrick (Star)?",
+                "answer": "SpongeBob's best friend is this pink starfish.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "SpongeBob SquarePants",
+                "question": "What is the Krusty Krab?",
+                "answer": "SpongeBob cooks Krabby Patties at this restaurant.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "SpongeBob SquarePants",
+                "question": "Who is Squidward?",
+                "answer": "SpongeBob's grumpy next-door neighbor is this squid who plays the clarinet.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "SpongeBob SquarePants",
+                "question": "What is Bikini Bottom?",
+                "answer": "SpongeBob lives in this underwater town.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Plants and Trees",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Plants and Trees",
+                "question": "What are seeds?",
+                "answer": "You plant these tiny things in the dirt to grow a plant.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Plants and Trees",
+                "question": "What are roots?",
+                "answer": "These parts of a plant grow under the ground and soak up water.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Plants and Trees",
+                "question": "What is a sunflower?",
+                "answer": "This tall, yellow flower makes seeds that people like to snack on.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Plants and Trees",
+                "question": "What is an acorn?",
+                "answer": "A giant oak tree grows from this little nut.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Plants and Trees",
+                "question": "What is chlorophyll?",
+                "answer": "Leaves are green because of this.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Community Helpers",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Community Helpers",
+                "question": "What is a firefighter?",
+                "answer": "This helper puts out fires.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Community Helpers",
+                "question": "What is a mail carrier? (accept mailman or letter carrier)",
+                "answer": "This helper brings letters to your mailbox.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Community Helpers",
+                "question": "What is a dentist?",
+                "answer": "This doctor takes care of your teeth.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Community Helpers",
+                "question": "What is a librarian?",
+                "answer": "This helper can help you find a good book at the library.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Community Helpers",
+                "question": "What is a veterinarian? (accept vet)",
+                "answer": "This kind of doctor takes care of sick animals.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Backyard Games",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Backyard Games",
+                "question": "What is hide-and-seek?",
+                "answer": "In this game, one kid counts to ten while everyone else tucks away out of sight.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Backyard Games",
+                "question": "What is hopscotch?",
+                "answer": "In this game, you hop through numbered boxes drawn in chalk.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Backyard Games",
+                "question": "What is tag?",
+                "answer": "In this game, whoever is \"it\" chases everyone else and tries to touch them.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Backyard Games",
+                "question": "What is Red Light, Green Light?",
+                "answer": "In this game, you run when the leader says \"Go!\" and freeze when they say \"Stop!\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Backyard Games",
+                "question": "What is Double Dutch?",
+                "answer": "In this jump rope game, two people turn two ropes at once while someone jumps in the middle.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "School Days",
+            "clues": [
+              {
+                "row": 22,
+                "category": "School Days",
+                "question": "What is a backpack?",
+                "answer": "You carry your books and lunch to school in this bag on your back.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "School Days",
+                "question": "What is recess?",
+                "answer": "This is the break when you go outside to play during the school day.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "School Days",
+                "question": "Who is the principal?",
+                "answer": "This grown-up is in charge of the whole school.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "School Days",
+                "question": "What is the cafeteria? (accept lunchroom)",
+                "answer": "At many schools, kids eat lunch in this big room.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "School Days",
+                "question": "What is the Pledge of Allegiance?",
+                "answer": "Many students stand, face the flag and say this every morning.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Good Manners",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Good Manners",
+                "question": "What is \"please\"?",
+                "answer": "This is the \"magic word\" you say when you ask for something.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Good Manners",
+                "question": "What is \"thank you\"?",
+                "answer": "You say this when someone gives you a present.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Good Manners",
+                "question": "What is \"excuse me\"?",
+                "answer": "You say this after you burp or when you need to get past someone.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Good Manners",
+                "question": "What is your elbow? (accept a tissue)",
+                "answer": "When you sneeze, you should cover your mouth and nose with this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Good Manners",
+                "question": "What is a napkin?",
+                "answer": "At the dinner table, you should put this on your lap.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "The Olympics",
+            "clues": [
+              {
+                "row": 32,
+                "category": "The Olympics",
+                "question": "What is gold?",
+                "answer": "The first-place winner at the Olympics gets a medal of this color.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "The Olympics",
+                "question": "What is five (5)?",
+                "answer": "The Olympic symbol has this many rings.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "The Olympics",
+                "question": "What is four (4)?",
+                "answer": "The Summer Olympics happen once every this many years.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "The Olympics",
+                "question": "What is the Olympic torch?",
+                "answer": "Before the Games begin, runners pass this burning stick from hand to hand across the country.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "The Olympics",
+                "question": "What is Greece?",
+                "answer": "The very first Olympic Games were held long ago in this country.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Despicable Me",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Despicable Me",
+                "question": "Who are the Minions?",
+                "answer": "These little yellow helpers love bananas.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Despicable Me",
+                "question": "Who is Gru?",
+                "answer": "This bald bad guy adopts three girls and starts to become a good guy.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Despicable Me",
+                "question": "Who is Agnes?",
+                "answer": "Gru's youngest daughter loves unicorns and shouts, \"It's so fluffy!\"",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Despicable Me",
+                "question": "What are goggles?",
+                "answer": "The Minions wear these over their eyes.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Despicable Me",
+                "question": "Who is Margo?",
+                "answer": "Gru's oldest daughter, who wears glasses, has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Cowboys",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Cowboys",
+                "question": "What is a horse?",
+                "answer": "Cowboys ride this animal.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Cowboys",
+                "question": "What is a lasso? (accept lariat or rope)",
+                "answer": "A cowboy twirls and throws this rope with a loop to catch cows.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Cowboys",
+                "question": "What is a ranch?",
+                "answer": "Cowboys work on this kind of big farm where cattle are raised.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Cowboys",
+                "question": "What are spurs?",
+                "answer": "Cowboys wear these pointy metal pieces on the heels of their boots.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Cowboys",
+                "question": "What is a stampede?",
+                "answer": "When a big herd of scared cattle suddenly runs wild, it is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Arts and Crafts",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Arts and Crafts",
+                "question": "What are scissors?",
+                "answer": "You use these to cut paper.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Arts and Crafts",
+                "question": "What is glue?",
+                "answer": "You use this sticky stuff to stick paper together.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Arts and Crafts",
+                "question": "What is origami?",
+                "answer": "This is the art of folding paper into animals and shapes.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Arts and Crafts",
+                "question": "What is a palette?",
+                "answer": "Painters mix their paint on this flat board with a hole for the thumb.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Arts and Crafts",
+                "question": "What is the Mona Lisa?",
+                "answer": "This famous painting by Leonardo da Vinci shows a woman with a mysterious smile.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Tools",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Tools",
+                "question": "What is a hammer?",
+                "answer": "You use this tool to bang in nails.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Tools",
+                "question": "What is a saw?",
+                "answer": "This tool has sharp teeth for cutting wood.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Tools",
+                "question": "What is a screwdriver?",
+                "answer": "You can use a flat-head or a Phillips-head one of these.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Tools",
+                "question": "What is a wrench?",
+                "answer": "This tool grips and turns nuts and bolts.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Tools",
+                "question": "What is a level?",
+                "answer": "This tool has a little bubble in it to show if a shelf is straight.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Helping the Earth",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Helping the Earth",
+                "question": "What is the recycling bin?",
+                "answer": "Instead of the trash, put empty cans and bottles in this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Helping the Earth",
+                "question": "What are the lights?",
+                "answer": "Turn these off when you leave a room to save energy.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Helping the Earth",
+                "question": "What is the faucet? (accept the water or tap)",
+                "answer": "Turn this off while you brush your teeth to save water.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Helping the Earth",
+                "question": "What is April?",
+                "answer": "Earth Day is celebrated every year in this month.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Helping the Earth",
+                "question": "What is compost?",
+                "answer": "Food scraps and leaves can rot into rich soil in this kind of pile.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Famous Bears",
+      "question": "Who is Paddington (Bear)?",
+      "answer": "This bear from \"darkest Peru\" wears a blue coat and loves marmalade sandwiches.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

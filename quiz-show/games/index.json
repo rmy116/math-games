@@ -34,6 +34,21 @@
       "file": "claire-kyle-kids.json",
       "title": "Claire and Kyle's House Kids",
       "audience": "Kids"
+    },
+    {
+      "file": "kids-quiz-show-1.json",
+      "title": "Kids Quiz Show 1",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-quiz-show-2.json",
+      "title": "Kids Quiz Show 2",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-quiz-show-3.json",
+      "title": "Kids Quiz Show 3",
+      "audience": "Kids"
     }
   ]
 }
