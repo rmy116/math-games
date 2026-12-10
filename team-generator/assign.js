@@ -66,9 +66,9 @@
   /* One look per color family, so a lineup never pairs navy with blue, gold with yellow, or red with coral. */
   const TEAM_LOOKS = [
     { name: "Red Dragons", color: "#dc2626", ink: "#fff", family: "red" },
-    { name: "Orange Tigers", color: "#ea580c", ink: "#fff", family: "orange" },
-    { name: "Gold Eagles", color: "#d97706", ink: "#1a2350", family: "gold" },
-    { name: "Lime Lizards", color: "#65a30d", ink: "#fff", family: "lime" },
+    { name: "Orange Tigers", color: "#c2410c", ink: "#fff", family: "orange" },
+    { name: "Gold Eagles", color: "#fbbf24", ink: "#1a2350", family: "gold" },
+    { name: "Lime Lizards", color: "#4d7c0f", ink: "#fff", family: "lime" },
     { name: "Green Geckos", color: "#15803d", ink: "#fff", family: "green" },
     { name: "Teal Turtles", color: "#0f766e", ink: "#fff", family: "teal" },
     { name: "Blue Sharks", color: "#1d4ed8", ink: "#fff", family: "blue" },
@@ -98,6 +98,22 @@
       lap += 1;
     }
     return out;
+  }
+
+  function clearAttendance(people) {
+    return (people || []).map((p) => {
+      const next = {};
+      Object.keys(p).forEach((key) => { next[key] = p[key]; });
+      next.here = false;
+      return next;
+    });
+  }
+
+  function restartSession(state) {
+    return {
+      state: Object.assign({}, state, { people: clearAttendance(state.people) }),
+      results: null,
+    };
   }
 
   function assignTeams(opts) {
@@ -475,6 +491,8 @@
     assignTeams: assignTeams,
     teamCapacities: teamCapacities,
     normalizeName: normalizeName,
+    clearAttendance: clearAttendance,
+    restartSession: restartSession,
     personNameIssue: personNameIssue,
     groupNameIssue: groupNameIssue,
     pickTeamLooks: pickTeamLooks,

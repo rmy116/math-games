@@ -1,5 +1,5 @@
 /* Headless checks for the team assignment rules. Run: node team-generator/test.js */
-const { assignTeams, teamCapacities, personNameIssue, groupNameIssue, pickTeamLooks, TEAM_LOOKS } = require("./assign.js");
+const { assignTeams, teamCapacities, personNameIssue, groupNameIssue, pickTeamLooks, TEAM_LOOKS, clearAttendance, restartSession } = require("./assign.js");
 
 let passed = 0;
 let failed = 0;
@@ -170,6 +170,46 @@ const stale = assignTeams({
 check("a pin past the team count is skipped and the lineup still succeeds",
   stale.ok && teamOf(stale.teams, "Penny") >= 0 && teamOf(stale.teams, "Penny") < 2 && teamOf(stale.teams, "Kaia") === 0 && /pin was skipped/i.test(stale.note) && /Team 6/.test(stale.note));
 check("the skipped pin is reported", stale.ignoredPins.some((pin) => pin.id === "Penny" && pin.team === 6));
+
+function contrastWithWhite(hex) {
+  const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  const L = 0.2126 * lin(parseInt(hex.slice(1, 3), 16)) + 0.7152 * lin(parseInt(hex.slice(3, 5), 16)) + 0.0722 * lin(parseInt(hex.slice(5, 7), 16));
+  return (1.05) / (L + 0.05);
+}
+const orange = TEAM_LOOKS.find((look) => look.family === "orange");
+const gold = TEAM_LOOKS.find((look) => look.family === "gold");
+const lime = TEAM_LOOKS.find((look) => look.family === "lime");
+check("lime and orange white text meets WCAG AA", orange.ink === "#fff" && lime.ink === "#fff" && contrastWithWhite(orange.color) >= 4.5 && contrastWithWhite(lime.color) >= 4.5);
+check("orange and gold are not the same shade", Math.hypot(
+  parseInt(orange.color.slice(1, 3), 16) - parseInt(gold.color.slice(1, 3), 16),
+  parseInt(orange.color.slice(3, 5), 16) - parseInt(gold.color.slice(3, 5), 16),
+  parseInt(orange.color.slice(5, 7), 16) - parseInt(gold.color.slice(5, 7), 16)
+) > 80);
+
+const savedSession = {
+  nextId: 4,
+  nextGroup: 3,
+  people: [
+    { id: "1", name: "Penny", here: true, groupId: "g1" },
+    { id: "2", name: "Kaia", here: true, groupId: null },
+  ],
+  groups: [{ id: "g1", name: "Older" }, { id: "g2", name: "Younger" }],
+  together: [["1", "2"]],
+  apart: [["2", "1"]],
+  pins: [{ id: "1", team: 2 }],
+  teamCount: 3,
+  mute: true,
+};
+const loadedPeople = clearAttendance(savedSession.people);
+check("loading clears every here-today check", loadedPeople.every((p) => p.here === false) && loadedPeople.map((p) => p.name).join(",") === "Penny,Kaia");
+check("loading keeps group assignments on the roster", loadedPeople[0].groupId === "g1" && savedSession.people[0].here === true);
+const restarted = restartSession(savedSession);
+check("restart clears checks and results", restarted.results === null && restarted.state.people.every((p) => p.here === false));
+check("restart keeps the roster, groups, rules, pins, team count, and mute",
+  restarted.state.people.map((p) => p.name).join(",") === "Penny,Kaia" &&
+  restarted.state.groups.map((g) => g.name).join(",") === "Older,Younger" &&
+  restarted.state.together.length === 1 && restarted.state.apart.length === 1 &&
+  restarted.state.pins[0].team === 2 && restarted.state.teamCount === 3 && restarted.state.mute === true);
 
 check("indigo is gone and blue is not paired with it", !TEAM_LOOKS.some((look) => look.family === "indigo" || /indigo/i.test(look.name)));
 check("no team color is nearly white", TEAM_LOOKS.every((look) => {

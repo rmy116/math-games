@@ -14,7 +14,7 @@
     return {
       nextId: DEFAULT_NAMES.length + 1,
       nextGroup: 3,
-      people: DEFAULT_NAMES.map((name, i) => ({ id: "p" + (i + 1), name: name, here: true, groupId: null })),
+      people: TeamAssign.clearAttendance(DEFAULT_NAMES.map((name, i) => ({ id: "p" + (i + 1), name: name, here: true, groupId: null }))),
       groups: [{ id: "g1", name: "Older" }, { id: "g2", name: "Younger" }],
       together: [],
       apart: [],
@@ -30,12 +30,12 @@
       if (!raw) return defaultState();
       const data = JSON.parse(raw);
       if (!data || !Array.isArray(data.people) || !Array.isArray(data.groups)) return defaultState();
-      data.people = data.people.filter((p) => p && p.id && p.name).map((p) => ({
+      data.people = TeamAssign.clearAttendance(data.people.filter((p) => p && p.id && p.name).map((p) => ({
         id: String(p.id),
         name: String(p.name).slice(0, 24),
-        here: p.here !== false,
+        here: true,
         groupId: p.groupId ? String(p.groupId) : null,
-      }));
+      })));
       data.groups = data.groups.filter((g) => g && g.id).map((g) => ({ id: String(g.id), name: String(g.name || "Group").slice(0, 24) }));
       if (!data.groups.length) data.groups = defaultState().groups;
       const groupIds = {};
@@ -528,12 +528,31 @@
     timers.push(setTimeout(() => layer.remove(), 2200));
   }
 
+  function showResultsChrome(on) {
+    $("setup").hidden = on;
+    $("reveal").hidden = !on;
+    $("homeBtn").hidden = !on;
+    $("restartBtn").hidden = !on;
+  }
+
+  function doRestart() {
+    clearTimers();
+    const next = TeamAssign.restartSession(state);
+    state = next.state;
+    show = next.results;
+    save();
+    $("teams").replaceChildren();
+    $("banner").hidden = true;
+    showResultsChrome(false);
+    renderPeople();
+    renderPlan();
+    renderRules();
+  }
+
   function reveal(result) {
     clearTimers();
     show = { result: result, names: pickNames(result.teams.length) };
-    $("setup").hidden = true;
-    $("reveal").hidden = false;
-    $("homeBtn").hidden = false;
+    showResultsChrome(true);
     const banner = $("banner");
     const text = result.ok ? result.note : result.message;
     banner.hidden = !text;
@@ -712,16 +731,17 @@
     if ($("reveal").hidden) return;
     if (!confirm("Leave this lineup and go back to the list? Your names and rules stay saved.")) return;
     clearTimers();
-    $("reveal").hidden = true;
-    $("setup").hidden = false;
-    $("homeBtn").hidden = true;
+    showResultsChrome(false);
   });
+  $("restartBtn").addEventListener("click", doRestart);
+  $("restartAction").addEventListener("click", doRestart);
   $("dash").addEventListener("click", (e) => {
     if ($("reveal").hidden) return;
     if (!confirm("Leave this lineup and go back to all of Turk's Puzzles? Your names and rules stay saved.")) e.preventDefault();
   });
 
   syncMute();
+  save();
   renderGroups();
   renderPeople();
   renderPlan();

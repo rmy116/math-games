@@ -79,6 +79,7 @@ h2 { margin: 0 0 8px; font-size: 22px; }
 .add-row input { flex: 1 1 180px; min-width: 0; min-height: 48px; padding: 10px 12px; border-radius: 14px; border: 3px solid var(--line); color: var(--ink); font-weight: 800; background: #f7faff; }
 .btn { white-space: nowrap; }
 .btn.go, .btn.giant { background: var(--red); color: #fff; box-shadow: 0 4px 0 #c21d2b; }
+.btn.restart { background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blue2); font-size: 20px; }
 .btn.small { min-height: 40px; font-size: 16px; padding: 0 12px; }
 .btn.giant { width: 100%; min-height: 60px; font-size: 24px; margin-top: 6px; }
 .row-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
@@ -155,11 +156,13 @@ h2 { margin: 0 0 8px; font-size: 22px; }
 .team-kicker { font-size: 13px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; }
 .team-head input {
   width: 100%;
+  min-width: 0;
   border: 0;
   background: transparent;
-  font-size: 28px;
+  font-size: clamp(16px, 4vw, 28px);
   font-weight: 900;
-  min-height: 48px;
+  min-height: 44px;
+  padding: 0;
 }
 .members { list-style: none; margin: 0; padding: 6px 16px 16px; }
 .members li { font-size: clamp(26px, 5vw, 42px); font-weight: 900; line-height: 1.2; padding: 2px 0; }
@@ -204,7 +207,8 @@ h2 { margin: 0 0 8px; font-size: 22px; }
   }
 }
 @media (min-width: 800px) {
-  #teams { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  #teams { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .team-head input { font-size: clamp(16px, 1.2vw, 24px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .team-card { opacity: 1; transform: none; }
