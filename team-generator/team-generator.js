@@ -69,13 +69,8 @@
     return state.people.filter((p) => p.here);
   }
 
-  function clampTeams() {
-    const n = herePeople().length;
-    const max = Math.max(2, n);
-    if (state.teamCount > n) state.teamCount = Math.max(2, n);
-    if (state.teamCount < 2) state.teamCount = 2;
-    if (n >= 2 && state.teamCount > n) state.teamCount = n;
-    return max;
+  function displayTeamCount() {
+    return TeamAssign.effectiveTeamCount(state.teamCount, herePeople().length);
   }
 
   function personById(id) {
@@ -98,7 +93,7 @@
 
   function sizeSentence() {
     const n = herePeople().length;
-    const k = state.teamCount;
+    const k = displayTeamCount();
     if (n < 2) return "Check at least 2 people who are here today.";
     const caps = TeamAssign.teamCapacities(n, k);
     const big = caps[0];
@@ -206,7 +201,6 @@
       check.checked = p.here;
       check.addEventListener("change", () => {
         p.here = check.checked;
-        clampTeams();
         save();
         renderPlan();
         renderRules();
@@ -283,7 +277,6 @@
     state.together = state.together.filter((pair) => pair[0] !== id && pair[1] !== id);
     state.apart = state.apart.filter((pair) => pair[0] !== id && pair[1] !== id);
     state.pins = state.pins.filter((pin) => pin.id !== id);
-    clampTeams();
     save();
     renderPeople();
     renderPlan();
@@ -291,8 +284,8 @@
   }
 
   function renderPlan() {
-    clampTeams();
     const n = herePeople().length;
+    const shown = displayTeamCount();
     const box = $("planBox");
     box.replaceChildren();
     const row = document.createElement("div");
@@ -309,7 +302,7 @@
       const opt = document.createElement("option");
       opt.value = String(k);
       opt.textContent = String(k);
-      opt.selected = k === state.teamCount;
+      opt.selected = k === shown;
       select.append(opt);
     }
     if (n < 2) select.disabled = true;
@@ -338,11 +331,12 @@
     }));
     box.append(pinMaker());
     box.append(ruleList(state.pins, (pin) => {
-      const stale = pin.team > state.teamCount;
-      return personName(pin.id) + " is pinned to Team " + pin.team + (stale ? " — skipped, only " + state.teamCount + " teams" : "");
+      const teamsNow = displayTeamCount();
+      const stale = pin.team > teamsNow;
+      return personName(pin.id) + " is pinned to Team " + pin.team + (stale ? " — skipped, only " + teamsNow + " teams" : "");
     }, (i) => {
       state.pins.splice(i, 1); save(); renderRules();
-    }, (pin) => pin.team > state.teamCount));
+    }, (pin) => pin.team > displayTeamCount()));
   }
 
   function personName(id) {
@@ -414,10 +408,8 @@
     fillPeople(person);
     const team = document.createElement("select");
     team.setAttribute("aria-label", "Team number");
-    const n = herePeople().length;
-    const max = n >= 2 ? Math.min(state.teamCount, n) : state.teamCount;
+    const max = displayTeamCount();
     for (let i = 1; i <= Math.max(2, max); i++) {
-      if (n >= 2 && i > state.teamCount) break;
       const opt = document.createElement("option");
       opt.value = String(i);
       opt.textContent = "Team " + i;
@@ -609,8 +601,7 @@
   function generate() {
     const here = herePeople();
     if (here.length < 2) { toast("Check at least 2 people who are here today."); return; }
-    clampTeams();
-    if (state.teamCount > here.length) state.teamCount = here.length;
+    const teamCount = displayTeamCount();
     const pins = {};
     state.pins.forEach((pin) => {
       if (here.some((p) => p.id === pin.id)) pins[pin.id] = pin.team - 1;
@@ -620,7 +611,7 @@
     const pairs = (list) => list.filter((pair) => hereIds[pair[0]] && hereIds[pair[1]]);
     const result = TeamAssign.assignTeams({
       people: here.map((p) => ({ id: p.id, name: p.name, group: p.groupId ? groupName(p.groupId) : null })),
-      teamCount: state.teamCount,
+      teamCount: teamCount,
       together: pairs(state.together),
       apart: pairs(state.apart),
       pins: pins,
@@ -668,7 +659,6 @@
     const name = TeamAssign.normalizeName(input.value).slice(0, 24);
     state.people.unshift({ id: "p" + state.nextId++, name: name.slice(0, 24), here: true, groupId: null });
     input.value = "";
-    clampTeams();
     save();
     renderPeople();
     renderPlan();

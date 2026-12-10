@@ -65,9 +65,9 @@
 
   /* One look per color family, so a lineup never pairs navy with blue, gold with yellow, or red with coral. */
   const TEAM_LOOKS = [
-    { name: "Red Dragons", color: "#dc2626", ink: "#fff", family: "red" },
+    { name: "Red Dragons", color: "#e11d48", ink: "#fff", family: "red" },
     { name: "Orange Tigers", color: "#c2410c", ink: "#fff", family: "orange" },
-    { name: "Gold Eagles", color: "#fbbf24", ink: "#1a2350", family: "gold" },
+    { name: "Gold Eagles", color: "#78350f", ink: "#fff", family: "gold" },
     { name: "Lime Lizards", color: "#4d7c0f", ink: "#fff", family: "lime" },
     { name: "Green Geckos", color: "#15803d", ink: "#fff", family: "green" },
     { name: "Teal Turtles", color: "#0f766e", ink: "#fff", family: "teal" },
@@ -76,7 +76,7 @@
     { name: "Purple Unicorns", color: "#7c3aed", ink: "#fff", family: "purple" },
     { name: "Pink Dolphins", color: "#db2777", ink: "#fff", family: "pink" },
     { name: "Magenta Macaws", color: "#c026d3", ink: "#fff", family: "magenta" },
-    { name: "Brown Bears", color: "#92400e", ink: "#fff", family: "brown" },
+    { name: "Brown Bears", color: "#44403c", ink: "#fff", family: "brown" },
     { name: "Silver Foxes", color: "#475569", ink: "#fff", family: "silver" },
     { name: "Black Panthers", color: "#1c1917", ink: "#fff", family: "black" },
     { name: "Maroon Moose", color: "#9f1239", ink: "#fff", family: "maroon" },
@@ -98,6 +98,13 @@
       lap += 1;
     }
     return out;
+  }
+
+  function effectiveTeamCount(savedCount, hereCount) {
+    let k = savedCount | 0;
+    if (k < 2) k = 2;
+    if (hereCount >= 2 && k > hereCount) return hereCount;
+    return k;
   }
 
   function clearAttendance(people) {
@@ -492,6 +499,7 @@
     teamCapacities: teamCapacities,
     normalizeName: normalizeName,
     clearAttendance: clearAttendance,
+    effectiveTeamCount: effectiveTeamCount,
     restartSession: restartSession,
     personNameIssue: personNameIssue,
     groupNameIssue: groupNameIssue,

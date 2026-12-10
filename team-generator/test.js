@@ -1,5 +1,5 @@
 /* Headless checks for the team assignment rules. Run: node team-generator/test.js */
-const { assignTeams, teamCapacities, personNameIssue, groupNameIssue, pickTeamLooks, TEAM_LOOKS, clearAttendance, restartSession } = require("./assign.js");
+const { assignTeams, teamCapacities, personNameIssue, groupNameIssue, pickTeamLooks, TEAM_LOOKS, clearAttendance, restartSession, effectiveTeamCount } = require("./assign.js");
 
 let passed = 0;
 let failed = 0;
@@ -180,11 +180,7 @@ const orange = TEAM_LOOKS.find((look) => look.family === "orange");
 const gold = TEAM_LOOKS.find((look) => look.family === "gold");
 const lime = TEAM_LOOKS.find((look) => look.family === "lime");
 check("lime and orange white text meets WCAG AA", orange.ink === "#fff" && lime.ink === "#fff" && contrastWithWhite(orange.color) >= 4.5 && contrastWithWhite(lime.color) >= 4.5);
-check("orange and gold are not the same shade", Math.hypot(
-  parseInt(orange.color.slice(1, 3), 16) - parseInt(gold.color.slice(1, 3), 16),
-  parseInt(orange.color.slice(3, 5), 16) - parseInt(gold.color.slice(3, 5), 16),
-  parseInt(orange.color.slice(5, 7), 16) - parseInt(gold.color.slice(5, 7), 16)
-) > 80);
+check("orange and gold are not the same shade", ciede2000(orange.color, gold.color) >= 10);
 
 const savedSession = {
   nextId: 4,
@@ -205,6 +201,72 @@ check("loading clears every here-today check", loadedPeople.every((p) => p.here 
 check("loading keeps group assignments on the roster", loadedPeople[0].groupId === "g1" && savedSession.people[0].here === true);
 const restarted = restartSession(savedSession);
 check("restart clears checks and results", restarted.results === null && restarted.state.people.every((p) => p.here === false));
+check("a saved team count stays 4 when nobody is checked", effectiveTeamCount(4, 0) === 4);
+check("checking 6 people still uses the saved 4 teams", effectiveTeamCount(4, 6) === 4);
+const pinnedSix = ["Penny", "Kaia", "Bodhi", "Turk", "Claire", "Adam"].map((name) => ({ id: name, name: name, here: true, group: null }));
+let kept = { people: clearAttendance(pinnedSix), teamCount: 4, pins: [{ id: "Claire", team: 4 }], groups: [{ id: "g1", name: "Older" }], together: [["Penny", "Kaia"]], apart: [], mute: false };
+check("reload leaves the team count and the Team 4 pin in place", kept.teamCount === 4 && kept.pins[0].team === 4 && kept.people.every((p) => !p.here));
+kept.people.forEach((p) => { p.here = true; });
+const keptCount = effectiveTeamCount(kept.teamCount, kept.people.filter((p) => p.here).length);
+const keptDraw = assignTeams({ people: kept.people, teamCount: keptCount, pins: { Claire: 3 }, rng: rng(44) });
+check("after reload, 6 checked people show 4 teams and honor the pin", keptCount === 4 && keptDraw.ok && teamOf(keptDraw.teams, "Claire") === 3);
+const keptRestart = restartSession(kept);
+check("restart keeps 4 teams and the Team 4 pin", keptRestart.results === null && keptRestart.state.teamCount === 4 && keptRestart.state.pins[0].team === 4 && keptRestart.state.people.every((p) => !p.here));
+keptRestart.state.people.forEach((p) => { p.here = true; });
+const keptCount2 = effectiveTeamCount(keptRestart.state.teamCount, 6);
+const keptDraw2 = assignTeams({ people: keptRestart.state.people, teamCount: keptCount2, pins: { Claire: 3 }, rng: rng(45) });
+check("after restart, 6 checked people still show 4 teams and honor the pin", keptCount2 === 4 && keptDraw2.ok && teamOf(keptDraw2.teams, "Claire") === 3 && keptRestart.state.together.length === 1);
+
+function ciede2000(hex1, hex2) {
+  const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  const toLab = (hex) => {
+    const r = lin(parseInt(hex.slice(1, 3), 16));
+    const g = lin(parseInt(hex.slice(3, 5), 16));
+    const b = lin(parseInt(hex.slice(5, 7), 16));
+    const x = r * 0.4124564 + g * 0.3575761 + b * 0.1804375;
+    const y = r * 0.2126729 + g * 0.7151522 + b * 0.0721750;
+    const z = r * 0.0193339 + g * 0.1191920 + b * 0.9503041;
+    const d = 6 / 29;
+    const f = (t) => t > d * d * d ? Math.cbrt(t) : t / (3 * d * d) + 4 / 29;
+    const fx = f(x / 0.95047), fy = f(y / 1), fz = f(z / 1.08883);
+    return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+  };
+  const [L1, a1, b1] = toLab(hex1);
+  const [L2, a2, b2] = toLab(hex2);
+  const C1 = Math.hypot(a1, b1), C2 = Math.hypot(a2, b2), Cbar = (C1 + C2) / 2;
+  const C7 = Math.pow(Cbar, 7);
+  const G = 0.5 * (1 - Math.sqrt(C7 / (C7 + Math.pow(25, 7))));
+  const a1p = (1 + G) * a1, a2p = (1 + G) * a2;
+  const C1p = Math.hypot(a1p, b1), C2p = Math.hypot(a2p, b2);
+  const hue = (a, b) => { if (!a && !b) return 0; let h = Math.atan2(b, a) * 180 / Math.PI; return h < 0 ? h + 360 : h; };
+  const h1 = hue(a1p, b1), h2 = hue(a2p, b2);
+  let dh = 0;
+  if (C1p * C2p) { dh = h2 - h1; if (dh > 180) dh -= 360; else if (dh < -180) dh += 360; }
+  const dL = L2 - L1, dC = C2p - C1p, dH = 2 * Math.sqrt(C1p * C2p) * Math.sin(dh * Math.PI / 360);
+  const Lp = (L1 + L2) / 2, Cp = (C1p + C2p) / 2;
+  let hb = h1 + h2;
+  if (C1p * C2p) { hb = Math.abs(h1 - h2) > 180 ? (h1 + h2 + 360) / 2 : (h1 + h2) / 2; if (hb >= 360) hb -= 360; }
+  const rad = Math.PI / 180;
+  const T = 1 - 0.17 * Math.cos((hb - 30) * rad) + 0.24 * Math.cos(2 * hb * rad) + 0.32 * Math.cos((3 * hb + 6) * rad) - 0.20 * Math.cos((4 * hb - 63) * rad);
+  const dth = 30 * Math.exp(-Math.pow((hb - 275) / 25, 2));
+  const Cp7 = Math.pow(Cp, 7);
+  const Rc = 2 * Math.sqrt(Cp7 / (Cp7 + Math.pow(25, 7)));
+  const Sl = 1 + (0.015 * Math.pow(Lp - 50, 2)) / Math.sqrt(20 + Math.pow(Lp - 50, 2));
+  const Sc = 1 + 0.045 * Cp, Sh = 1 + 0.015 * Cp * T, Rt = -Math.sin(2 * dth * rad) * Rc;
+  return Math.sqrt(Math.pow(dL / Sl, 2) + Math.pow(dC / Sc, 2) + Math.pow(dH / Sh, 2) + Rt * (dC / Sc) * (dH / Sh));
+}
+let closest = 99;
+let closestPair = "";
+for (let i = 0; i < TEAM_LOOKS.length; i++) {
+  for (let j = i + 1; j < TEAM_LOOKS.length; j++) {
+    const d = ciede2000(TEAM_LOOKS[i].color, TEAM_LOOKS[j].color);
+    if (d < closest) { closest = d; closestPair = TEAM_LOOKS[i].name + " / " + TEAM_LOOKS[j].name; }
+  }
+}
+check("every pair of team colors is at least CIEDE2000 10 apart (" + closest.toFixed(1) + " " + closestPair + ")", closest >= 10);
+const goldLook = TEAM_LOOKS.find((look) => look.family === "gold");
+check("deep amber gold contrasts with its text", contrastWithWhite(goldLook.color) >= 4.5 && goldLook.ink === "#fff");
+
 check("restart keeps the roster, groups, rules, pins, team count, and mute",
   restarted.state.people.map((p) => p.name).join(",") === "Penny,Kaia" &&
   restarted.state.groups.map((g) => g.name).join(",") === "Older,Younger" &&
