@@ -1,0 +1,685 @@
+{
+  "title": "Claire and Kyle's House Adults",
+  "audience": "Adults",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Taylor Swift",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Taylor Swift",
+                "question": "What is the Eras Tour?",
+                "answer": "Taylor's record-breaking 2023–2024 concert tour celebrated every chapter of her career.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Taylor Swift",
+                "question": "Who is Travis Kelce?",
+                "answer": "In August 2025, Taylor announced her engagement to this Kansas City Chiefs tight end.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Taylor Swift",
+                "question": "What is \"1989\"?",
+                "answer": "Taylor's 2014 pop album is named after the year she was born.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Taylor Swift",
+                "question": "What is \"The Life of a Showgirl\"?",
+                "answer": "Taylor's 12th studio album, released October 3, 2025, has this theatrical title.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Taylor Swift",
+                "question": "What is four?",
+                "answer": "With \"Midnights\" in 2024, Taylor became the first artist to win Album of the Year this many times.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Shopping",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Shopping",
+                "question": "What is Nike?",
+                "answer": "This sportswear giant's logo is a swoosh.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Shopping",
+                "question": "What is Walmart?",
+                "answer": "Sam Walton opened the first store of this chain in Rogers, Arkansas, in 1962.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Shopping",
+                "question": "What is IKEA?",
+                "answer": "This Swedish furniture store's name comes from its founder's initials plus his farm and village.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Shopping",
+                "question": "What is Trader Joe's?",
+                "answer": "Founded in Pasadena in 1967, this grocer's crew members wear Hawaiian shirts.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Shopping",
+                "question": "What is Hermès?",
+                "answer": "The Birkin bag, named for actress Jane Birkin, is made by this French luxury house.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Wine and Spirits",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Wine and Spirits",
+                "question": "What is France?",
+                "answer": "A sparkling wine can only be called Champagne if it's made in that region of this country.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Wine and Spirits",
+                "question": "What is (blue) agave?",
+                "answer": "Tequila is distilled from this spiky plant.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Wine and Spirits",
+                "question": "What is corn?",
+                "answer": "By US law, bourbon must be made from a mash that is at least 51% this grain.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Wine and Spirits",
+                "question": "What is New Zealand?",
+                "answer": "The Marlborough region made Sauvignon Blanc this country's most famous wine.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Wine and Spirits",
+                "question": "What is terroir?",
+                "answer": "This French word sums up the soil, climate and land that give a wine its sense of place.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Bravo Celebrities",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Bravo Celebrities",
+                "question": "Who is Andy Cohen?",
+                "answer": "This Bravo executive launched his late-night talk show \"Watch What Happens Live\" in 2009.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Bravo Celebrities",
+                "question": "What is SUR?",
+                "answer": "Lisa Vanderpump's West Hollywood restaurant where the \"Vanderpump Rules\" cast worked.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Bravo Celebrities",
+                "question": "Who is Teresa Giudice?",
+                "answer": "This \"Real Housewives of New Jersey\" star flipped a table in the Season 1 finale.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Bravo Celebrities",
+                "question": "What is Scandoval?",
+                "answer": "Tom Sandoval's 2023 affair with Raquel Leviss got this nickname.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Bravo Celebrities",
+                "question": "Who is Lee Rosbach?",
+                "answer": "\"Below Deck\" fans know this original captain as \"Captain Lee.\"",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Lake Arrowhead, California",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Lake Arrowhead, California",
+                "question": "What are the San Bernardino Mountains?",
+                "answer": "Lake Arrowhead sits at about 5,100 feet in this Southern California mountain range.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Lake Arrowhead, California",
+                "question": "What is the Rim of the World Highway?",
+                "answer": "State Route 18, the scenic road up to Lake Arrowhead, has this dramatic nickname.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Lake Arrowhead, California",
+                "question": "What is private?",
+                "answer": "Only Arrowhead Lake Association members can boat on Lake Arrowhead, because the lake is this.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Lake Arrowhead, California",
+                "question": "What is the Lake Arrowhead Queen?",
+                "answer": "Visitors can still cruise the lake from the Village aboard this narrated paddlewheel tour boat.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Lake Arrowhead, California",
+                "question": "What is Little Bear Lake?",
+                "answer": "Before a group of Los Angeles investors renamed it in the early 1920s, Lake Arrowhead had this name.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Disneyland",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Disneyland",
+                "question": "What is 1955?",
+                "answer": "Walt Disney opened Disneyland in Anaheim on July 17 of this year.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Disneyland",
+                "question": "What is Sleeping Beauty (Castle)?",
+                "answer": "Walt Disney World has Cinderella Castle, but Disneyland's castle is named for this princess's story.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Disneyland",
+                "question": "What is a Dole Whip?",
+                "answer": "Guests line up at the Tiki Juice Bar by the Enchanted Tiki Room for this pineapple soft serve.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Disneyland",
+                "question": "What is Club 33?",
+                "answer": "Named for its Royal Street address, this members-only club is hidden in New Orleans Square.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Disneyland",
+                "question": "What is the Fire Station (firehouse)?",
+                "answer": "A lamp is kept lit day and night in the window of Walt's private apartment above this Town Square building.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Things You Learn in Nursing School",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Things You Learn in Nursing School",
+                "question": "Who is Florence Nightingale?",
+                "answer": "Nicknamed \"The Lady with the Lamp,\" she is considered the founder of modern nursing.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Things You Learn in Nursing School",
+                "question": "What is 100?",
+                "answer": "A normal adult resting heart rate is 60 to this many beats per minute.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Things You Learn in Nursing School",
+                "question": "What is O negative?",
+                "answer": "This blood type is known as the universal red blood cell donor.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Things You Learn in Nursing School",
+                "question": "What is time?",
+                "answer": "The classic \"five rights\" of giving medication: right patient, drug, dose, route and this.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Things You Learn in Nursing School",
+                "question": "What is diabetic ketoacidosis (DKA)?",
+                "answer": "Deep, rapid Kussmaul breathing is a classic sign of this diabetes emergency.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Injectables",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Injectables",
+                "question": "What is Ozempic?",
+                "answer": "This semaglutide brand, approved for type 2 diabetes, became a household name for weight loss.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Injectables",
+                "question": "What is hyaluronic acid?",
+                "answer": "Juvéderm and Restylane fillers are made mostly of this substance found naturally in skin.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Injectables",
+                "question": "What is Zepbound?",
+                "answer": "Tirzepatide is sold as Mounjaro for diabetes and under this brand name for weight loss.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Injectables",
+                "question": "What is Clostridium botulinum?",
+                "answer": "Botox is made from a purified toxin produced by this bacterium.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Injectables",
+                "question": "What is a Gila monster?",
+                "answer": "The first GLP-1 drug, exenatide, is a copy of a peptide found in the venom of this lizard.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Peptides",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Peptides",
+                "question": "What are amino acids?",
+                "answer": "Peptides are short chains of these building blocks of proteins.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Peptides",
+                "question": "What is collagen?",
+                "answer": "Peptides of this protein, the most abundant in the human body, are a popular powder supplement.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Peptides",
+                "question": "What is insulin?",
+                "answer": "Banting and Best discovered this peptide hormone in Toronto in 1921.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Peptides",
+                "question": "What is Body Protection Compound?",
+                "answer": "The \"BPC\" in the unapproved wellness peptide BPC-157 stands for this.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Peptides",
+                "question": "Who is Frederick Sanger?",
+                "answer": "This British biochemist won a Nobel Prize for sequencing insulin, the first protein ever sequenced.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Jack Carr's Books",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Jack Carr's Books",
+                "question": "What is \"The Terminal List\"?",
+                "answer": "Jack Carr's 2018 debut novel became a Prime Video series starring Chris Pratt.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Jack Carr's Books",
+                "question": "Who is James Reece?",
+                "answer": "Carr's hero is this Navy SEAL officer who comes home to a deadly conspiracy.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Jack Carr's Books",
+                "question": "What is \"True Believer\"?",
+                "answer": "This 2019 novel is the second James Reece book.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Jack Carr's Books",
+                "question": "What is \"Dark Wolf\"?",
+                "answer": "Taylor Kitsch plays Ben Edwards in this 2025 prequel series, \"The Terminal List: ___.\"",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Jack Carr's Books",
+                "question": "Who is Tom Reece?",
+                "answer": "Set in 1968, Carr's 2025 novel \"Cry Havoc\" follows this member of the Reece family, James's father.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Mormon Facts",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Mormon Facts",
+                "question": "What is Salt Lake City?",
+                "answer": "The Church of Jesus Christ of Latter-day Saints has its world headquarters in this city.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Mormon Facts",
+                "question": "Who is Joseph Smith?",
+                "answer": "The church was founded in 1830 by this man.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Mormon Facts",
+                "question": "What is Brigham Young University (BYU)?",
+                "answer": "This church-run university in Provo, Utah, plays football as the Cougars.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Mormon Facts",
+                "question": "Who is Brigham Young?",
+                "answer": "This leader brought the first Mormon pioneers into the Salt Lake Valley in 1847.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Mormon Facts",
+                "question": "What is Pioneer Day?",
+                "answer": "Every July 24, Utah celebrates the 1847 arrival of pioneers with this state holiday.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Potpourri",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Potpourri",
+                "question": "What is 64?",
+                "answer": "A chessboard has this many squares.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Potpourri",
+                "question": "What is gold?",
+                "answer": "The chemical symbol Au stands for this precious metal.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Potpourri",
+                "question": "What is Mount Kilimanjaro?",
+                "answer": "This Tanzanian peak is the tallest mountain in Africa.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Potpourri",
+                "question": "What is Vatican City?",
+                "answer": "This country, completely surrounded by Rome, is the smallest in the world.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Potpourri",
+                "question": "Who is Grover Cleveland?",
+                "answer": "This 22nd and 24th president was the first to serve two non-consecutive terms.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 63,
+      "category": "Christmas",
+      "question": "Who is Prince Albert?",
+      "answer": "An 1848 illustration of Queen Victoria's family around a decorated tree helped this German-born royal make Christmas trees a British tradition.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

@@ -24,6 +24,16 @@
       "file": "brandolini-christmas-kids.json",
       "title": "Brandolini Christmas Day (Kids)",
       "audience": "Kids"
+    },
+    {
+      "file": "claire-kyle-adults.json",
+      "title": "Claire and Kyle's House Adults",
+      "audience": "Adults"
+    },
+    {
+      "file": "claire-kyle-kids.json",
+      "title": "Claire and Kyle's House Kids",
+      "audience": "Kids"
     }
   ]
 }
