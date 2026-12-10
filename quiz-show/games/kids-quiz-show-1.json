@@ -1,0 +1,685 @@
+{
+  "title": "Kids Quiz Show 1",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Nursery Rhymes",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Nursery Rhymes",
+                "question": "What is a wall?",
+                "answer": "Humpty Dumpty sat on this. Then he had a great fall.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Nursery Rhymes",
+                "question": "What is water?",
+                "answer": "Jack and Jill went up the hill to get a pail of this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Nursery Rhymes",
+                "question": "What is a cow?",
+                "answer": "In \"Hey Diddle Diddle,\" this animal jumped over the moon.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Nursery Rhymes",
+                "question": "What is a spider?",
+                "answer": "This creepy crawler sat down beside Little Miss Muffet and scared her away.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Nursery Rhymes",
+                "question": "What is a bone?",
+                "answer": "Old Mother Hubbard went to the cupboard to get her poor dog this.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Shapes",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Shapes",
+                "question": "What is a circle?",
+                "answer": "This round shape looks like a wheel.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Shapes",
+                "question": "What is a triangle?",
+                "answer": "This shape has three sides.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Shapes",
+                "question": "What is a square?",
+                "answer": "This shape has four sides that are all the same length and four corners that are all right angles.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Shapes",
+                "question": "What is an oval?",
+                "answer": "This shape looks like a stretched-out circle, like an egg.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Shapes",
+                "question": "What is a hexagon?",
+                "answer": "A flat shape with six sides is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Bugs",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Bugs",
+                "question": "What is a ladybug?",
+                "answer": "This little bug is red with black spots.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Bugs",
+                "question": "What is a bee?",
+                "answer": "This buzzing bug makes honey.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Bugs",
+                "question": "What is a firefly? (accept lightning bug)",
+                "answer": "This bug's back end lights up at night.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Bugs",
+                "question": "What is six (6)?",
+                "answer": "Every insect has this many legs.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Bugs",
+                "question": "What is a chrysalis? (accept cocoon)",
+                "answer": "Before it turns into a butterfly, a caterpillar makes this hard case around itself.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "LEGO",
+            "clues": [
+              {
+                "row": 17,
+                "category": "LEGO",
+                "question": "What are your feet?",
+                "answer": "Ouch! It really hurts to step on a LEGO brick with these bare body parts.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "LEGO",
+                "question": "What is plastic?",
+                "answer": "LEGO bricks are made of this material.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "LEGO",
+                "question": "What are minifigures? (accept minifigs)",
+                "answer": "The little LEGO people with yellow heads are called these.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "LEGO",
+                "question": "What is Ninjago?",
+                "answer": "This LEGO world has ninjas named Kai, Jay, Cole and Zane.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "LEGO",
+                "question": "What is Denmark?",
+                "answer": "The LEGO company started in this European country.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "On the Farm",
+            "clues": [
+              {
+                "row": 22,
+                "category": "On the Farm",
+                "question": "What is a pig?",
+                "answer": "This farm animal says \"oink.\"",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "On the Farm",
+                "question": "What is a barn?",
+                "answer": "Farm animals often sleep in this big red building.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "On the Farm",
+                "question": "What is a tractor?",
+                "answer": "A farmer drives this big machine to pull a plow.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "On the Farm",
+                "question": "What is a lamb?",
+                "answer": "A baby sheep is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "On the Farm",
+                "question": "What is a foal? (accept colt or filly)",
+                "answer": "A baby horse is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Bluey",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Bluey",
+                "question": "What is a dog? (accept puppy or Blue Heeler)",
+                "answer": "Bluey is this kind of animal.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Bluey",
+                "question": "Who is Bingo?",
+                "answer": "Bluey's little sister has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Bluey",
+                "question": "Who is Bandit?",
+                "answer": "Bluey's dad has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Bluey",
+                "question": "Who is Chilli?",
+                "answer": "Bluey's mom has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Bluey",
+                "question": "What is Australia?",
+                "answer": "Bluey and her family live in this country.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Musical Instruments",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Musical Instruments",
+                "question": "What is a drum?",
+                "answer": "You hit this instrument with sticks. Boom, boom!",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Musical Instruments",
+                "question": "What is a piano? (accept keyboard)",
+                "answer": "This instrument has black and white keys.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Musical Instruments",
+                "question": "What is a guitar?",
+                "answer": "You strum the six strings on this instrument.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Musical Instruments",
+                "question": "What is a violin?",
+                "answer": "This is the smallest instrument you tuck under your chin and play with a bow.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Musical Instruments",
+                "question": "What is a trombone?",
+                "answer": "This brass instrument has a long slide you push in and out.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "World Flags",
+            "clues": [
+              {
+                "row": 37,
+                "category": "World Flags",
+                "question": "What are stars?",
+                "answer": "The U.S. flag has 50 of these.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "World Flags",
+                "question": "What is Canada?",
+                "answer": "This country's flag has a big red maple leaf.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "World Flags",
+                "question": "What is Japan?",
+                "answer": "This country's flag is white with a red circle in the middle.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "World Flags",
+                "question": "What is 13 (thirteen)?",
+                "answer": "The U.S. flag has this many red and white stripes.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "World Flags",
+                "question": "What is a cactus?",
+                "answer": "Mexico's flag shows an eagle eating a snake while standing on this prickly plant.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Pirates",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Pirates",
+                "question": "What is a ship? (accept boat)",
+                "answer": "Pirates sail across the sea in this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Pirates",
+                "question": "What is treasure?",
+                "answer": "Pirates bury chests full of gold coins and jewels, called this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Pirates",
+                "question": "What is X?",
+                "answer": "On a pirate map, this letter marks the spot.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Pirates",
+                "question": "What is his hand?",
+                "answer": "Captain Hook lost this body part to a crocodile.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Pirates",
+                "question": "What is the Jolly Roger?",
+                "answer": "This is the name of the black pirate flag with a skull and crossbones.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Dr. Seuss",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Dr. Seuss",
+                "question": "What is an elephant?",
+                "answer": "In \"Horton Hears a Who!,\" Horton is this kind of animal.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Dr. Seuss",
+                "question": "What are green eggs and ham?",
+                "answer": "Sam-I-Am keeps asking a grumpy guy to eat these two foods.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Dr. Seuss",
+                "question": "Who is the Lorax?",
+                "answer": "This little creature with a big yellow mustache says, \"I speak for the trees.\"",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Dr. Seuss",
+                "question": "Who are Thing One and Thing Two?",
+                "answer": "In \"The Cat in the Hat,\" these two wild helpers have numbers for names.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Dr. Seuss",
+                "question": "What is 50 (fifty)?",
+                "answer": "Dr. Seuss wrote one of his books using only this many different words.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Clocks and Calendars",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Clocks and Calendars",
+                "question": "What is seven (7)?",
+                "answer": "There are this many days in a week.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Clocks and Calendars",
+                "question": "What is the hour?",
+                "answer": "On a clock, the short hand points to this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Clocks and Calendars",
+                "question": "What is 60 (sixty)?",
+                "answer": "There are this many minutes in one hour.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Clocks and Calendars",
+                "question": "What is February?",
+                "answer": "This is the shortest month of the year.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Clocks and Calendars",
+                "question": "What is 365?",
+                "answer": "A regular year (not a leap year) has this many days.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Beach Day",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Beach Day",
+                "question": "What is a sandcastle?",
+                "answer": "You build this at the beach with a bucket and a shovel.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Beach Day",
+                "question": "What is sunscreen? (accept sunblock)",
+                "answer": "You rub on this lotion so the sun won't burn your skin.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Beach Day",
+                "question": "What is a crab?",
+                "answer": "This beach animal has claws and walks sideways.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Beach Day",
+                "question": "What is the tide?",
+                "answer": "The ocean creeping up the beach and then slipping back out, about twice a day, is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Beach Day",
+                "question": "What is the Moon?",
+                "answer": "This big thing in the night sky pulls on the sea and makes the water rise and fall at the beach.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Mythical Creatures",
+      "question": "What is a unicorn?",
+      "answer": "This make-believe horse with one horn is the national animal of Scotland.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

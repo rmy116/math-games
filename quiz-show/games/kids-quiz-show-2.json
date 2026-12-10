@@ -1,0 +1,685 @@
+{
+  "title": "Kids Quiz Show 2",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "PAW Patrol",
+            "clues": [
+              {
+                "row": 2,
+                "category": "PAW Patrol",
+                "question": "Who is Chase?",
+                "answer": "This German shepherd pup is the PAW Patrol's police pup.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "PAW Patrol",
+                "question": "What is a Dalmatian?",
+                "answer": "Marshall, the fire pup, is this spotted kind of dog.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "PAW Patrol",
+                "question": "What is a helicopter?",
+                "answer": "Skye zooms through the sky in this flying machine.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "PAW Patrol",
+                "question": "Who is Rocky?",
+                "answer": "This pup loves to recycle and says, \"Don't lose it, reuse it!\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "PAW Patrol",
+                "question": "What is Adventure Bay?",
+                "answer": "The PAW Patrol lives and works in this seaside town.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Birds",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Birds",
+                "question": "What is an owl?",
+                "answer": "This bird says \"hoot\" at night.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Birds",
+                "question": "What is a penguin?",
+                "answer": "This black-and-white bird can't fly, but it is a great swimmer.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Birds",
+                "question": "What is a parrot?",
+                "answer": "This colorful bird can learn to copy words people say.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Birds",
+                "question": "What is an ostrich?",
+                "answer": "This is the biggest bird in the world.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Birds",
+                "question": "What is a hummingbird?",
+                "answer": "This tiny bird can fly backward.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Around the House",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Around the House",
+                "question": "What is a bed?",
+                "answer": "You sleep in this at night.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Around the House",
+                "question": "What is a refrigerator? (accept fridge)",
+                "answer": "This cold box in the kitchen keeps your milk fresh.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Around the House",
+                "question": "What is a doorknob?",
+                "answer": "You turn this round thing to open a door.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Around the House",
+                "question": "What is a vacuum (cleaner)?",
+                "answer": "This noisy machine sucks up dirt from the carpet.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Around the House",
+                "question": "What is the attic?",
+                "answer": "This room or space is at the very top of a house, right under the roof.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Birthday Party",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Birthday Party",
+                "question": "What are candles?",
+                "answer": "You make a wish and blow these out on a birthday cake.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Birthday Party",
+                "question": "What are balloons?",
+                "answer": "At a party, you fill these with air and tie them with string.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Birthday Party",
+                "question": "What are goody bags? (accept party favors)",
+                "answer": "Party guests often take home these little sacks of treats and toys.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Birthday Party",
+                "question": "What is a sleepover? (accept pajama party or slumber party)",
+                "answer": "At this kind of party, friends wear pajamas and stay all night.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Birthday Party",
+                "question": "What is the date (day of the month) you were born?",
+                "answer": "A \"golden birthday\" is when you turn the same age as this number.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Clothes and Shoes",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Clothes and Shoes",
+                "question": "What are mittens? (accept gloves)",
+                "answer": "You wear these on your hands when it's cold.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Clothes and Shoes",
+                "question": "What is a hat? (accept cap)",
+                "answer": "You wear this on your head to keep the sun out of your eyes.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Clothes and Shoes",
+                "question": "What are shoelaces? (accept laces)",
+                "answer": "You tie these strings to keep your sneakers on.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Clothes and Shoes",
+                "question": "What is a scarf?",
+                "answer": "You wrap this long, soft piece of cloth around your neck in winter.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Clothes and Shoes",
+                "question": "What is denim?",
+                "answer": "Blue jeans are made from this strong cotton fabric.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Money",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Money",
+                "question": "What is a penny?",
+                "answer": "This coin is worth one cent.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Money",
+                "question": "What is a quarter?",
+                "answer": "This coin is worth 25 cents.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Money",
+                "question": "What is a nickel?",
+                "answer": "This coin is worth five cents.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Money",
+                "question": "What is a dime?",
+                "answer": "This coin is worth 10 cents, but it is the smallest U.S. coin.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Money",
+                "question": "Who is George Washington?",
+                "answer": "This president's face is on the one-dollar bill.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Seven Continents",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Seven Continents",
+                "question": "What is North America?",
+                "answer": "The United States is on this continent.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Seven Continents",
+                "question": "What is Antarctica?",
+                "answer": "This frozen continent is at the South Pole.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Seven Continents",
+                "question": "What is Africa?",
+                "answer": "Wild lions, giraffes and zebras live on this continent.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Seven Continents",
+                "question": "What is Asia?",
+                "answer": "This is the biggest continent in the world.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Seven Continents",
+                "question": "What is South America?",
+                "answer": "The Amazon rainforest is on this continent.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Rocks and Volcanoes",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Rocks and Volcanoes",
+                "question": "What is lava?",
+                "answer": "Red-hot melted rock that pours out of a volcano is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Rocks and Volcanoes",
+                "question": "What is erupting? (accept erupt, explode or blow up)",
+                "answer": "When a volcano blasts out lava, ash and smoke, we say it does this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Rocks and Volcanoes",
+                "question": "What is a geode?",
+                "answer": "This plain-looking, round rock can be cracked open to show sparkly crystals inside.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Rocks and Volcanoes",
+                "question": "What is underground? (accept inside the Earth)",
+                "answer": "Melted rock is called magma while it is here.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Rocks and Volcanoes",
+                "question": "What is pumice?",
+                "answer": "This volcano rock is so full of tiny holes that it can float on water.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Knights and Castles",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Knights and Castles",
+                "question": "What is a crown?",
+                "answer": "A king or queen wears this on their head.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Knights and Castles",
+                "question": "What is armor?",
+                "answer": "Knights wore this metal suit to stay safe in battle.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Knights and Castles",
+                "question": "What is a moat?",
+                "answer": "This ditch full of water goes around a castle to keep enemies out.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Knights and Castles",
+                "question": "What is a lance?",
+                "answer": "In jousting, knights on horses charge at each other holding this long pole.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Knights and Castles",
+                "question": "What is a sword? (accept Excalibur)",
+                "answer": "In the legend, young Arthur became king by pulling this out of a stone.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Pokémon",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Pokémon",
+                "question": "What is a Poké Ball?",
+                "answer": "Trainers throw this red-and-white gadget to catch Pokémon.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Pokémon",
+                "question": "What is falling asleep? (accept sleep)",
+                "answer": "When Jigglypuff sings its song, everyone who hears it does this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Pokémon",
+                "question": "What is Fire?",
+                "answer": "Charmander is this type of Pokémon.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Pokémon",
+                "question": "Who is Squirtle?",
+                "answer": "Along with Bulbasaur and Charmander, this little water turtle was one of the very first starter Pokémon.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Pokémon",
+                "question": "Who is Raichu?",
+                "answer": "Pikachu evolves into this Pokémon.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Board Games",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Board Games",
+                "question": "What is Candy Land?",
+                "answer": "In this game, gingerbread playing pieces race along a colorful path to a castle made of sweets.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Board Games",
+                "question": "What are dice?",
+                "answer": "You roll these cubes with dots to see how far to move.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Board Games",
+                "question": "What is a king?",
+                "answer": "In checkers, a piece that reaches the far side of the board becomes this.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Board Games",
+                "question": "What is Monopoly?",
+                "answer": "In this game, you buy properties and build houses and hotels.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Board Games",
+                "question": "What is the queen?",
+                "answer": "In chess, this is the most powerful piece.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Camping",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Camping",
+                "question": "What is a tent?",
+                "answer": "When you camp, you sleep in this cloth shelter.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Camping",
+                "question": "What is a sleeping bag?",
+                "answer": "At night, you zip yourself into this warm, padded bag.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Camping",
+                "question": "What is a s'more?",
+                "answer": "This campfire treat is a toasted marshmallow and chocolate squished between graham crackers.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Camping",
+                "question": "What is a compass?",
+                "answer": "This tool's needle points north to help hikers find their way.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Camping",
+                "question": "What is Polaris? (accept the North Star)",
+                "answer": "This bright star sits almost right above the North Pole, so it helps you tell which way is north.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Ancient Egypt",
+      "question": "What is a pharaoh?",
+      "answer": "This was the title of the kings of ancient Egypt, like King Tut.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
