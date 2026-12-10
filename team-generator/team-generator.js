@@ -14,7 +14,7 @@
     return {
       nextId: DEFAULT_NAMES.length + 1,
       nextGroup: 3,
-      people: DEFAULT_NAMES.map((name, i) => ({ id: "p" + (i + 1), name: name, here: true, groupId: null })),
+      people: TeamAssign.clearAttendance(DEFAULT_NAMES.map((name, i) => ({ id: "p" + (i + 1), name: name, here: true, groupId: null }))),
       groups: [{ id: "g1", name: "Older" }, { id: "g2", name: "Younger" }],
       together: [],
       apart: [],
@@ -30,12 +30,12 @@
       if (!raw) return defaultState();
       const data = JSON.parse(raw);
       if (!data || !Array.isArray(data.people) || !Array.isArray(data.groups)) return defaultState();
-      data.people = data.people.filter((p) => p && p.id && p.name).map((p) => ({
+      data.people = TeamAssign.clearAttendance(data.people.filter((p) => p && p.id && p.name).map((p) => ({
         id: String(p.id),
         name: String(p.name).slice(0, 24),
-        here: p.here !== false,
+        here: true,
         groupId: p.groupId ? String(p.groupId) : null,
-      }));
+      })));
       data.groups = data.groups.filter((g) => g && g.id).map((g) => ({ id: String(g.id), name: String(g.name || "Group").slice(0, 24) }));
       if (!data.groups.length) data.groups = defaultState().groups;
       const groupIds = {};
@@ -69,13 +69,8 @@
     return state.people.filter((p) => p.here);
   }
 
-  function clampTeams() {
-    const n = herePeople().length;
-    const max = Math.max(2, n);
-    if (state.teamCount > n) state.teamCount = Math.max(2, n);
-    if (state.teamCount < 2) state.teamCount = 2;
-    if (n >= 2 && state.teamCount > n) state.teamCount = n;
-    return max;
+  function displayTeamCount() {
+    return TeamAssign.effectiveTeamCount(state.teamCount, herePeople().length);
   }
 
   function personById(id) {
@@ -98,7 +93,7 @@
 
   function sizeSentence() {
     const n = herePeople().length;
-    const k = state.teamCount;
+    const k = displayTeamCount();
     if (n < 2) return "Check at least 2 people who are here today.";
     const caps = TeamAssign.teamCapacities(n, k);
     const big = caps[0];
@@ -206,7 +201,6 @@
       check.checked = p.here;
       check.addEventListener("change", () => {
         p.here = check.checked;
-        clampTeams();
         save();
         renderPlan();
         renderRules();
@@ -283,7 +277,6 @@
     state.together = state.together.filter((pair) => pair[0] !== id && pair[1] !== id);
     state.apart = state.apart.filter((pair) => pair[0] !== id && pair[1] !== id);
     state.pins = state.pins.filter((pin) => pin.id !== id);
-    clampTeams();
     save();
     renderPeople();
     renderPlan();
@@ -291,8 +284,8 @@
   }
 
   function renderPlan() {
-    clampTeams();
     const n = herePeople().length;
+    const menu = TeamAssign.teamMenu(state.teamCount, n);
     const box = $("planBox");
     box.replaceChildren();
     const row = document.createElement("div");
@@ -303,16 +296,14 @@
     label.style.fontWeight = "900";
     const select = document.createElement("select");
     select.id = "teamCount";
-    const max = Math.max(2, n);
-    for (let k = 2; k <= Math.max(2, Math.min(max, Math.max(n, 2))); k++) {
-      if (n >= 2 && k > n) break;
+    menu.options.forEach((k) => {
       const opt = document.createElement("option");
       opt.value = String(k);
       opt.textContent = String(k);
-      opt.selected = k === state.teamCount;
+      opt.selected = k === menu.selected;
       select.append(opt);
-    }
-    if (n < 2) select.disabled = true;
+    });
+    select.disabled = menu.disabled;
     select.addEventListener("change", () => {
       state.teamCount = +select.value;
       save();
@@ -338,11 +329,12 @@
     }));
     box.append(pinMaker());
     box.append(ruleList(state.pins, (pin) => {
-      const stale = pin.team > state.teamCount;
-      return personName(pin.id) + " is pinned to Team " + pin.team + (stale ? " — skipped, only " + state.teamCount + " teams" : "");
+      const teamsNow = displayTeamCount();
+      const stale = pin.team > teamsNow;
+      return personName(pin.id) + " is pinned to Team " + pin.team + (stale ? " — skipped, only " + teamsNow + " teams" : "");
     }, (i) => {
       state.pins.splice(i, 1); save(); renderRules();
-    }, (pin) => pin.team > state.teamCount));
+    }, (pin) => pin.team > displayTeamCount()));
   }
 
   function personName(id) {
@@ -414,10 +406,8 @@
     fillPeople(person);
     const team = document.createElement("select");
     team.setAttribute("aria-label", "Team number");
-    const n = herePeople().length;
-    const max = n >= 2 ? Math.min(state.teamCount, n) : state.teamCount;
+    const max = displayTeamCount();
     for (let i = 1; i <= Math.max(2, max); i++) {
-      if (n >= 2 && i > state.teamCount) break;
       const opt = document.createElement("option");
       opt.value = String(i);
       opt.textContent = "Team " + i;
@@ -528,12 +518,31 @@
     timers.push(setTimeout(() => layer.remove(), 2200));
   }
 
+  function showResultsChrome(on) {
+    $("setup").hidden = on;
+    $("reveal").hidden = !on;
+    $("homeBtn").hidden = !on;
+    $("restartBtn").hidden = !on;
+  }
+
+  function doRestart() {
+    clearTimers();
+    const next = TeamAssign.restartSession(state);
+    state = next.state;
+    show = next.results;
+    save();
+    $("teams").replaceChildren();
+    $("banner").hidden = true;
+    showResultsChrome(false);
+    renderPeople();
+    renderPlan();
+    renderRules();
+  }
+
   function reveal(result) {
     clearTimers();
     show = { result: result, names: pickNames(result.teams.length) };
-    $("setup").hidden = true;
-    $("reveal").hidden = false;
-    $("homeBtn").hidden = false;
+    showResultsChrome(true);
     const banner = $("banner");
     const text = result.ok ? result.note : result.message;
     banner.hidden = !text;
@@ -590,8 +599,7 @@
   function generate() {
     const here = herePeople();
     if (here.length < 2) { toast("Check at least 2 people who are here today."); return; }
-    clampTeams();
-    if (state.teamCount > here.length) state.teamCount = here.length;
+    const teamCount = displayTeamCount();
     const pins = {};
     state.pins.forEach((pin) => {
       if (here.some((p) => p.id === pin.id)) pins[pin.id] = pin.team - 1;
@@ -601,7 +609,7 @@
     const pairs = (list) => list.filter((pair) => hereIds[pair[0]] && hereIds[pair[1]]);
     const result = TeamAssign.assignTeams({
       people: here.map((p) => ({ id: p.id, name: p.name, group: p.groupId ? groupName(p.groupId) : null })),
-      teamCount: state.teamCount,
+      teamCount: teamCount,
       together: pairs(state.together),
       apart: pairs(state.apart),
       pins: pins,
@@ -649,7 +657,6 @@
     const name = TeamAssign.normalizeName(input.value).slice(0, 24);
     state.people.unshift({ id: "p" + state.nextId++, name: name.slice(0, 24), here: true, groupId: null });
     input.value = "";
-    clampTeams();
     save();
     renderPeople();
     renderPlan();
@@ -712,16 +719,17 @@
     if ($("reveal").hidden) return;
     if (!confirm("Leave this lineup and go back to the list? Your names and rules stay saved.")) return;
     clearTimers();
-    $("reveal").hidden = true;
-    $("setup").hidden = false;
-    $("homeBtn").hidden = true;
+    showResultsChrome(false);
   });
+  $("restartBtn").addEventListener("click", doRestart);
+  $("restartAction").addEventListener("click", doRestart);
   $("dash").addEventListener("click", (e) => {
     if ($("reveal").hidden) return;
     if (!confirm("Leave this lineup and go back to all of Turk's Puzzles? Your names and rules stay saved.")) e.preventDefault();
   });
 
   syncMute();
+  save();
   renderGroups();
   renderPeople();
   renderPlan();
