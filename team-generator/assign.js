@@ -67,7 +67,7 @@
   const TEAM_LOOKS = [
     { name: "Red Dragons", color: "#e11d48", ink: "#fff", family: "red" },
     { name: "Orange Tigers", color: "#c2410c", ink: "#fff", family: "orange" },
-    { name: "Gold Eagles", color: "#78350f", ink: "#fff", family: "gold" },
+    { name: "Bronze Eagles", color: "#78350f", ink: "#fff", family: "bronze" },
     { name: "Lime Lizards", color: "#4d7c0f", ink: "#fff", family: "lime" },
     { name: "Green Geckos", color: "#15803d", ink: "#fff", family: "green" },
     { name: "Teal Turtles", color: "#0f766e", ink: "#fff", family: "teal" },
@@ -76,7 +76,7 @@
     { name: "Purple Unicorns", color: "#7c3aed", ink: "#fff", family: "purple" },
     { name: "Pink Dolphins", color: "#db2777", ink: "#fff", family: "pink" },
     { name: "Magenta Macaws", color: "#c026d3", ink: "#fff", family: "magenta" },
-    { name: "Brown Bears", color: "#44403c", ink: "#fff", family: "brown" },
+    { name: "Stone Bears", color: "#44403c", ink: "#fff", family: "stone" },
     { name: "Silver Foxes", color: "#475569", ink: "#fff", family: "silver" },
     { name: "Black Panthers", color: "#1c1917", ink: "#fff", family: "black" },
     { name: "Maroon Moose", color: "#9f1239", ink: "#fff", family: "maroon" },
@@ -105,6 +105,15 @@
     if (k < 2) k = 2;
     if (hereCount >= 2 && k > hereCount) return hereCount;
     return k;
+  }
+
+  function teamMenu(savedCount, hereCount) {
+    const saved = effectiveTeamCount(savedCount, 0);
+    const limit = hereCount >= 2 ? hereCount : Math.max(2, saved);
+    const options = [];
+    for (let k = 2; k <= limit; k++) options.push(k);
+    const selected = hereCount >= 2 ? effectiveTeamCount(savedCount, hereCount) : saved;
+    return { options: options, selected: selected, disabled: hereCount < 2 };
   }
 
   function clearAttendance(people) {
@@ -500,6 +509,7 @@
     normalizeName: normalizeName,
     clearAttendance: clearAttendance,
     effectiveTeamCount: effectiveTeamCount,
+    teamMenu: teamMenu,
     restartSession: restartSession,
     personNameIssue: personNameIssue,
     groupNameIssue: groupNameIssue,

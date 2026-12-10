@@ -285,7 +285,7 @@
 
   function renderPlan() {
     const n = herePeople().length;
-    const shown = displayTeamCount();
+    const menu = TeamAssign.teamMenu(state.teamCount, n);
     const box = $("planBox");
     box.replaceChildren();
     const row = document.createElement("div");
@@ -296,16 +296,14 @@
     label.style.fontWeight = "900";
     const select = document.createElement("select");
     select.id = "teamCount";
-    const max = Math.max(2, n);
-    for (let k = 2; k <= Math.max(2, Math.min(max, Math.max(n, 2))); k++) {
-      if (n >= 2 && k > n) break;
+    menu.options.forEach((k) => {
       const opt = document.createElement("option");
       opt.value = String(k);
       opt.textContent = String(k);
-      opt.selected = k === shown;
+      opt.selected = k === menu.selected;
       select.append(opt);
-    }
-    if (n < 2) select.disabled = true;
+    });
+    select.disabled = menu.disabled;
     select.addEventListener("change", () => {
       state.teamCount = +select.value;
       save();

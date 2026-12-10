@@ -1,5 +1,5 @@
 /* Headless checks for the team assignment rules. Run: node team-generator/test.js */
-const { assignTeams, teamCapacities, personNameIssue, groupNameIssue, pickTeamLooks, TEAM_LOOKS, clearAttendance, restartSession, effectiveTeamCount } = require("./assign.js");
+const { assignTeams, teamCapacities, personNameIssue, groupNameIssue, pickTeamLooks, TEAM_LOOKS, clearAttendance, restartSession, effectiveTeamCount, teamMenu } = require("./assign.js");
 
 let passed = 0;
 let failed = 0;
@@ -177,7 +177,7 @@ function contrastWithWhite(hex) {
   return (1.05) / (L + 0.05);
 }
 const orange = TEAM_LOOKS.find((look) => look.family === "orange");
-const gold = TEAM_LOOKS.find((look) => look.family === "gold");
+const gold = TEAM_LOOKS.find((look) => look.family === "bronze");
 const lime = TEAM_LOOKS.find((look) => look.family === "lime");
 check("lime and orange white text meets WCAG AA", orange.ink === "#fff" && lime.ink === "#fff" && contrastWithWhite(orange.color) >= 4.5 && contrastWithWhite(lime.color) >= 4.5);
 check("orange and gold are not the same shade", ciede2000(orange.color, gold.color) >= 10);
@@ -202,6 +202,8 @@ check("loading keeps group assignments on the roster", loadedPeople[0].groupId =
 const restarted = restartSession(savedSession);
 check("restart clears checks and results", restarted.results === null && restarted.state.people.every((p) => p.here === false));
 check("a saved team count stays 4 when nobody is checked", effectiveTeamCount(4, 0) === 4);
+const emptyMenu = teamMenu(4, 0);
+check("the disabled teams menu shows the saved count", emptyMenu.disabled && emptyMenu.selected === 4 && emptyMenu.options.indexOf(4) !== -1 && emptyMenu.options[0] === 2);
 check("checking 6 people still uses the saved 4 teams", effectiveTeamCount(4, 6) === 4);
 const pinnedSix = ["Penny", "Kaia", "Bodhi", "Turk", "Claire", "Adam"].map((name) => ({ id: name, name: name, here: true, group: null }));
 let kept = { people: clearAttendance(pinnedSix), teamCount: 4, pins: [{ id: "Claire", team: 4 }], groups: [{ id: "g1", name: "Older" }], together: [["Penny", "Kaia"]], apart: [], mute: false };
@@ -264,7 +266,7 @@ for (let i = 0; i < TEAM_LOOKS.length; i++) {
   }
 }
 check("every pair of team colors is at least CIEDE2000 10 apart (" + closest.toFixed(1) + " " + closestPair + ")", closest >= 10);
-const goldLook = TEAM_LOOKS.find((look) => look.family === "gold");
+const goldLook = TEAM_LOOKS.find((look) => look.family === "bronze");
 check("deep amber gold contrasts with its text", contrastWithWhite(goldLook.color) >= 4.5 && goldLook.ink === "#fff");
 
 check("restart keeps the roster, groups, rules, pins, team count, and mute",
