@@ -1,0 +1,685 @@
+{
+  "title": "Skip's House",
+  "audience": "Adults",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Maryland Trivia",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Maryland Trivia",
+                "question": "What is Annapolis?",
+                "answer": "This Chesapeake Bay capital city is home to the U.S. Naval Academy.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Maryland Trivia",
+                "question": "What is the Preakness Stakes (Preakness)?",
+                "answer": "Traditionally run at Baltimore's Pimlico Race Course, this horse race is the second leg of the Triple Crown.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Maryland Trivia",
+                "question": "What is Assateague Island (Assateague)?",
+                "answer": "Wild horses—commonly called ponies—roam the beaches of this barrier island shared by Maryland and Virginia.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Maryland Trivia",
+                "question": "What is jousting?",
+                "answer": "Adopted in 1962, this medieval horseback contest is Maryland's official individual state sport.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Maryland Trivia",
+                "question": "What is Smith Island Cake?",
+                "answer": "Named Maryland's official state dessert in 2008, this Chesapeake Bay specialty stacks eight to ten thin yellow cake layers with chocolate fudge icing.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Cheerleading",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Cheerleading",
+                "question": "Who is the flyer (flier)?",
+                "answer": "In a cheerleading stunt, this is the term for the athlete lifted or tossed into the air by the bases.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Cheerleading",
+                "question": "What is \"Bring It On\"?",
+                "answer": "Kirsten Dunst plays Torrance Shipman, captain of the Rancho Carne Toros, in this 2000 cheerleading comedy film.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Cheerleading",
+                "question": "What is a toe touch?",
+                "answer": "In this classic cheerleading jump, the athlete leaps into a midair straddle split and reaches toward their shoes with legs straight and pointed.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Cheerleading",
+                "question": "What is Navarro College (Navarro)?",
+                "answer": "Coach Monica Aldama and this Corsicana, Texas junior college's squad were the focus of Netflix's Emmy-winning docuseries \"Cheer.\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Cheerleading",
+                "question": "Who is Lawrence Herkimer (Herkie)?",
+                "answer": "Known as the \"Grandfather of Cheerleading,\" this SMU alum founded the National Cheerleaders Association, patented the pom-pom, and gave his nickname to a signature jump.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Taylor Swift",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Taylor Swift",
+                "question": "What is \"Fearless\"?",
+                "answer": "Taylor Swift's 2008 breakout single \"Love Story\" appeared on this sophomore album, her first to win Grammy Album of the Year.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Taylor Swift",
+                "question": "What is \"Folklore\"?",
+                "answer": "Released as a surprise quarantine album in July 2020, this indie-folk record won Album of the Year at the 63rd Grammy Awards.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Taylor Swift",
+                "question": "What is \"All Too Well\"?",
+                "answer": "In 2021, Taylor Swift broke Don McLean's \"American Pie\" record for the longest song to top the Billboard Hot 100 with the 10-minute version of this ballad.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Taylor Swift",
+                "question": "Who is Jack Antonoff?",
+                "answer": "Bleachers frontman and former Fun. guitarist, this producer co-wrote and produced tracks on every Taylor Swift studio album from \"1989\" through \"The Tortured Poets Department.\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Taylor Swift",
+                "question": "Who is Rebekah Harkness?",
+                "answer": "Taylor Swift's song \"The Last Great American Dynasty\" tells the true story of this eccentric socialite who previously owned Swift's Watch Hill, Rhode Island mansion.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Reality TV",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Reality TV",
+                "question": "What is \"Survivor\"?",
+                "answer": "Contestants on this long-running CBS competition are divided into tribes and vote each other out until one \"Sole\" champion remains.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Reality TV",
+                "question": "What is \"Love Is Blind\"?",
+                "answer": "Singles on this Netflix dating show get engaged after talking only through walls in private \"pods\" before ever seeing each other face to face.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Reality TV",
+                "question": "What is \"The Traitors\"?",
+                "answer": "Hosted by Alan Cumming in a Scottish Highlands castle, this Peacock reality competition pits \"Faithful\" players against secret saboteurs.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Reality TV",
+                "question": "What is \"The Real World\"?",
+                "answer": "Premiering on MTV in 1992 with seven strangers picked to live in a New York loft, this series is widely credited with launching modern reality television.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Reality TV",
+                "question": "Who is Phil Keoghan?",
+                "answer": "This New Zealand-born broadcaster has hosted every season of CBS's \"The Amazing Race\" since its debut in 2001.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Dumpsters & Trash Removal",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Dumpsters & Trash Removal",
+                "question": "What is a roll-off (roll-off dumpster, roll-off container)?",
+                "answer": "Open-top rectangular dumpsters delivered by flatbed trucks with a hydraulic hoist—commonly rented for home renovations—are known by this hyphenated term.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Dumpsters & Trash Removal",
+                "question": "What is Waste Management?",
+                "answer": "Headquartered in Houston and known for its dark green trucks, this company—now branded simply as WM—is North America's largest trash hauler.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Dumpsters & Trash Removal",
+                "question": "What is a skip (skip bin)?",
+                "answer": "In the United Kingdom and Australia, a large open-top dumpster rented for construction or cleanout debris is commonly called by this four-letter name.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Dumpsters & Trash Removal",
+                "question": "What is a tipping fee (gate fee)?",
+                "answer": "Haulers pay this per-ton disposal charge—named for the act of tilting a truck to unload—whenever they dump trash at a landfill or transfer station.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Dumpsters & Trash Removal",
+                "question": "What is leachate?",
+                "answer": "Modern landfills use impermeable liners and collection pipes to capture this contaminated liquid that forms as rainwater percolates through buried garbage.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Medical Devices",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Medical Devices",
+                "question": "What is a stethoscope?",
+                "answer": "Invented by French physician René Laennec in 1816, this acoustic instrument allows clinicians to listen to heart and lung sounds.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Medical Devices",
+                "question": "What is a pulse oximeter?",
+                "answer": "Clipped onto a fingertip or earlobe, this noninvasive device uses red and infrared light to estimate blood oxygen saturation and heart rate.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Medical Devices",
+                "question": "What is an automated external defibrillator?",
+                "answer": "Mounted on walls in airports, gyms, and schools, an AED delivers an electric shock to restore a normal heart rhythm; AED stands for this.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Medical Devices",
+                "question": "What is a sphygmomanometer?",
+                "answer": "Combining Greek roots for \"pulse,\" \"pressure,\" and \"measure,\" this 16-letter word is the technical name for an inflatable cuff blood-pressure gauge.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Medical Devices",
+                "question": "What is the da Vinci Surgical System (da Vinci)?",
+                "answer": "Built by Intuitive Surgical, this robotic-assisted surgical platform—named after a Renaissance polymath—lets surgeons control miniature instruments from a console.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Reading, PA Trivia",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Reading, PA Trivia",
+                "question": "What is Pretzel City (Pretzel Capital of the World)?",
+                "answer": "Because of its long history of snack bakeries like Bachman and Unique, Reading has earned this salty nickname—also called \"Capital of the World.\"",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Reading, PA Trivia",
+                "question": "What is the Reading Railroad?",
+                "answer": "One of four transit spaces on the classic American Monopoly board, this historic rail line took its name from the city.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Reading, PA Trivia",
+                "question": "What is the Pagoda (Reading Pagoda)?",
+                "answer": "Built atop Mount Penn in 1908 and glowing red over the skyline at night, this seven-story Japanese-style landmark is Reading's most famous symbol.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Reading, PA Trivia",
+                "question": "What is Berks County?",
+                "answer": "Reading is the county seat of this southeastern Pennsylvania county, named for Berkshire in England.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Reading, PA Trivia",
+                "question": "Who are the Reading Fightin Phils (Fightin Phils)?",
+                "answer": "Playing at FirstEnergy Stadium since 1967, Reading's Double-A baseball team—affiliated with the Philadelphia Phillies—adopted this feisty rebrand in 2013.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Seinfeld",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Seinfeld",
+                "question": "What is The Human Fund?",
+                "answer": "To avoid buying Christmas gifts for his coworkers, George Costanza invents this fake charity with the slogan \"Money for People.\"",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Seinfeld",
+                "question": "What is Bosco?",
+                "answer": "In \"The Secret Code,\" George Costanza refuses to reveal his secret ATM PIN even to his fiancée Susan because it spells out the name of this chocolate syrup brand.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Seinfeld",
+                "question": "What is Schnitzer's?",
+                "answer": "In \"The Rye,\" Jerry mugs an elderly woman on the street for the last marble rye loaf she just bought at this Manhattan bakery.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Seinfeld",
+                "question": "What is Titleist?",
+                "answer": "At the climax of \"The Marine Biologist,\" George reaches into a beached whale's blowhole and pulls out a golf ball of this brand—prompting Kramer to ask if it was a hole in one.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Seinfeld",
+                "question": "Who is Dr. (Martin) Van Nostrand?",
+                "answer": "When sneaking into medical offices or posing as a Juilliard-trained dermatologist to inspect Mr. Kruger's mole, Kramer uses this physician alias.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Vegetarian Foods",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Vegetarian Foods",
+                "question": "What is tofu (bean curd)?",
+                "answer": "Made by coagulating soy milk and pressing the curds into solid blocks, this versatile plant protein comes in silken, firm, and extra-firm varieties.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Vegetarian Foods",
+                "question": "What is tempeh?",
+                "answer": "Originating in Indonesia, this firm, nutty soy cake is made by fermenting whole cooked soybeans into a dense block.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Vegetarian Foods",
+                "question": "What is paneer?",
+                "answer": "This non-melting Indian fresh cheese—made by curdling hot milk with lemon juice or vinegar—is cubed into dishes like palak and tikka masala.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Vegetarian Foods",
+                "question": "What is seitan?",
+                "answer": "Often nicknamed \"wheat meat,\" this chewy vegetarian meat substitute is made almost entirely from vital wheat gluten washed free of starch.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Vegetarian Foods",
+                "question": "What is aquafaba?",
+                "answer": "Literally meaning \"bean water\" in Latin, this viscous liquid from cooked or canned chickpeas can be whipped into vegan meringues in place of egg whites.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Original Nintendo Games",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Original Nintendo Games",
+                "question": "What is \"Duck Hunt\"?",
+                "answer": "Bundled with the NES Zapper light gun, this 1985 North American launch classic had players shooting flying birds while an infamous laughing dog mocked every miss.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Original Nintendo Games",
+                "question": "What is \"The Legend of Zelda\"?",
+                "answer": "Released in North America in 1987 in a gleaming gold plastic cartridge, this fantasy adventure was the first NES game with an internal battery to save progress.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Original Nintendo Games",
+                "question": "What is \"Contra\"?",
+                "answer": "Entering the Konami Code—Up, Up, Down, Down, Left, Right, Left, Right, B, A—on the title screen of this 1988 NES run-and-gun shooter granted 30 lives.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Original Nintendo Games",
+                "question": "Who is Glass Joe?",
+                "answer": "In \"Mike Tyson's Punch-Out!!,\" underdog boxer Little Mac's very first opponent in the Minor Circuit is this fragile Frenchman with a 1–99 record.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Original Nintendo Games",
+                "question": "Who is Samus Aran (Samus)?",
+                "answer": "Players who beat the original NES sci-fi classic \"Metroid\" fast enough were surprised by the ending reveal that this armored bounty hunter is a woman.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "NFL This Season",
+            "clues": [
+              {
+                "row": 52,
+                "category": "NFL This Season",
+                "question": "What is SoFi Stadium?",
+                "answer": "Super Bowl LXI, wrapping up the 2026 NFL season in February 2027, is scheduled to be played at this Inglewood, California stadium.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "NFL This Season",
+                "question": "Who are the New England Patriots (Patriots)?",
+                "answer": "The Seattle Seahawks entered the 2026 season as defending champions after defeating this AFC East team in Super Bowl LX.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "NFL This Season",
+                "question": "Who are the Buffalo Bills (Bills)?",
+                "answer": "This AFC East franchise opened a brand-new stadium for the 2026 season while keeping the name Highmark Stadium.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "NFL This Season",
+                "question": "Who is Fernando Mendoza?",
+                "answer": "With the No. 1 overall pick in the 2026 NFL Draft in Pittsburgh, the Las Vegas Raiders selected this Indiana quarterback.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "NFL This Season",
+                "question": "What is the Melbourne Cricket Ground (MCG)?",
+                "answer": "In September 2026, the 49ers beat the Rams in the NFL's first-ever regular-season game in Australia, played at this historic Melbourne stadium.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Bravo Celebrities",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Bravo Celebrities",
+                "question": "Who is Bethenny Frankel?",
+                "answer": "Before leaving \"The Real Housewives of New York City,\" this cast member built and sold the low-calorie cocktail brand Skinnygirl.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Bravo Celebrities",
+                "question": "Who is NeNe Leakes?",
+                "answer": "An original cast member of \"The Real Housewives of Atlanta,\" she became famous for catchphrases like \"Bloop!\" and \"I said what I said.\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Bravo Celebrities",
+                "question": "Who is Padma Lakshmi?",
+                "answer": "After 19 seasons asking contestants to \"pack your knives and go,\" this author and model stepped down as host of Bravo's \"Top Chef\" in 2023.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Bravo Celebrities",
+                "question": "Who is Lisa Vanderpump?",
+                "answer": "Known for her pink aesthetic, miniature ponies, and Beverly Hills estate Villa Rosa, this British restaurateur starred on both \"RHOBH\" and her own namesake spin-off.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Bravo Celebrities",
+                "question": "Who is Craig Conover?",
+                "answer": "Teased by his \"Southern Charm\" castmates for his hobby early on, this Charleston star turned pillow-making into the thriving lifestyle brand Sewing Down South.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 63,
+      "category": "Christmas",
+      "question": "What is NORAD (North American Aerospace Defense Command)?",
+      "answer": "In December 1955, a misprinted Sears ad directed children's calls for Santa to a Colorado Springs military operations center, launching the annual Santa-tracking tradition now run by this joint U.S.–Canadian command.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
