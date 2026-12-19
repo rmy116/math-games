@@ -49,6 +49,11 @@
       "file": "kids-quiz-show-3.json",
       "title": "Kids Quiz Show 3",
       "audience": "Kids"
+    },
+    {
+      "file": "skips-house.json",
+      "title": "Skip's House",
+      "audience": "Adults"
     }
   ]
 }
