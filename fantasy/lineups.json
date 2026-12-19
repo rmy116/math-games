@@ -1,0 +1,181 @@
+{
+ "_note": "Public copy. Players whose games have not started, and picks not yet seen, are omitted so they cannot be read from this file.",
+ "sport": "nfl",
+ "dates": [
+  "2026-12-19"
+ ],
+ "hideUntilKickoff": true,
+ "refreshSeconds": 12,
+ "sortColumns": true,
+ "entrants": [
+  {
+   "name": "Turk",
+   "dkName": "torquediesel",
+   "athletes": [
+    {
+     "pos": "QB",
+     "unknown": true
+    },
+    {
+     "pos": "RB",
+     "unknown": true
+    },
+    {
+     "pos": "RB",
+     "name": "Z. Charbonnet"
+    },
+    {
+     "pos": "WR",
+     "unknown": true
+    },
+    {
+     "pos": "WR",
+     "unknown": true
+    },
+    {
+     "pos": "WR",
+     "unknown": true
+    },
+    {
+     "pos": "TE",
+     "unknown": true
+    },
+    {
+     "pos": "FLEX",
+     "unknown": true
+    },
+    {
+     "pos": "DST",
+     "name": "Seahawks"
+    }
+   ]
+  },
+  {
+   "name": "Tammy",
+   "dkName": "tpreston55",
+   "athletes": [
+    {
+     "pos": "QB",
+     "unknown": true
+    },
+    {
+     "pos": "RB",
+     "name": "W. Shipley"
+    },
+    {
+     "pos": "RB",
+     "unknown": true
+    },
+    {
+     "pos": "WR",
+     "name": "J. Smith-Njigba"
+    },
+    {
+     "pos": "WR",
+     "unknown": true
+    },
+    {
+     "pos": "WR",
+     "unknown": true
+    },
+    {
+     "pos": "TE",
+     "unknown": true
+    },
+    {
+     "pos": "FLEX",
+     "name": "D. Smith"
+    },
+    {
+     "pos": "DST",
+     "name": "Seahawks"
+    }
+   ]
+  },
+  {
+   "name": "Warchal",
+   "dkName": "buckybouy",
+   "athletes": [
+    {
+     "pos": "QB",
+     "unknown": true
+    },
+    {
+     "pos": "RB",
+     "name": "E. Wilson"
+    },
+    {
+     "pos": "RB",
+     "unknown": true
+    },
+    {
+     "pos": "WR",
+     "name": "J. Smith-Njigba"
+    },
+    {
+     "pos": "WR",
+     "unknown": true
+    },
+    {
+     "pos": "WR",
+     "unknown": true
+    },
+    {
+     "pos": "TE",
+     "name": "E. Stowers"
+    },
+    {
+     "pos": "FLEX",
+     "unknown": true
+    },
+    {
+     "pos": "DST",
+     "name": "Seahawks"
+    }
+   ]
+  },
+  {
+   "name": "Nick Eddy",
+   "dkName": "nickmu",
+   "athletes": [
+    {
+     "pos": "QB",
+     "unknown": true
+    },
+    {
+     "pos": "RB",
+     "name": "Z. Charbonnet"
+    },
+    {
+     "pos": "RB",
+     "name": "S. Barkley"
+    },
+    {
+     "pos": "WR",
+     "name": "J. Smith-Njigba"
+    },
+    {
+     "pos": "WR",
+     "name": "M. Lemon"
+    },
+    {
+     "pos": "WR",
+     "unknown": true
+    },
+    {
+     "pos": "TE",
+     "name": "Z. Ertz"
+    },
+    {
+     "pos": "FLEX",
+     "name": "C. Kupp"
+    },
+    {
+     "pos": "DST",
+     "name": "Seahawks"
+    }
+   ]
+  }
+ ],
+ "projections": {}
+}
