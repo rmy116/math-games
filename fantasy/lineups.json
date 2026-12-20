@@ -1,202 +1,113 @@
 {
- "_note": "Preview lineups 2026-12-19: all 4 entrants' CHI @ BUF late players revealed after kickoff. hideUntilKickoff remains true.",
+ "_note": "Public copy. Players whose games have not started are omitted so they cannot be read from this file.",
  "sport": "nfl",
  "dates": [
-  "2026-12-19"
+  "2026-12-20"
  ],
  "hideUntilKickoff": true,
  "refreshSeconds": 12,
  "sortColumns": true,
  "entrants": [
   {
-   "name": "Turk",
-   "dkName": "torquediesel",
+   "name": "Preston",
    "athletes": [
     {
      "pos": "QB",
-     "name": "J. Allen"
+     "unknown": true,
+     "game": "MIA @ GB"
     },
     {
      "pos": "RB",
-     "name": "J. Cook III"
+     "unknown": true,
+     "game": "CLE @ NYG"
     },
     {
      "pos": "RB",
-     "name": "Z. Charbonnet"
+     "unknown": true,
+     "game": "NO @ TB"
     },
     {
      "pos": "WR",
-     "name": "D. Moore"
+     "unknown": true,
+     "game": "CIN @ CAR"
     },
     {
      "pos": "WR",
-     "name": "R. Odunze"
+     "unknown": true,
+     "game": "ATL @ WSH"
     },
     {
      "pos": "WR",
-     "name": "K. Shakir"
+     "unknown": true,
+     "game": "IND @ TEN"
     },
     {
      "pos": "TE",
-     "name": "D. Kincaid"
+     "unknown": true,
+     "game": "CIN @ CAR"
     },
     {
      "pos": "FLEX",
-     "name": "K. Raymond"
+     "unknown": true,
+     "game": "CIN @ CAR"
     },
     {
      "pos": "DST",
-     "name": "Seahawks"
+     "unknown": true,
+     "game": "JAX @ HOU"
     }
    ]
   },
   {
-   "name": "Tammy",
-   "dkName": "tpreston55",
+   "name": "Skip",
    "athletes": [
     {
      "pos": "QB",
-     "name": "C. Williams"
+     "unknown": true,
+     "game": "CIN @ CAR"
     },
     {
      "pos": "RB",
-     "name": "W. Shipley"
+     "unknown": true,
+     "game": "IND @ TEN"
     },
     {
      "pos": "RB",
-     "name": "J. Cook III"
+     "unknown": true,
+     "game": "NO @ TB"
     },
     {
      "pos": "WR",
-     "name": "J. Smith-Njigba"
+     "unknown": true,
+     "game": "CIN @ CAR"
     },
     {
      "pos": "WR",
-     "name": "K. Raymond"
+     "unknown": true,
+     "game": "IND @ TEN"
     },
     {
      "pos": "WR",
-     "name": "K. Coleman"
+     "unknown": true,
+     "game": "NYJ @ ARI"
     },
     {
      "pos": "TE",
-     "name": "D. Kincaid"
+     "unknown": true,
+     "game": "CIN @ CAR"
     },
     {
      "pos": "FLEX",
-     "name": "D. Smith"
+     "unknown": true,
+     "game": "ATL @ WSH"
     },
     {
      "pos": "DST",
-     "name": "Seahawks"
-    }
-   ]
-  },
-  {
-   "name": "Warchal",
-   "dkName": "buckybouy",
-   "athletes": [
-    {
-     "pos": "QB",
-     "name": "J. Allen"
-    },
-    {
-     "pos": "RB",
-     "name": "E. Wilson"
-    },
-    {
-     "pos": "RB",
-     "name": "J. Cook III"
-    },
-    {
-     "pos": "WR",
-     "name": "J. Smith-Njigba"
-    },
-    {
-     "pos": "WR",
-     "name": "R. Odunze"
-    },
-    {
-     "pos": "WR",
-     "name": "K. Shakir"
-    },
-    {
-     "pos": "TE",
-     "name": "E. Stowers"
-    },
-    {
-     "pos": "FLEX",
-     "name": "K. Raymond"
-    },
-    {
-     "pos": "DST",
-     "name": "Seahawks"
-    }
-   ]
-  },
-  {
-   "name": "Nick Eddy",
-   "dkName": "nickmu",
-   "athletes": [
-    {
-     "pos": "QB",
-     "name": "J. Allen"
-    },
-    {
-     "pos": "RB",
-     "name": "Z. Charbonnet"
-    },
-    {
-     "pos": "RB",
-     "name": "S. Barkley"
-    },
-    {
-     "pos": "WR",
-     "name": "J. Smith-Njigba"
-    },
-    {
-     "pos": "WR",
-     "name": "M. Lemon"
-    },
-    {
-     "pos": "WR",
-     "name": "R. Odunze"
-    },
-    {
-     "pos": "TE",
-     "name": "Z. Ertz"
-    },
-    {
-     "pos": "FLEX",
-     "name": "C. Kupp"
-    },
-    {
-     "pos": "DST",
-     "name": "Seahawks"
+     "unknown": true,
+     "game": "JAX @ HOU"
     }
    ]
   }
  ],
- "projections": {
-  "Z. Charbonnet": 15.47,
-  "S. Barkley": 8.8,
-  "J. Smith-Njigba": 23.13,
-  "M. Lemon": 7.44,
-  "Z. Ertz": 3.22,
-  "C. Kupp": 4.64,
-  "W. Shipley": 2.64,
-  "D. Smith": 13.95,
-  "E. Wilson": 7.0,
-  "E. Stowers": 3.66,
-  "Seahawks": 8.4,
-  "J. Allen": 25.79,
-  "J. Cook III": 17.55,
-  "R. Odunze": 14.24,
-  "K. Shakir": 12.28,
-  "K. Raymond": 8.0,
-  "D. Moore": 13.95,
-  "D. Kincaid": 9.54,
-  "C. Williams": 20.76,
-  "K. Coleman": 4.61
- }
+ "projections": {}
 }
