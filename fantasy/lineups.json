@@ -14,11 +14,13 @@
    "athletes": [
     {
      "pos": "QB",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "RB",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "RB",
@@ -26,23 +28,28 @@
     },
     {
      "pos": "WR",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "WR",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "WR",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "TE",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "FLEX",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "DST",
@@ -56,7 +63,8 @@
    "athletes": [
     {
      "pos": "QB",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "RB",
@@ -64,7 +72,8 @@
     },
     {
      "pos": "RB",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "WR",
@@ -72,15 +81,18 @@
     },
     {
      "pos": "WR",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "WR",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "TE",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "FLEX",
@@ -98,7 +110,8 @@
    "athletes": [
     {
      "pos": "QB",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "RB",
@@ -106,7 +119,8 @@
     },
     {
      "pos": "RB",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "WR",
@@ -114,11 +128,13 @@
     },
     {
      "pos": "WR",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "WR",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "TE",
@@ -126,7 +142,8 @@
     },
     {
      "pos": "FLEX",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "DST",
@@ -140,7 +157,8 @@
    "athletes": [
     {
      "pos": "QB",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "RB",
@@ -160,7 +178,8 @@
     },
     {
      "pos": "WR",
-     "unknown": true
+     "unknown": true,
+     "game": "CHI @ BUF"
     },
     {
      "pos": "TE",
