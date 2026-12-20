@@ -156,5 +156,47 @@
     busy = false; clearTimeout(timer); timer = setTimeout(tick, next * 1000);
   }
   function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $("stage").style.transform = "scale(" + s + ") translate(-50%,-50%)"; }
-  addEventListener("resize", fit); fit(); tick();
+  // The button stays hidden unless this page can really go full screen.
+  // iPhone Safari (and every other iPhone browser, which uses the same engine)
+  // has no Fullscreen API for a normal page: requestFullscreen is missing and
+  // fullscreenEnabled is not true. Desktop browsers, Android, and iPad have it.
+  function fsNode() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    try {
+      const root = document.documentElement;
+      const req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (typeof req !== "function") return false;
+      return document.fullscreenEnabled === true || document.webkitFullscreenEnabled === true;
+    } catch (e) { return false; }
+  }
+  function syncFs() {
+    const b = $("fsbtn"); if (!b) return;
+    const on = !!fsNode();
+    b.classList.toggle("on", on);
+    b.textContent = on ? "Exit full screen" : "Full screen";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function initFs() {
+    const b = $("fsbtn");
+    if (!b || !fsSupported()) return;
+    b.hidden = false;
+    syncFs();
+    b.addEventListener("click", function () {
+      let pending;
+      try {
+        if (fsNode()) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          pending = exit && exit.call(document);
+        } else {
+          const root = document.documentElement;
+          const req = root.requestFullscreen || root.webkitRequestFullscreen;
+          pending = req && req.call(root);
+        }
+      } catch (e) { pending = null; }
+      if (pending && typeof pending.then === "function") pending.then(function () { syncFs(); fit(); }, function () { syncFs(); });
+    });
+    document.addEventListener("fullscreenchange", function () { syncFs(); fit(); });
+    document.addEventListener("webkitfullscreenchange", function () { syncFs(); fit(); });
+  }
+  addEventListener("resize", fit); fit(); initFs(); tick();
 })();
