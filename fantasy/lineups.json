@@ -1,5 +1,5 @@
 {
-  "_note": "Sunday 2026-12-20 public lineups after 1:00 PM ET kickoff. Started players are revealed. Later kickoffs stay hidden: NYJ @ ARI at 4:05 PM ET and DAL @ LAR at 4:25 PM ET.",
+  "_note": "Sunday 2026-12-20 public lineups after 1:00 PM ET kickoff, with Nick Eddy added from Ryan's 1:35 PM ET screenshots. Started players are revealed. Later kickoffs stay hidden: NYJ @ ARI at 4:05 PM ET and DAL @ LAR at 4:25 PM ET. Nick Eddy's FLEX is not shown yet and stays unknown.",
   "sport": "nfl",
   "dates": [
     "2026-12-20"
@@ -197,6 +197,54 @@
           "pos": "FLEX",
           "name": "T. Warren",
           "team": "IND"
+        },
+        {
+          "pos": "DST",
+          "name": "Texans"
+        }
+      ]
+    },
+    {
+      "name": "Nick Eddy",
+      "athletes": [
+        {
+          "pos": "QB",
+          "name": "J. Love",
+          "team": "GB"
+        },
+        {
+          "pos": "RB",
+          "name": "J. Jacobs",
+          "team": "GB"
+        },
+        {
+          "pos": "RB",
+          "name": "S. Tucker",
+          "team": "TB"
+        },
+        {
+          "pos": "WR",
+          "name": "C. Tate",
+          "team": "TEN"
+        },
+        {
+          "pos": "WR",
+          "name": "D. London",
+          "team": "ATL"
+        },
+        {
+          "pos": "WR",
+          "name": "C. Olave",
+          "team": "NO"
+        },
+        {
+          "pos": "TE",
+          "name": "T. Tremble",
+          "team": "CAR"
+        },
+        {
+          "pos": "FLEX",
+          "unknown": true
         },
         {
           "pos": "DST",
