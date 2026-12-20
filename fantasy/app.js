@@ -213,8 +213,140 @@
       if ((e.key === "Escape" || e.keyCode === 27) && fsNode()) exitFs();
     });
     fitFooter();
+  }
+  // Screen Wake Lock. The choice is saved on this device. The "on" look is used
+  // only while the browser is actually holding the lock. A lock is dropped when
+  // the page is hidden, so it is requested again when the page is visible. If
+  // the browser will only grant it from a tap, this button is that tap.
+  const WAKE_KEY = "fantasy-keep-awake";
+  let wakeSentinel = null, wakeWanted = false, wakeFailed = false, wakeGen = 0;
+  function wakeSupported() {
+    try {
+      return window.isSecureContext === true && !!(navigator.wakeLock && typeof navigator.wakeLock.request === "function");
+    } catch (e) { return false; }
+  }
+  function wakeHeld() { return !!(wakeSentinel && wakeSentinel.released !== true); }
+  function readWakePref() {
+    try { return localStorage.getItem(WAKE_KEY) === "on"; } catch (e) { return false; }
+  }
+  function writeWakePref(on) {
+    try {
+      if (on) localStorage.setItem(WAKE_KEY, "on");
+      else localStorage.removeItem(WAKE_KEY);
+    } catch (e) {}
+  }
+  function syncWake() {
+    const b = $("wakebtn");
+    if (!b) return;
+    b.classList.remove("on", "wait");
+    if (!wakeSupported()) {
+      b.disabled = true;
+      b.textContent = "Can't keep screen awake";
+      b.setAttribute("aria-pressed", "false");
+      b.title = "This browser can't keep the screen awake.";
+      fitFooter();
+      return;
+    }
+    b.disabled = false;
+    if (!wakeWanted) {
+      b.textContent = "Keep awake";
+      b.setAttribute("aria-pressed", "false");
+      b.title = "Keep the screen on while this dashboard is open.";
+    } else if (wakeHeld()) {
+      b.classList.add("on");
+      b.textContent = "Awake on";
+      b.setAttribute("aria-pressed", "true");
+      b.title = "The screen stays on. Select to turn this off.";
+    } else if (wakeFailed) {
+      b.classList.add("wait");
+      b.textContent = "Couldn't stay awake";
+      b.setAttribute("aria-pressed", "true");
+      b.title = "This browser refused to keep the screen awake. Select to turn the setting off.";
+    } else {
+      b.classList.add("wait");
+      b.textContent = "Tap to stay awake";
+      b.setAttribute("aria-pressed", "true");
+      b.title = "Tap to let this browser keep the screen awake.";
+    }
+    fitFooter();
+  }
+  function releaseWake() {
+    const s = wakeSentinel;
+    wakeSentinel = null;
+    wakeGen++;
+    if (s && s.released !== true && typeof s.release === "function") {
+      try {
+        const pending = s.release();
+        if (pending && typeof pending.then === "function") pending.then(function () {}, function () {});
+      } catch (e) {}
+    }
+    syncWake();
+  }
+  function turnWakeOff() {
+    wakeWanted = false;
+    wakeFailed = false;
+    writeWakePref(false);
+    releaseWake();
+  }
+  function requestWake(fromClick) {
+    if (!wakeWanted || !wakeSupported()) { syncWake(); return; }
+    if (document.visibilityState === "hidden") { syncWake(); return; }
+    if (wakeHeld()) { wakeFailed = false; syncWake(); return; }
+    const gen = ++wakeGen;
+    let pending;
+    try { pending = navigator.wakeLock.request("screen"); }
+    catch (err) { pending = Promise.reject(err); }
+    Promise.resolve(pending).then(function (s) {
+      if (gen !== wakeGen || !wakeWanted) {
+        if (s && typeof s.release === "function") {
+          try { const drop = s.release(); if (drop && typeof drop.then === "function") drop.then(function () {}, function () {}); } catch (e) {}
+        }
+        return;
+      }
+      wakeSentinel = s;
+      wakeFailed = false;
+      if (s && typeof s.addEventListener === "function") s.addEventListener("release", function () {
+        if (wakeSentinel === s) wakeSentinel = null;
+        syncWake();
+      });
+      syncWake();
+    }, function () {
+      if (gen !== wakeGen) return;
+      wakeSentinel = null;
+      // A refusal on the tap itself means the browser will not do it.
+      // A refusal on load, or after the page was hidden, just needs that tap.
+      wakeFailed = !!fromClick;
+      syncWake();
+    });
+  }
+  function initWake() {
+    const b = $("wakebtn");
+    if (!b) return;
+    wakeWanted = wakeSupported() && readWakePref();
+    b.addEventListener("click", function () {
+      if (!wakeSupported()) return;
+      if (wakeWanted && (wakeHeld() || wakeFailed)) { turnWakeOff(); return; }
+      wakeWanted = true;
+      wakeFailed = false;
+      writeWakePref(true);
+      requestWake(true);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (!wakeWanted) { syncWake(); return; }
+      if (document.visibilityState === "visible") requestWake(false);
+      else syncWake();
+    });
+    // Back-forward cache restores the page without a fresh load, and the old lock is gone.
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted && wakeWanted) requestWake(false);
+    });
+    if (wakeWanted) requestWake(false);
+    else syncWake();
+  }
+  function watchFooter() {
+    fitFooter();
     const fl = $("fl");
     if (fl && window.MutationObserver) new MutationObserver(fitFooter).observe(fl, { childList: true, characterData: true, subtree: true });
   }
-  addEventListener("resize", fit); fit(); initFs(); tick();
+  addEventListener("resize", fit); fit(); initWake(); initFs(); watchFooter(); tick();
 })();
