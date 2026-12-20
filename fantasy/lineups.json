@@ -1,163 +1,222 @@
 {
- "_note": "Public copy. Players whose games have not started are omitted so they cannot be read from this file.",
- "sport": "nfl",
- "dates": [
-  "2026-12-20"
- ],
- "hideUntilKickoff": true,
- "refreshSeconds": 12,
- "sortColumns": true,
- "entrants": [
-  {
-   "name": "Preston",
-   "athletes": [
+  "_note": "Sunday 2026-12-20 public lineups after 1:00 PM ET kickoff. Started players are revealed. Later kickoffs stay hidden: NYJ @ ARI at 4:05 PM ET and DAL @ LAR at 4:25 PM ET.",
+  "sport": "nfl",
+  "dates": [
+    "2026-12-20"
+  ],
+  "hideUntilKickoff": true,
+  "refreshSeconds": 12,
+  "sortColumns": true,
+  "entrants": [
     {
-     "pos": "QB",
-     "unknown": true,
-     "game": "MIA @ GB"
+      "name": "Preston",
+      "athletes": [
+        {
+          "pos": "QB",
+          "name": "J. Love",
+          "team": "GB"
+        },
+        {
+          "pos": "RB",
+          "name": "R. Sanders",
+          "team": "CLE"
+        },
+        {
+          "pos": "RB",
+          "name": "S. Tucker",
+          "team": "TB"
+        },
+        {
+          "pos": "WR",
+          "name": "J. Chase",
+          "team": "CIN"
+        },
+        {
+          "pos": "WR",
+          "name": "S. Diggs",
+          "team": "WSH"
+        },
+        {
+          "pos": "WR",
+          "name": "C. Tate",
+          "team": "TEN"
+        },
+        {
+          "pos": "TE",
+          "name": "T. Tremble",
+          "team": "CAR"
+        },
+        {
+          "pos": "FLEX",
+          "name": "C. Hubbard",
+          "team": "CAR"
+        },
+        {
+          "pos": "DST",
+          "name": "Texans"
+        }
+      ]
     },
     {
-     "pos": "RB",
-     "unknown": true,
-     "game": "CLE @ NYG"
+      "name": "Skip",
+      "athletes": [
+        {
+          "pos": "QB",
+          "name": "J. Burrow",
+          "team": "CIN"
+        },
+        {
+          "pos": "RB",
+          "name": "J. Taylor",
+          "team": "IND"
+        },
+        {
+          "pos": "RB",
+          "name": "S. Tucker",
+          "team": "TB"
+        },
+        {
+          "pos": "WR",
+          "name": "J. Chase",
+          "team": "CIN"
+        },
+        {
+          "pos": "WR",
+          "name": "C. Tate",
+          "team": "TEN"
+        },
+        {
+          "pos": "WR",
+          "unknown": true,
+          "game": "NYJ @ ARI"
+        },
+        {
+          "pos": "TE",
+          "name": "T. Tremble",
+          "team": "CAR"
+        },
+        {
+          "pos": "FLEX",
+          "name": "J. Croskey-Merritt",
+          "team": "WSH"
+        },
+        {
+          "pos": "DST",
+          "name": "Texans"
+        }
+      ]
     },
     {
-     "pos": "RB",
-     "unknown": true,
-     "game": "NO @ TB"
+      "name": "Cali Turk",
+      "athletes": [
+        {
+          "pos": "QB",
+          "name": "J. Burrow",
+          "team": "CIN"
+        },
+        {
+          "pos": "RB",
+          "unknown": true,
+          "game": "DAL @ LAR"
+        },
+        {
+          "pos": "RB",
+          "name": "J. Jacobs",
+          "team": "GB"
+        },
+        {
+          "pos": "WR",
+          "name": "J. Chase",
+          "team": "CIN"
+        },
+        {
+          "pos": "WR",
+          "name": "D. London",
+          "team": "ATL"
+        },
+        {
+          "pos": "WR",
+          "unknown": true,
+          "game": "NYJ @ ARI"
+        },
+        {
+          "pos": "TE",
+          "name": "T. Tremble",
+          "team": "CAR"
+        },
+        {
+          "pos": "FLEX",
+          "name": "S. Tucker",
+          "team": "TB"
+        },
+        {
+          "pos": "DST",
+          "name": "Texans"
+        }
+      ]
     },
     {
-     "pos": "WR",
-     "unknown": true,
-     "game": "CIN @ CAR"
-    },
-    {
-     "pos": "WR",
-     "unknown": true,
-     "game": "ATL @ WSH"
-    },
-    {
-     "pos": "WR",
-     "unknown": true,
-     "game": "IND @ TEN"
-    },
-    {
-     "pos": "TE",
-     "unknown": true,
-     "game": "CIN @ CAR"
-    },
-    {
-     "pos": "FLEX",
-     "unknown": true,
-     "game": "CIN @ CAR"
-    },
-    {
-     "pos": "DST",
-     "unknown": true,
-     "game": "JAX @ HOU"
+      "name": "Warchal",
+      "athletes": [
+        {
+          "pos": "QB",
+          "name": "A. Richardson Sr.",
+          "team": "IND"
+        },
+        {
+          "pos": "RB",
+          "name": "J. Taylor",
+          "team": "IND"
+        },
+        {
+          "pos": "RB",
+          "unknown": true,
+          "game": "DAL @ LAR"
+        },
+        {
+          "pos": "WR",
+          "name": "C. Tate",
+          "team": "TEN"
+        },
+        {
+          "pos": "WR",
+          "name": "K. Concepcion Jr.",
+          "team": "CLE"
+        },
+        {
+          "pos": "WR",
+          "name": "A. Gould",
+          "team": "IND"
+        },
+        {
+          "pos": "TE",
+          "unknown": true,
+          "game": "NYJ @ ARI"
+        },
+        {
+          "pos": "FLEX",
+          "name": "T. Warren",
+          "team": "IND"
+        },
+        {
+          "pos": "DST",
+          "name": "Texans"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "name": "Skip",
-   "athletes": [
-    {
-     "pos": "QB",
-     "unknown": true,
-     "game": "CIN @ CAR"
-    },
-    {
-     "pos": "RB",
-     "unknown": true,
-     "game": "IND @ TEN"
-    },
-    {
-     "pos": "RB",
-     "unknown": true,
-     "game": "NO @ TB"
-    },
-    {
-     "pos": "WR",
-     "unknown": true,
-     "game": "CIN @ CAR"
-    },
-    {
-     "pos": "WR",
-     "unknown": true,
-     "game": "IND @ TEN"
-    },
-    {
-     "pos": "WR",
-     "unknown": true,
-     "game": "NYJ @ ARI"
-    },
-    {
-     "pos": "TE",
-     "unknown": true,
-     "game": "CIN @ CAR"
-    },
-    {
-     "pos": "FLEX",
-     "unknown": true,
-     "game": "ATL @ WSH"
-    },
-    {
-     "pos": "DST",
-     "unknown": true,
-     "game": "JAX @ HOU"
-    }
-   ]
-  },
-  {
-   "name": "Cali Turk",
-   "athletes": [
-    {
-     "pos": "QB",
-     "unknown": true,
-     "game": "CIN @ CAR"
-    },
-    {
-     "pos": "RB",
-     "unknown": true,
-     "game": "DAL @ LAR"
-    },
-    {
-     "pos": "RB",
-     "unknown": true,
-     "game": "MIA @ GB"
-    },
-    {
-     "pos": "WR",
-     "unknown": true,
-     "game": "CIN @ CAR"
-    },
-    {
-     "pos": "WR",
-     "unknown": true,
-     "game": "ATL @ WSH"
-    },
-    {
-     "pos": "WR",
-     "unknown": true,
-     "game": "NYJ @ ARI"
-    },
-    {
-     "pos": "TE",
-     "unknown": true,
-     "game": "CIN @ CAR"
-    },
-    {
-     "pos": "FLEX",
-     "unknown": true,
-     "game": "NO @ TB"
-    },
-    {
-     "pos": "DST",
-     "unknown": true,
-     "game": "JAX @ HOU"
-    }
-   ]
+  ],
+  "projections": {
+    "J. Love": 21.69,
+    "R. Sanders": 9.6,
+    "S. Tucker": 13.55,
+    "J. Chase": 22.37,
+    "S. Diggs": 12.45,
+    "C. Tate": 16.66,
+    "T. Tremble": 10.88,
+    "C. Hubbard": 19.48,
+    "Texans": 7.1,
+    "J. Burrow": 25.31,
+    "J. Taylor": 17.78,
+    "J. Croskey-Merritt": 12.97
   }
- ],
- "projections": {}
 }
