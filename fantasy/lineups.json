@@ -107,6 +107,56 @@
      "game": "JAX @ HOU"
     }
    ]
+  },
+  {
+   "name": "Cali Turk",
+   "athletes": [
+    {
+     "pos": "QB",
+     "unknown": true,
+     "game": "CIN @ CAR"
+    },
+    {
+     "pos": "RB",
+     "unknown": true,
+     "game": "DAL @ LAR"
+    },
+    {
+     "pos": "RB",
+     "unknown": true,
+     "game": "MIA @ GB"
+    },
+    {
+     "pos": "WR",
+     "unknown": true,
+     "game": "CIN @ CAR"
+    },
+    {
+     "pos": "WR",
+     "unknown": true,
+     "game": "ATL @ WSH"
+    },
+    {
+     "pos": "WR",
+     "unknown": true,
+     "game": "NYJ @ ARI"
+    },
+    {
+     "pos": "TE",
+     "unknown": true,
+     "game": "CIN @ CAR"
+    },
+    {
+     "pos": "FLEX",
+     "unknown": true,
+     "game": "NO @ TB"
+    },
+    {
+     "pos": "DST",
+     "unknown": true,
+     "game": "JAX @ HOU"
+    }
+   ]
   }
  ],
  "projections": {}
