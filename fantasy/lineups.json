@@ -1,5 +1,5 @@
 {
- "_note": "Public copy. Players whose games have not started, and picks not yet seen, are omitted so they cannot be read from this file.",
+ "_note": "Preview lineups 2026-12-19: all 4 entrants' CHI @ BUF late players revealed after kickoff. hideUntilKickoff remains true.",
  "sport": "nfl",
  "dates": [
   "2026-12-19"
@@ -14,13 +14,11 @@
    "athletes": [
     {
      "pos": "QB",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "J. Allen"
     },
     {
      "pos": "RB",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "J. Cook III"
     },
     {
      "pos": "RB",
@@ -28,28 +26,23 @@
     },
     {
      "pos": "WR",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "D. Moore"
     },
     {
      "pos": "WR",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "R. Odunze"
     },
     {
      "pos": "WR",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "K. Shakir"
     },
     {
      "pos": "TE",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "D. Kincaid"
     },
     {
      "pos": "FLEX",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "K. Raymond"
     },
     {
      "pos": "DST",
@@ -63,8 +56,7 @@
    "athletes": [
     {
      "pos": "QB",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "C. Williams"
     },
     {
      "pos": "RB",
@@ -72,8 +64,7 @@
     },
     {
      "pos": "RB",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "J. Cook III"
     },
     {
      "pos": "WR",
@@ -81,18 +72,15 @@
     },
     {
      "pos": "WR",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "K. Raymond"
     },
     {
      "pos": "WR",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "K. Coleman"
     },
     {
      "pos": "TE",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "D. Kincaid"
     },
     {
      "pos": "FLEX",
@@ -110,8 +98,7 @@
    "athletes": [
     {
      "pos": "QB",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "J. Allen"
     },
     {
      "pos": "RB",
@@ -119,8 +106,7 @@
     },
     {
      "pos": "RB",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "J. Cook III"
     },
     {
      "pos": "WR",
@@ -128,13 +114,11 @@
     },
     {
      "pos": "WR",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "R. Odunze"
     },
     {
      "pos": "WR",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "K. Shakir"
     },
     {
      "pos": "TE",
@@ -142,8 +126,7 @@
     },
     {
      "pos": "FLEX",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "K. Raymond"
     },
     {
      "pos": "DST",
@@ -157,8 +140,7 @@
    "athletes": [
     {
      "pos": "QB",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "J. Allen"
     },
     {
      "pos": "RB",
@@ -178,8 +160,7 @@
     },
     {
      "pos": "WR",
-     "unknown": true,
-     "game": "CHI @ BUF"
+     "name": "R. Odunze"
     },
     {
      "pos": "TE",
@@ -207,6 +188,15 @@
   "D. Smith": 13.95,
   "E. Wilson": 7.0,
   "E. Stowers": 3.66,
-  "Seahawks": 8.4
+  "Seahawks": 8.4,
+  "J. Allen": 25.79,
+  "J. Cook III": 17.55,
+  "R. Odunze": 14.24,
+  "K. Shakir": 12.28,
+  "K. Raymond": 8.0,
+  "D. Moore": 13.95,
+  "D. Kincaid": 9.54,
+  "C. Williams": 20.76,
+  "K. Coleman": 4.61
  }
 }
