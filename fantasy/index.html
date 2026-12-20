@@ -50,11 +50,16 @@ footer .warn{color:var(--gold);font-weight:800;letter-spacing:1px}
 #fl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fend{display:flex;align-items:center;gap:14px;flex:none;margin-left:18px}
 #fr{white-space:nowrap}
-#fsbtn{flex:none;box-sizing:border-box;min-width:196px;height:34px;padding:0 12px;color:var(--txt);background:#182236;border:1px solid #3d4e72;border-radius:6px;font:800 20px/32px inherit;letter-spacing:.2px;text-align:center;white-space:nowrap;cursor:pointer}
-#fsbtn.on{background:#24304a;color:#fff}
-#fsbtn:hover{border-color:#8fa0c4}
-#fsbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#fsbtn,#wakebtn{flex:none;box-sizing:border-box;height:34px;padding:0 12px;color:var(--txt);background:#182236;border:1px solid #3d4e72;border-radius:6px;font:800 20px/32px inherit;letter-spacing:.2px;text-align:center;white-space:nowrap;cursor:pointer}
+#fsbtn{min-width:196px}
+#wakebtn{min-width:168px}
+#fsbtn.on,#wakebtn.on{background:#24304a;color:#fff}
+#fsbtn:hover,#wakebtn:hover{border-color:#8fa0c4}
+#fsbtn:focus-visible,#wakebtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #fsbtn[hidden]{display:none}
+#wakebtn.wait{color:var(--gold);border-color:#8a6a22;background:#1a1408}
+#wakebtn:disabled{color:#e7c56a;border-color:#6b5a2a;background:#141820;cursor:default}
+#wakebtn:disabled:hover{border-color:#6b5a2a}
 .ctl{display:flex;gap:8px;align-items:center}
 .ctl a{color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:0 12px;font-size:20px;line-height:30px}
 .ctl a.on{background:var(--line);color:#fff}
@@ -116,6 +121,7 @@ body.tv .ctl{display:none}
   <div id="fl"></div>
   <div class="ctl" id="ctl"></div>
   <div class="fend">
+   <button type="button" id="wakebtn" aria-pressed="false" title="Keep the screen on while this dashboard is open.">Keep awake</button>
    <button type="button" id="fsbtn" hidden aria-pressed="false">Full screen</button>
    <div id="fr"></div>
   </div>
