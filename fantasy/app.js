@@ -176,27 +176,45 @@
     b.textContent = on ? "Exit full screen" : "Full screen";
     b.setAttribute("aria-pressed", on ? "true" : "false");
   }
+  // The status line stays fully readable. Shrink it slightly instead of letting the button cover it.
+  function fitFooter() {
+    const fl = $("fl");
+    if (!fl || fl.clientWidth < 1) return;
+    fl.style.fontSize = "";
+    let px = parseFloat(getComputedStyle(fl).fontSize), n = 0;
+    while (fl.scrollWidth > fl.clientWidth + 1 && px > 16 && n++ < 12) { px -= 1; fl.style.fontSize = px + "px"; }
+  }
+  function exitFs() {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!exit) return;
+    try {
+      const pending = exit.call(document);
+      if (pending && typeof pending.then === "function") pending.then(function () { syncFs(); fit(); }, function () { syncFs(); });
+    } catch (e) {}
+  }
   function initFs() {
     const b = $("fsbtn");
     if (!b || !fsSupported()) return;
     b.hidden = false;
     syncFs();
     b.addEventListener("click", function () {
+      if (fsNode()) { exitFs(); return; }
       let pending;
       try {
-        if (fsNode()) {
-          const exit = document.exitFullscreen || document.webkitExitFullscreen;
-          pending = exit && exit.call(document);
-        } else {
-          const root = document.documentElement;
-          const req = root.requestFullscreen || root.webkitRequestFullscreen;
-          pending = req && req.call(root);
-        }
+        const root = document.documentElement;
+        const req = root.requestFullscreen || root.webkitRequestFullscreen;
+        pending = req && req.call(root);
       } catch (e) { pending = null; }
       if (pending && typeof pending.then === "function") pending.then(function () { syncFs(); fit(); }, function () { syncFs(); });
     });
     document.addEventListener("fullscreenchange", function () { syncFs(); fit(); });
     document.addEventListener("webkitfullscreenchange", function () { syncFs(); fit(); });
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.keyCode === 27) && fsNode()) exitFs();
+    });
+    fitFooter();
+    const fl = $("fl");
+    if (fl && window.MutationObserver) new MutationObserver(fitFooter).observe(fl, { childList: true, characterData: true, subtree: true });
   }
   addEventListener("resize", fit); fit(); initFs(); tick();
 })();
