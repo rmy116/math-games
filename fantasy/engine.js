@@ -52,7 +52,11 @@
       return { slot: pos || "", name: s };
     }
     if (typeof v === "object") {
-      if (v.unknown === true) return { slot: normPos(v.pos || v.position || v.slot || pos || ""), name: "", unknown: true }; // unseen pick: stays hidden, scores 0, never revealed
+      if (v.unknown === true) {
+        const e = { slot: normPos(v.pos || v.position || v.slot || pos || ""), name: "", unknown: true }; // unseen pick: stays hidden, scores 0, never revealed
+        if (v.game) e.gameHint = String(v.game);
+        return e;
+      }
       const name = v.name || v.player || v.athlete || ""; if (!name) return null;
       const e = { slot: normPos(v.pos || v.position || v.slot || pos || ""), name: String(name).trim() };
       if (v.team) e.team = String(v.team);
@@ -240,7 +244,7 @@
       const slateTeams = teams;
       const resolved = entrants.map((en) => ({ name: en.name, athletes: en.athletes.map((a) => {
         const r = { slot: a.slot, input: a.name, team: a.team, proj: a.proj, status: "unmatched", note: "" };
-        if (a.unknown) { r.status = "unknown"; r.unknown = true; return r; }
+        if (a.unknown) { r.status = "unknown"; r.unknown = true; if (a.gameHint) r.gameHint = a.gameHint; return r; }
         if (sp.hasUnit && a.slot === "DST") {
           const hits = U.teamMatches(a.name, slateTeams);
           if (hits.length === 1) { r.status = "matched"; r.unit = true; r.teamKey = hits[0].key; r.teamAbbr = hits[0].abbr; r.gameId = hits[0].gameId; r.matchedName = (hits[0].names[1] || hits[0].abbr) + " D/ST"; }
@@ -320,8 +324,24 @@
           total += row.pts; return row;
         });
         // count total for athletes with no projection and unmatched too
-        // minutes left: revealed athletes only (counting hidden ones would leak which games they are in). Rule ON and nobody revealed yet -> 0.
-        const mins = ath.filter((r) => !r.hidden).map((r) => r.minutesLeft).filter((m) => m != null);
+        // minutes left: every lineup slot, including players hidden until kickoff and unseen picks.
+        // Hidden rows still omit name, team, and game. The entrant total can include those games' remaining minutes.
+        const hintGame = (hint) => {
+          if (!hint) return null;
+          const h = String(hint).toLowerCase().replace(/\s+/g, "");
+          return games.find((g) => String(g.id) === String(hint) || String(g.short || "").toLowerCase().replace(/\s+/g, "") === h) || null;
+        };
+        const mins = [];
+        en.athletes.forEach((a, ai) => {
+          const row = ath[ai];
+          if (!row.hidden) {
+            if (row.minutesLeft != null) mins.push(row.minutesLeft);
+            return;
+          }
+          let g = a.gameId ? gameById.get(a.gameId) : null;
+          if (!g && a.gameHint) g = hintGame(a.gameHint);
+          if (g && g.minutesLeft != null) mins.push(g.minutesLeft);
+        });
         return { name: en.name, total: U.round2(total), incomplete, hiddenCount, athletes: ath, minutesLeft: mins.length ? mins.reduce((n, m) => n + m, 0) : hideRule ? 0 : null };
       });
       state.projections.total = projTotal; state.projections.loaded = projLoaded;
