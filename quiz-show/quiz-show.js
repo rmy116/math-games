@@ -863,31 +863,88 @@ function fitTiles(board) {
   });
 }
 function fitsParent(el, box) {
-  if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) return false;
-  const er = el.getBoundingClientRect();
+  // A long word can hang past the label while the label's own box stays inside.
+  if (el.scrollWidth > el.clientWidth + 1) return false;
+  // These labels are overflow:visible and grow with their text, so a taller scrollHeight
+  // is not clipped text. It runs a few pixels past clientHeight even when every line is
+  // on screen, and the gap grows with the font size, which shrank clues toward the minimum.
+  // A label that really clips still has to contain its own text.
+  if (getComputedStyle(el).overflowY !== "visible" && el.scrollHeight > el.clientHeight + 1) return false;
   const cs = getComputedStyle(box);
   const br = box.getBoundingClientRect();
   const top = br.top + parseFloat(cs.paddingTop);
   const bottom = br.bottom - parseFloat(cs.paddingBottom);
   const left = br.left + parseFloat(cs.paddingLeft);
   const right = br.right - parseFloat(cs.paddingRight);
-  return er.top >= top - 1 && er.bottom <= bottom + 1 && er.left >= left - 1 && er.right <= right + 1;
+  const inside = (r) => r.top >= top - 1 && r.bottom <= bottom + 1 && r.left >= left - 1 && r.right <= right + 1;
+  if (!inside(el.getBoundingClientRect())) return false;
+  // The line boxes sit a few pixels outside the border box (the same gap as scrollHeight).
+  // Count those, or a tight clue clips its last line.
+  if (!el.childNodes.length) return true;
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const tr = range.getBoundingClientRect();
+  return (!tr.width && !tr.height) || inside(tr);
+}
+function verticallyIn(el, box) {
+  if (!el || el.hidden) return true;
+  const er = el.getBoundingClientRect();
+  if (!er.height) return true;
+  const cs = getComputedStyle(box);
+  const br = box.getBoundingClientRect();
+  return er.top >= br.top + parseFloat(cs.paddingTop)
+    && er.bottom <= br.bottom - parseFloat(cs.paddingBottom);
+}
+/* Lines sharing one blue screen. A short clue keeps its size class. When the lines
+   together are too tall, the clue shrinks first, so the heading, question, buzz cue
+   and results keep their size. Only a line that still sticks out then shrinks, and
+   only until that line itself fits. keep are things that are not resized (the final
+   faces) but still have to stay inside the screen vertically. */
+function fitCluster(els, box, keep) {
+  const info = [];
+  for (const el of els) {
+    if (!el || el.hidden) continue;
+    el.style.fontSize = "";
+    const max = parseFloat(getComputedStyle(el).fontSize) || 0;
+    if (max) info.push({ el, max, min: Math.max(8, max * 0.42) });
+  }
+  if (!info.length) return;
+  const held = (keep || []).filter((el) => el && !el.hidden);
+  const allFit = () => info.every((x) => fitsParent(x.el, box)) && held.every((el) => verticallyIn(el, box));
+  if (allFit()) return;
+  const largest = (x, hi, ok) => {
+    x.el.style.fontSize = hi + "px";
+    if (ok()) return hi;
+    let lo = x.min, best = x.min;
+    for (let i = 0; i < 14; i++) {
+      const mid = (lo + hi) / 2;
+      x.el.style.fontSize = mid + "px";
+      if (ok()) { best = mid; lo = mid; }
+      else hi = mid;
+      if (hi - lo < 0.4) break;
+    }
+    return best;
+  };
+  const apply = (x, size) => {
+    x.el.style.fontSize = "";
+    if (size >= x.max - 0.4 && allFit()) return;
+    x.el.style.fontSize = size + "px";
+  };
+  const text = info.find((x) => x.el.id === "clueText");
+  const ordered = info.slice().sort((a, b) => b.max - a.max);
+  const primary = text || ordered[0];
+  if (primary) apply(primary, largest(primary, primary.max, allFit));
+  ordered.forEach((x) => {
+    if (x === primary || fitsParent(x.el, box)) return;
+    apply(x, largest(x, x.max, () => fitsParent(x.el, box) && held.every((el) => verticallyIn(el, box))));
+  });
+  if (primary) apply(primary, largest(primary, primary.max, allFit));
 }
 function fitShowText() {
   const clue = $("#clue");
-  if (clue && !clue.hidden) {
-    ["#clueHead", "#clueText", "#clueQuestion", "#finalRes", "#buzzCue"].forEach((sel) => {
-      const el = $(sel);
-      if (!el || el.hidden) return;
-      shrinkToFit(el, () => fitsParent(el, clue));
-    });
-  }
+  if (clue && !clue.hidden) fitCluster(["#clueHead", "#clueText", "#clueQuestion", "#finalRes", "#buzzCue"].map($), clue);
   const banner = $("#banner");
-  if (banner && !banner.hidden) {
-    banner.querySelectorAll(".big-label, .banner-main, .banner-sub, .bonus-word").forEach((el) => {
-      shrinkToFit(el, () => fitsParent(el, banner));
-    });
-  }
+  if (banner && !banner.hidden) fitCluster([...banner.querySelectorAll(".big-label, .banner-main, .banner-sub, .bonus-word")], banner, [...banner.querySelectorAll(".rank")]);
   const bar = $("#controls");
   if (bar && !bar.hidden) {
     const buttons = [...bar.querySelectorAll(".c")];
