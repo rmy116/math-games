@@ -912,24 +912,32 @@ function fitShowText() {
     }
   }
 }
-/* Keep the score cards between the link code and the Home / menu buttons. */
+/* Keep the score cards clear of whatever sits on top of them: the link code, Home, and the menu.
+   A control that is only above the cards (the big menu on an upright phone) does not narrow them. */
 function fitScoreRow() {
   const scores = $("#scores");
   const show = $("#show");
   if (!scores || !show || show.hidden) return;
   const showR = show.getBoundingClientRect();
+  const cards = [...scores.querySelectorAll(".player")];
+  const band = cards.reduce((b, el) => {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return b;
+    return { top: Math.min(b.top, r.top), bottom: Math.max(b.bottom, r.bottom) };
+  }, { top: Infinity, bottom: -Infinity });
+  const overlaps = (el) => {
+    if (!el || el.hidden || band.top === Infinity) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.top < band.bottom - 1 && r.bottom > band.top + 1;
+  };
   const gap = 14;
   let left = 8;
   let right = 8;
   const code = $("#tvcode");
-  if (code && !code.hidden) {
-    const r = code.getBoundingClientRect();
-    if (r.width) left = Math.max(left, r.right - showR.left + gap);
-  }
+  if (overlaps(code)) left = Math.max(left, code.getBoundingClientRect().right - showR.left + gap);
   for (const el of [$("#homeBtn"), $("#menuBtn")]) {
-    if (!el || el.hidden) continue;
-    const r = el.getBoundingClientRect();
-    if (r.width) right = Math.max(right, showR.right - r.left + gap);
+    if (!overlaps(el)) continue;
+    right = Math.max(right, showR.right - el.getBoundingClientRect().left + gap);
   }
   scores.style.marginLeft = left + "px";
   scores.style.marginRight = right + "px";

@@ -200,6 +200,9 @@ details summary { cursor: pointer; font-weight: 600; }
 #tvcode .sigs { font-size: 2vh; }
 #rotate { display: none; }
 @media (orientation: portrait) {
+  /* The menu is much wider upright. Put the score cards under it so the names keep their width. */
+  #scores { height: auto; min-height: calc(max(44px, 12vh) + 9.2vh); align-items: flex-end;
+            padding-top: calc(max(44px, 12vh) + 0.8vh); margin-left: 1.4vw; margin-right: 1.4vw; }
   #show #rotate { display: block; position: absolute; left: 0; right: 0; bottom: 0; text-align: center; padding: 10px;
                   background: var(--gold); color: #1b1b1b; font-weight: 700; font-size: 16px; }
 }
