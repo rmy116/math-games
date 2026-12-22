@@ -340,13 +340,13 @@
       "second": {
         "cats": [
           {
-            "name": "Christmas Expert",
+            "name": "1990s Pop Culture",
             "clues": [
               {
                 "row": 32,
-                "category": "Christmas Expert",
-                "question": "What is \"All I Want for Christmas Is You\"?",
-                "answer": "Mariah Carey's 1994 holiday song finally hit No. 1 on the Billboard Hot 100 in December 2019.",
+                "category": "1990s Pop Culture",
+                "question": "What is \"Titanic\"?",
+                "answer": "Released in 1997, this James Cameron movie starring Leonardo DiCaprio and Kate Winslet became the highest-grossing film of its time.",
                 "media": "",
                 "bonus": "",
                 "points": 200,
@@ -354,9 +354,9 @@
               },
               {
                 "row": 33,
-                "category": "Christmas Expert",
-                "question": "Who is Jacob Marley?",
-                "answer": "In \"A Christmas Carol,\" this dead business partner of Scrooge visits first, wrapped in chains.",
+                "category": "1990s Pop Culture",
+                "question": "Who is Britney Spears?",
+                "answer": "In 1998, this singer released her debut single, \"...Baby One More Time,\" and appeared in the video in a schoolgirl outfit.",
                 "media": "",
                 "bonus": "",
                 "points": 400,
@@ -364,9 +364,9 @@
               },
               {
                 "row": 34,
-                "category": "Christmas Expert",
-                "question": "What is Norway?",
-                "answer": "Since 1947, this country has sent London a Christmas tree for Trafalgar Square to thank Britain for its help in World War II.",
+                "category": "1990s Pop Culture",
+                "question": "Who is Nirvana?",
+                "answer": "Kurt Cobain fronted this Seattle band, whose 1991 album \"Nevermind\" included \"Smells Like Teen Spirit.\"",
                 "media": "",
                 "bonus": "",
                 "points": 600,
@@ -374,9 +374,9 @@
               },
               {
                 "row": 35,
-                "category": "Christmas Expert",
-                "question": "What is Austria?",
-                "answer": "\"Silent Night\" was first sung in 1818 in a village church in this country.",
+                "category": "1990s Pop Culture",
+                "question": "What is a Tamagotchi?",
+                "answer": "Released by Bandai in 1996, this egg-shaped digital pet had to be fed and cared for, or it could die.",
                 "media": "",
                 "bonus": "",
                 "points": 800,
@@ -384,9 +384,9 @@
               },
               {
                 "row": 36,
-                "category": "Christmas Expert",
-                "question": "Who is Sir Henry Cole?",
-                "answer": "In 1843, this Englishman commissioned the first commercial Christmas card.",
+                "category": "1990s Pop Culture",
+                "question": "What is the \"Macarena\"?",
+                "answer": "In 1996, this Los del Río song became the biggest dance craze of the decade, with a routine of arm crosses, hip swivels, and a shouted \"Hey!\"",
                 "media": "",
                 "bonus": "",
                 "points": 1000,
@@ -675,8 +675,8 @@
     "final": {
       "row": 63,
       "category": "Christmas",
-      "question": "What is the Christmas Truce?",
-      "answer": "In 1914, British and German soldiers on World War I's Western Front put down their weapons, swapped gifts and sang carols during this unofficial ceasefire.",
+      "question": "What are twelve drummers drumming?",
+      "answer": "In \"The Twelve Days of Christmas,\" the gift on the twelfth and final day is this.",
       "media": "",
       "bonus": "",
       "id": "final"
