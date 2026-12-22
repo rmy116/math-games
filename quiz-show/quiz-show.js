@@ -113,7 +113,7 @@ const S = {
   shownKey: null, audio: null, wake: null, beeped: null,
   peer: null, conns: [], fast: [], code: LS.get("turks-quiz-show:code", null), tvStatus: "",
   remote: null, retry: 0, retryTimer: null, lastTV: 0, rtt: null, rtts: [], fastConn: null, buzzPending: null,
-  linkHint: "", dialAt: 0,
+  linkHint: "", dialAt: 0, sawBuzzer: false,
   cands: [], candTimer: null,                 // TV phone: buzzes from the last BUZZ_WAIT (the earliest press wins)
   hostConn: null, hostStatus: "", hostPlayers: null, clockOffset: 0,
   joined: [],                                 // host / player phones: the players with a buzzer phone (from the TV)
@@ -1111,11 +1111,15 @@ function renderCode() {
   renderBuzzRow();
   fitScoreRow();
 }
-/* Under the scores: who has a buzzer phone right now, and who does not. */
+/* Under the scores once buzzer phones are part of this game: the TV-phone setup, or a one-phone
+   game after a buzzer has joined. A later dropout stays on the row as "no phone". */
+function buzzerRowOn() {
+  return (S.role === "tv" || (S.role === "one" && S.sawBuzzer)) && !!S.play;
+}
 function renderBuzzRow() {
   const el = $("#bzrow");
   if (!el) return;
-  const on = (S.role === "tv" || S.role === "one") && S.play;
+  const on = buzzerRowOn();
   el.hidden = !on;
   if (!on) { el.dataset.key = ""; return; }
   const counts = buzzerCounts();
@@ -1547,6 +1551,7 @@ function startPeerTV() {
           for (const o of S.conns.filter((o) => o.whatisCid === conn.whatisCid)) dropConn(o);
           for (const o of S.fast.filter((o) => o.whatisCid === conn.whatisCid)) dropConn(o);
         }
+        if (conn.whatisRole === "player") S.sawBuzzer = true;   // one-phone games hide the row until this
         S.conns.push(conn); sendFull(conn); renderAll(); broadcast();
       });
       conn.on("data", (msg) => {
@@ -1780,13 +1785,12 @@ function gotPong(msg) {            // the round trip, and the TV phone's clock (
 const sigLine = () => (S.rtt != null && S.hostConn && S.hostConn.open ? ` · signal ${sigMs(S.rtt)}` : "");
 function showSig() { document.querySelectorAll("#host .sig").forEach((el) => { el.textContent = sigLine(); }); }
 
-function linkBroken(conn) {          // the WebRTC link has failed, not merely "still starting"
+function linkBroken(conn) {          // failed or closed only. "disconnected" often recovers; the pings are the backstop
   if (!conn) return false;
   const pc = conn.peerConnection;
   if (!pc) return false;
   const ice = pc.iceConnectionState, cs = pc.connectionState;
-  return ice === "failed" || ice === "closed" || ice === "disconnected"
-      || cs === "failed" || cs === "closed" || cs === "disconnected";
+  return ice === "failed" || ice === "closed" || cs === "failed" || cs === "closed";
 }
 function linkNegotiating(conn) {    // the TV answered and the phones are still shaking hands
   if (!conn || !conn.peerConnection) return false;
@@ -1865,6 +1869,7 @@ setInterval(() => {
 
 // ------------------------------------------------------------------------------------------------ start and leave
 function startGame(role, fresh) {
+  S.sawBuzzer = false;                           // a new showing waits until a buzzer actually joins
   unlockMedia();                                 // first: still inside the tap
   if (fresh) {
     S.game = JSON.parse(JSON.stringify(S.parsed.game));
@@ -2070,7 +2075,7 @@ function helpCard() {
       h("p", { text: "TV phone: 4. Play > TV phone, linked > Go!. A 4-letter code shows at the top of the TV. Host's phone: open Turk's Quiz Show, tap “Joining a game shown on another phone?”, type the code, tap Host's phone. The host's phone shows the board, the question of each clue (privately), and all the buttons. Both phones need the internet (best: the same Wi-Fi). If the host's phone cannot find the TV, it keeps trying, and tells you to check the Wi-Fi and the code." }),
       h("p", { text: "If linking does not work: run the game on the TV phone as one phone, and on the host's phone load the same game and use Host view: tap the same square to see its question." })),
     h("details", {}, h("summary", { text: "Buzzers (players' phones)" }),
-      h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button. Under the scores, the TV shows each player: green “phone on” when their buzzer phone is connected, red “no phone” when it is not (a team with two phones shows “2 phones”)." }),
+      h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button. On a TV-phone game, and on a one-phone game once a buzzer has joined, the score row lists each player: green “phone on” when their buzzer phone is connected, red “no phone” when it is not. A phone that drops stays “no phone”. A team with two phones shows “2 phones”. A one-phone game with no buzzers does not show that row." }),
       h("p", { text: "Teams: set Playing as to teams and name the teams (a team photo is fun). Each team member picks the team on their own phone. All of a team's phones are one buzzer: the first of them to buzz counts for the team, and they all show \"Your team is first!\". In the final, any team member can send the team's bet and answer; every phone of the team shows what was sent, and the latest one counts. The setting Buzzer phones per player / team can allow only one phone each, so a team with more phones has no edge." }),
       h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first to press wins: the TV phone waits a quarter of a second for presses still on the way, then beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off)." }),
       h("p", { text: "A buzzer phone that loses the TV phone (a lock, another app, a Wi-Fi hiccup) joins again by itself, as the same player. Coming back to the phone, or the network returning, tries again at once. If the first try cannot find the TV, it keeps trying (the code may be wrong) and says to check the Wi-Fi and the code. Reconnect tries at once. The top of the TV shows each buzzer's signal (the round trip, for example \"Mike 40 ms\")." }),
