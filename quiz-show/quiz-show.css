@@ -367,7 +367,9 @@ details summary { cursor: pointer; font-weight: 600; }
 @media (orientation: landscape) and (max-height: 500px) {   /* the whole buzzer stays on a phone turned sideways */
   body[data-view="host"]:has(#host.buzzer) .stripes,
   body[data-view="host"]:has(#host.buzzer) #appHead { display: none; }
-  #host.buzzer { padding-right: max(12px, env(safe-area-inset-right)); }
+  body[data-view="host"]:has(#host.buzzer) .hhome { width: 44px; height: 44px; padding: 0; top: max(6px, env(safe-area-inset-top)); }
+  body[data-view="host"]:has(#host.buzzer) .hhome .hl { display: none; }
+  body[data-view="host"]:has(#host.buzzer) #host.buzzer { padding-right: max(58px, env(safe-area-inset-right)); }
   .buzzbase { width: min(42vw, calc((100dvh - 268px) * 1.18)); min-width: 128px; margin: 0 auto 8px; }
   .buzzbase .buzz { --side: 8px; }
   .buzzbase .buzz.open { font-size: min(44px, calc((100dvh - 268px) / 3.2)); }

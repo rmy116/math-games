@@ -548,6 +548,7 @@ function apply(a) {
     case "undo": {
       const prev = S.history.pop();
       if (!prev) { toast("Nothing to undo."); return; }
+      clearBuzzRace();                                 // a press still in the 250 ms window must not land on the restored clue
       S.play = JSON.parse(prev);
       savePlay(); renderAll(); broadcast();
       return;
@@ -1695,6 +1696,7 @@ function startGame(role, fresh) {
   startPeerTV();                                 // both modes: the host's phone and the players' buzzers join with its code
 }
 function leaveGame(finished) {          // finished: the game is over, so it is not offered as "Continue"
+  clearBuzzRace();                               // don't award a buzz after this phone has left the game
   if (finished && S.role !== "host") LS.del("turks-quiz-show:play");
   stopPeer();
   try { if (S.wake) S.wake.release(); } catch (e) { /* fine */ }
