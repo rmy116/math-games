@@ -11,12 +11,15 @@
  */
 "use strict";
 
-const VERSION = "2026-12-07";
+const VERSION = "2026-12-22";
 const SHEET_EXT = /\.(xlsx|xlsm|xls|numbers|csv|ods)$/i;
 const IMG_EXT = /\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i;
 const VID_EXT = /\.(mp4|m4v|mov|webm)$/i;
 const PEER_PREFIX = "turks-quiz-show-";
 const STORE = "turks-quiz-show:";   // localStorage prefix, separate from the other Turk's Puzzles games
+// Linked phones ping the TV phone every PING_MS. The TV phone drops a phone it has not heard from for DEAD_MS.
+// A phone that has not heard back for LOST_MS rejoins by itself. A buzz waits BUZZ_WAIT, so the first PRESS wins.
+const PING_MS = 2000, DEAD_MS = 10000, LOST_MS = 7000, BUZZ_WAIT = 250;
 const MAX_PLAYERS = 5;
 const COLORS = ["#ff8a5c", "#4fc3f7", "#b388ff", "#9ccc65", "#f48fb1"];
 const HEADS = { comment: "Comment", round: "Round", category: "Category", points: "Points", question: "Question",
@@ -104,7 +107,9 @@ const S = {
   history: [],                                // for Undo
   urls: {},                                   // media name -> object URL
   shownKey: null, audio: null, wake: null, beeped: null,
-  peer: null, conns: [], code: LS.get("turks-quiz-show:code", null), tvStatus: "",
+  peer: null, conns: [], fast: [], code: LS.get("turks-quiz-show:code", null), tvStatus: "",
+  remote: null, retry: 0, retryTimer: null, lastTV: 0, rtt: null, rtts: [], fastConn: null, buzzPending: null,
+  cands: [], candTimer: null,                 // TV phone: buzzes from the last BUZZ_WAIT (the earliest press wins)
   hostConn: null, hostStatus: "", hostPlayers: null, clockOffset: 0,
   joined: [],                                 // host / player phones: the players with a buzzer phone (from the TV)
   myPlayer: null, sent: {},                   // player phone: who I am; what I sent in the final
@@ -114,6 +119,8 @@ const S = {
   loadNote: null,
 };
 if (!Array.isArray(S.players)) S.players = [];
+// this phone's own id, so the TV phone knows a phone that rejoins and drops its old link
+const CID = LS.get("turks-quiz-show:cid", null) || (() => { const id = Math.random().toString(36).slice(2, 12); LS.set("turks-quiz-show:cid", id); return id; })();
 while (S.players.length < MAX_PLAYERS) S.players.push({ name: `Player ${S.players.length + 1}`, photo: null, thumb: null });
 
 const savePlay = () => LS.set("turks-quiz-show:play", S.play);
@@ -414,26 +421,33 @@ function apply(a) {
     case "pick": {
       if (p.cur || p.used.includes(a.id) || !S.index[a.id] || p.round === "final" || p.round === "end") { changed = false; break; }
       const bonus = p.bonus.includes(a.id);
+      clearBuzzRace();
       p.cur = { id: a.id, stage: bonus ? "bonus" : "clue", judged: {}, player: null, bet: null, timerEnd: null,
                 buzz: newBuzz(!bonus && S.settings.buzzOpen === "auto" && buzzers().length > 0) };
+      if (p.cur.buzz.open) p.cur.buzz.openedAt = Date.now();
       if (!bonus) startTimer(p.cur, S.settings.timer);
       break;
     }
     case "openBuzz":
       if (!p.cur || p.cur.stage !== "clue" || p.cur.player != null) { changed = false; break; }
-      p.cur.buzz = Object.assign(p.cur.buzz || newBuzz(false), { open: true, winner: null });
+      clearBuzzRace();
+      p.cur.buzz = Object.assign(p.cur.buzz || newBuzz(false), { open: true, winner: null, openedAt: Date.now() });
       break;
     case "buzz": {          // from a player's phone (the player is the phone's, never the message's)
       const c = p.cur, i = a.player;
       if (!c || c.stage !== "clue" || c.player != null || c.judged[i] || !c.buzz || c.buzz.winner != null) { changed = false; break; }
       const now = Date.now();
-      if (!c.buzz.open) {                                   // too early: locked out for a moment
-        if (S.settings.buzzLock > 0) c.buzz.locked[i] = now + S.settings.buzzLock; else changed = false;
+      let at = Number(a.at);                                // when it was pressed (the TV phone's clock), else now
+      if (!Number.isFinite(at) || at > now || at < now - 3000) at = now;
+      if (!c.buzz.open || at < (c.buzz.openedAt || 0) - 150) {   // too early (clocks can be a little apart): locked out a moment
+        if (S.settings.buzzLock > 0 && !S.cands.some((x) => x.i === i)) c.buzz.locked[i] = now + S.settings.buzzLock; else changed = false;
         break;
       }
       if ((c.buzz.locked[i] || 0) > now) { changed = false; break; }
-      c.buzz.winner = i; c.buzz.open = false;
-      buzzSound();
+      at = Math.max(at, c.buzz.openedAt || 0);
+      if (!S.cands.some((x) => x.i === i)) S.cands.push({ i, at, id: c.id });
+      if (!S.candTimer) S.candTimer = setTimeout(decideBuzz, BUZZ_WAIT);   // the others' presses may still be on the way
+      changed = false;
       break;
     }
     case "finalBet": {      // a player's private bet (until the clue is shown)
@@ -459,12 +473,14 @@ function apply(a) {
       break;
     case "reveal":
       if (!p.cur) { changed = false; break; }
+      clearBuzzRace();
       p.cur.stage = "question"; p.cur.timerEnd = null;
       if (p.cur.buzz) p.cur.buzz.open = false;
       break;
     case "judge": {
       const c = p.cur;
       if (!c || c.stage === "bonus" || c.judged[a.player]) { changed = false; break; }
+      clearBuzzRace();
       const val = c.bet != null ? c.bet : S.index[c.id].points;
       c.judged[a.player] = a.right ? "right" : "wrong";
       p.scores[a.player] += a.right ? val : -val;
@@ -472,14 +488,17 @@ function apply(a) {
       else if (c.buzz && c.player == null) {                 // wrong: the buzzers open again for the others
         c.buzz.winner = null;
         c.buzz.open = buzzers().some((i) => !c.judged[i]);
+        c.buzz.openedAt = Date.now();
       }
       break;
     }
     case "close":
       if (!p.cur) { changed = false; break; }
+      clearBuzzRace();
       p.used.push(p.cur.id); p.cur = null;
       break;
     case "next":
+      clearBuzzRace();
       if (p.cur) { p.used.push(p.cur.id); p.cur = null; }
       p.round = nextRound(p.round);
       if (p.round === "final") {
@@ -538,6 +557,25 @@ function apply(a) {
   }
   if (!changed) return;
   if (!["timer", "buzz", "finalBet", "finalAnswer", "settings"].includes(a.type)) { S.history.push(before); if (S.history.length > 60) S.history.shift(); }
+  savePlay(); renderAll(); broadcast();
+}
+
+/* Drop a buzz race (a new clue, a new opening, or the clue is over) so a late press cannot win the next window. */
+function clearBuzzRace() {
+  S.cands = [];
+  if (S.candTimer) { clearTimeout(S.candTimer); S.candTimer = null; }
+}
+
+/* The first to buzz: of the buzzes that arrived within BUZZ_WAIT, the one PRESSED first (not the first to arrive). */
+function decideBuzz() {
+  const cands = S.cands;
+  S.cands = []; S.candTimer = null;
+  const p = S.play, c = p && p.cur;
+  if (!c || c.stage !== "clue" || c.player != null || !c.buzz || c.buzz.winner != null || !c.buzz.open) return;
+  const ok = cands.filter((x) => x.id === c.id && !c.judged[x.i]).sort((a, b) => a.at - b.at);
+  if (!ok.length) return;
+  c.buzz.winner = ok[0].i; c.buzz.open = false;
+  buzzSound();
   savePlay(); renderAll(); broadcast();
 }
 
@@ -990,10 +1028,16 @@ function renderCode() {
   const hosts = S.conns.filter((c) => c.open && c.whatisRole === "host").length;
   const bz = buzzers(), total = Object.values(buzzerCounts()).reduce((a, b) => a + b, 0);
   el.title = bz.length ? `Buzzers: ${bz.map((i) => pname(i) + phones(i)).join(", ")}` : "";
-  el.replaceChildren("Code ", h("b", { text: S.code || "...." }),
-    h("div", { text: [hosts ? "host ✓" : S.tvStatus, total ? `${total} buzzer${total > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ") }));
+  const sig = {};                                  // each player's slowest buzzer phone (its round trip)
+  for (const c of S.conns) if (c.open && c.whatisRole === "player" && c.whatisPlayer != null && c.rtt != null)
+    sig[c.whatisPlayer] = Math.max(sig[c.whatisPlayer] || 0, c.rtt);
+  const sigText = Object.keys(sig).map((i) => `${pname(+i)} ${sigMs(sig[i])}`).join(" · ");
+  const lines = [h("div", { text: [hosts ? "host ✓" : S.tvStatus, total ? `${total} buzzer${total > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ") })];
+  if (sigText) lines.push(h("div", { class: "sigs", text: sigText }));
+  el.replaceChildren("Code ", h("b", { text: S.code || "...." }), ...lines);
   fitScoreRow();
 }
+const sigMs = (ms) => (ms == null ? "" : ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${Math.round(ms)} ms`);
 
 // ---------------- the buttons (bottom of the TV screen in one-phone mode; the host's phone when linked)
 function controlItems() {
@@ -1024,9 +1068,12 @@ function controlItems() {
     const c = p.cur;
     if (c.stage === "bonus") return [bonusItem()];
     const b = c.buzz;
-    if (c.stage === "clue" && c.player == null && b && !b.open && b.winner == null && buzzers().some((i) => !c.judged[i]))
-      items.push(B("Open buzzers", { type: "openBuzz" }, "go"));
-    if (c.stage !== "question") items.push(B("Show question", { type: "reveal" }, b && b.winner == null && b.open ? "" : "go"));
+    const canOpen = c.stage === "clue" && c.player == null && b && !b.open && b.winner == null && buzzers().some((i) => !c.judged[i]);
+    if (canOpen) items.push(B("Open buzzers", { type: "openBuzz" }, "buzzopen pair"));   // green, beside Show question
+    if (c.stage === "clue" && c.player == null && !buzzers().length && S.role !== "host")   // the host's card says it too
+      items.push(h("span", { class: "note", text: "No buzzer phones joined" }));
+    if (c.stage !== "question") items.push(B("Show question", { type: "reveal" },
+      canOpen ? "pair" : b && b.winner == null && b.open ? "" : "go"));   // grey while Open buzzers is the next tap
     let who = c.player != null ? [c.player] : range(p.scores.length);
     if (b && b.winner != null) who = [b.winner, ...who.filter((i) => i !== b.winner)];
     for (const i of who) items.push(judgeItem(i, c));
@@ -1157,16 +1204,24 @@ function adjustScores() {
 // ---------------- the host's phone, linked
 function renderHost() {
   const el = $("#host");
-  const kids = [h("div", { class: "row" }, h("b", { style: "font-size:22px", text: "Turk's Quiz Show · host" }),
-    h("span", { style: "flex:1" }), h("button", { class: "btn small", onclick: openMenu }, "☰ Menu"))];
-  kids.push(h("div", { class: "status" }, S.hostStatus,
-    S.hostConn && S.hostConn.open ? null : h("button", { class: "btn small", style: "margin-left:8px",
-      onclick: () => startHost(LS.get("turks-quiz-show:hostcode", "")) }, "Reconnect")));
+  el.classList.remove("buzzer");
+  el.classList.add("remote");                     // sideways layout (quiz-show.css #host.remote)
+  // upright: title, then the link status; sideways: title, status and Menu on one line
+  const kids = [h("div", { class: "hhead" }, h("b", { class: "htitle", text: "Turk's Quiz Show · host" }),
+    h("div", { class: "status" }, S.hostStatus, h("span", { class: "sig", text: sigLine() }),
+      S.hostConn && S.hostConn.open ? null : h("button", { class: "btn small", style: "margin-left:8px",
+        onclick: () => startHost(LS.get("turks-quiz-show:hostcode", "")) }, "Reconnect")),
+    h("button", { class: "btn small hmenu", onclick: openMenu }, "☰ Menu"))];
   const p = S.play;
-  if (!p || !S.game) { kids.push(h("p", { class: "muted", text: "Waiting for the TV phone ..." })); el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles")); return; }
-  const hot = hotPlayer(), bz = buzzers();
-  kids.push(h("div", { class: "hscores" }, range(p.scores.length).map((i) =>
-    h("div", { class: "hscore" + (hot === i ? " hot" : "") }, face(i), h("span", { text: pname(i) + phones(i) }),
+  if (!p || !S.game) {
+    kids.push(h("p", { class: "muted", text: "Waiting for the TV phone ..." }));
+    el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+    return;
+  }
+  const hot = hotPlayer(), bz = buzzers(), left = [];
+  left.push(h("div", { class: "hscores" }, range(p.scores.length).map((i) =>
+    h("div", { class: "hscore" + (hot === i ? " hot" : ""), style: `--pc:${COLORS[i]}` },
+      h("span", { class: "hn" }, face(i), h("span", { text: pname(i) + phones(i) })),
       h("b", { text: fmt(p.scores[i]) })))));
   const card = (label, c, extra) => h("div", { class: "qcard" }, h("div", { class: "lbl", text: label }),
     h("div", { class: "clue", text: c.answer }),
@@ -1174,26 +1229,28 @@ function renderHost() {
     h("div", { class: "q" }, h("small", { text: "The question (only on your phone until you show it)" }), c.question),
     extra || null, h("div", { class: "timer", hidden: true }, h("i"), h("b")));
   if (p.round === "end") {
-    kids.push(h("div", { class: "qcard" }, h("div", { class: "lbl", text: "Game over" })));
+    left.push(h("div", { class: "qcard" }, h("div", { class: "lbl", text: "Game over" })));
   } else if (p.round === "final") {
     const f = p.final, sub = f.sub || {};
     const ins = f.players.filter((i) => bz.includes(i)).map((i) => {
       const s = sub[i] || {};
       return `${pname(i)}: bet ${s.bet != null ? "✓" : "…"}${f.stage !== "category" ? `, answer ${s.answer ? "✓" : "…"}` : ""}`;
     }).join(" · ");
-    kids.push(card(`Final · ${S.game.final.category}`, S.game.final,
+    left.push(card(`Final · ${S.game.final.category}`, S.game.final,
       h("div", {}, h("div", { class: "muted", text: f.stage === "category" ? "The TV shows the category only." :
         f.stage === "clue" ? "The TV shows the clue." : "The TV shows the question." }),
         ins ? h("div", { class: "muted", text: `From the players' phones: ${ins}` }) : null)));
   } else if (p.cur) {
     const c = S.index[p.cur.id], b = p.cur.buzz;
-    const buzzLine = !bz.length || p.cur.player != null || p.cur.stage !== "clue" || !b ? null
+    const buzzLine = p.cur.player != null || p.cur.stage !== "clue" ? null
+      : !bz.length ? h("div", { class: "muted", text: "No buzzer phones joined" })
+      : !b ? null
       : b.winner != null ? h("div", { class: "ok", text: `🔔 ${pname(b.winner)} buzzed first` })
       : h("div", { class: "muted", text: b.open ? "Buzzers are open" : "Buzzers are closed: tap Open buzzers after reading the clue" });
-    kids.push(card(`${c.category} · ${p.cur.bet != null ? `Bonus: ${pname(p.cur.player)} bets ${fmt(p.cur.bet)}` : c.points}`, c,
+    left.push(card(`${c.category} · ${p.cur.bet != null ? `Bonus: ${pname(p.cur.player)} bets ${fmt(p.cur.bet)}` : c.points}`, c,
       p.cur.stage === "bonus" ? h("div", { class: "warn", text: "Bonus square! The TV shows only BONUS until the bet is in." }) : buzzLine));
   } else if (roundDone()) {
-    kids.push(h("div", { class: "qcard" }, h("div", { class: "lbl", text: `End of the ${ROUND_NAME[p.round]}` })));
+    left.push(h("div", { class: "qcard" }, h("div", { class: "lbl", text: `End of the ${ROUND_NAME[p.round]}` })));
   } else {
     const R = S.game.rounds[p.round];
     const rows = Math.max(...R.cats.map((c) => c.clues.length));
@@ -1206,10 +1263,13 @@ function renderHost() {
       grid.append(h("button", { class: "htile" + (used ? " used" : ""), disabled: used, onclick: () => act({ type: "pick", id: c.id }) },
         c.points, p.bonus.includes(c.id) && !used ? h("span", { class: "star", text: "★" }) : null));
     });
-    kids.push(h("div", { class: "muted", text: `${ROUND_NAME[p.round][0].toUpperCase()}${ROUND_NAME[p.round].slice(1)} · tap the square the player picks (★ = bonus)` }), grid);
+    left.push(h("div", { class: "muted", text: `${ROUND_NAME[p.round][0].toUpperCase()}${ROUND_NAME[p.round].slice(1)} · tap the square the player picks (★ = bonus)` }), grid);
   }
-  kids.push(h("div", { class: "ctl" }, controlItems()));
-  el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+  left.push(h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+  const ctl = controlItems();
+  kids.push(h("div", { class: "hmain" + (ctl.length ? "" : " noctl") }, h("div", { class: "hleft" }, left),
+    h("div", { class: "ctl" + (p.scores.length >= 5 ? " many" : "") }, ctl)));
+  el.replaceChildren(...kids);
 }
 
 // ---------------- a player's phone: the buzzer, and the private final bet and answer
@@ -1225,11 +1285,14 @@ function renderPlayer() {
   if (key === S.playerKey) return;
   S.playerKey = key;
   const el = $("#host");
+  el.classList.remove("remote");
+  el.classList.add("buzzer");
   const kids = [h("div", { class: "row" }, h("b", { style: "font-size:22px", text: "Turk's Quiz Show · buzzer" }), h("span", { style: "flex:1" }),
     me != null && p ? h("button", { class: "btn small", onclick: () => { S.myPlayer = null; LS.del("turks-quiz-show:myplayer"); S.playerKey = null; renderPlayer(); } }, "Change player") : null,
     h("button", { class: "btn small", onclick: () => leaveGame(false) }, "Leave"))];
-  kids.push(h("div", { class: "status" }, S.hostStatus, S.hostConn && S.hostConn.open ? null : h("button", { class: "btn small", style: "margin-left:8px",
-    onclick: () => startRemote(LS.get("turks-quiz-show:hostcode", ""), "player") }, "Reconnect")));
+  kids.push(h("div", { class: "status" }, S.hostStatus, h("span", { class: "sig", text: sigLine() }),
+    S.hostConn && S.hostConn.open ? null : h("button", { class: "btn small", style: "margin-left:8px",
+      onclick: () => startRemote(LS.get("turks-quiz-show:hostcode", ""), "player") }, "Reconnect")));
   if (!p || !S.game) { kids.push(h("p", { class: "muted", text: "Waiting for the TV phone ..." })); el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles")); return; }
   if (me == null) {
     kids.push(h("h2", { text: T("Who are you?", "Which team are you on?") }), ...range(p.scores.length).map((i) => {
@@ -1243,8 +1306,11 @@ function renderPlayer() {
   }
   kids.push(h("div", { class: "me" }, face(me), h("div", {}, h("div", { class: "nm", text: pname(me) }),
     h("div", { class: "pts" + (p.scores[me] < 0 ? " neg" : ""), text: fmt(p.scores[me]) }))));
-  const box = (cls, text, onTap) => h("button", { class: `buzz ${cls}`, onpointerdown: onTap ? (e) => { e.preventDefault(); onTap(e); } : null }, text);
-  const buzz = (e) => { if (sendToTV({ t: "buzz" })) { e.currentTarget.classList.add("sent"); } };
+  const box = (cls, text, onTap) => {
+    const b = h("button", { class: `buzz ${cls}`, onpointerdown: onTap ? (e) => { e.preventDefault(); onTap(e); } : null }, text);
+    return ["ready", "open", "first", "locked"].includes(cls) ? h("div", { class: `buzzbase ${cls}` }, b) : b;
+  };
+  const buzz = (e) => { if (sendBuzz()) { e.currentTarget.classList.add("sent"); } };
   let big;
   if (p.round === "end") {
     const best = Math.max(...p.scores);
@@ -1312,6 +1378,8 @@ function playerFinal(me) {
 // ---------------- the host's phone, not linked (host view)
 function renderHostView() {
   const el = $("#host"), g = S.parsed && S.parsed.game, hv = S.hv;
+  el.classList.remove("remote");
+  el.classList.remove("buzzer");
   const kids = [h("div", { class: "row" }, h("b", { style: "font-size:22px", text: "Turk's Quiz Show · host view" }), h("span", { style: "flex:1" }),
     h("button", { class: "btn small", onclick: () => leaveGame(false) }, "Setup"))];
   if (!g) { kids.push(h("p", { text: "Load the game first (Setup > Load game)." })); el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles")); return; }
@@ -1360,11 +1428,44 @@ function startPeerTV() {
     S.tvStatus = "connecting ..."; renderCode();
     peer.on("open", () => { S.tvStatus = "ready"; renderCode(); });
     peer.on("connection", (conn) => {
-      conn.whatisRole = "host";
-      conn.on("open", () => { S.conns.push(conn); sendFull(conn); renderCode(); });
+      const md = conn.metadata || {};
+      conn.whatisRole = md.role === "player" ? "player" : "host";
+      conn.whatisCid = typeof md.cid === "string" ? md.cid : null;
+      conn.whatisFast = !!md.fast;                     // a player's second link, for buzzes only
+      conn.lastSeen = Date.now();
+      conn.on("open", () => {
+        conn.lastSeen = Date.now();
+        if (conn.whatisFast) {
+          if (conn.whatisCid) for (const o of S.fast.filter((o) => o.whatisCid === conn.whatisCid)) dropConn(o);
+          S.fast.push(conn);
+          return;
+        }
+        if (conn.whatisCid) {                          // the same phone again (it rejoined): its old link goes
+          for (const o of S.conns.filter((o) => o.whatisCid === conn.whatisCid)) dropConn(o);
+          for (const o of S.fast.filter((o) => o.whatisCid === conn.whatisCid)) dropConn(o);
+        }
+        S.conns.push(conn); sendFull(conn); renderAll(); broadcast();
+      });
       conn.on("data", (msg) => {
         if (!msg) return;
-        if (msg.t === "hello") { conn.whatisRole = msg.role === "player" ? "player" : "host"; sendFull(conn); renderCode(); return; }
+        conn.lastSeen = Date.now();
+        if (msg.t === "ping") {                        // the phone checks the link (and tells how fast it is)
+          conn.pinging = true;
+          if (Number.isFinite(msg.rtt)) conn.rtt = msg.rtt;
+          if (conn.whatisCid) for (const f of S.fast) if (f.whatisCid === conn.whatisCid) f.lastSeen = Date.now();
+          safeSend(conn, { t: "pong", t0: msg.t0, tv: Date.now() });
+          return;
+        }
+        if (conn.whatisFast) {                         // a buzz on the fast link counts for that phone's main link
+          const main = S.conns.find((o) => o.open && o.whatisCid && o.whatisCid === conn.whatisCid);
+          if (main && msg.t === "buzz") { main.lastSeen = Date.now(); takeBuzz(main, conn, msg); }
+          return;
+        }
+        if (msg.t === "hello") {                        // who this phone is (also how a phone with no metadata says it)
+          const role = msg.role === "player" ? "player" : "host";
+          if (role !== conn.whatisRole) { conn.whatisRole = role; sendFull(conn); }
+          renderCode(); return;
+        }
         if (conn.whatisRole === "player") {
           if (msg.t === "claim") {
             const i = Number(msg.player);
@@ -1377,14 +1478,19 @@ function startPeerTV() {
           }
           const me = conn.whatisPlayer;
           if (me == null) return;
-          if (msg.t === "buzz") apply({ type: "buzz", player: me });
+          if (msg.t === "buzz") takeBuzz(conn, conn, msg);
           else if (msg.t === "finalBet") apply({ type: "finalBet", player: me, bet: msg.bet });
           else if (msg.t === "finalAnswer") apply({ type: "finalAnswer", player: me, text: msg.text });
           return;
         }
         if (msg.t === "act" && msg.a && !["buzz", "finalBet", "finalAnswer"].includes(msg.a.type)) apply(msg.a);
       });
-      conn.on("close", () => { S.conns = S.conns.filter((c) => c !== conn); renderAll(); broadcast(); });
+      conn.on("close", () => {
+        if (conn.whatisFast) { S.fast = S.fast.filter((c) => c !== conn); return; }
+        const had = S.conns.includes(conn);
+        S.conns = S.conns.filter((c) => c !== conn);
+        if (had) { renderAll(); broadcast(); }
+      });
       conn.on("error", () => {});
     });
     peer.on("disconnected", () => { if (!peer.destroyed && S.peer === peer) setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
@@ -1400,7 +1506,24 @@ function startPeerTV() {
 }
 function stopPeer() {
   if (S.peer) { try { S.peer.destroy(); } catch (e) { /* fine */ } }
-  S.peer = null; S.conns = []; S.hostConn = null;
+  clearTimeout(S.retryTimer);
+  S.peer = null; S.conns = []; S.fast = []; S.hostConn = null; S.fastConn = null; S.remote = null; S.retryTimer = null;
+  S.rtt = null; S.rtts = []; S.buzzPending = null;
+}
+function safeSend(conn, msg) { try { if (conn && conn.open) { conn.send(msg); return true; } } catch (e) { /* closed */ } return false; }
+function dropConn(c) {                     // TV phone: a link that is gone (or replaced by the same phone's new one)
+  S.conns = S.conns.filter((o) => o !== c);
+  S.fast = S.fast.filter((o) => o !== c);
+  try { c.close(); } catch (e) { /* fine */ }
+}
+function takeBuzz(main, via, msg) {        // a buzz, maybe sent twice (both links, or again until the TV phone confirms it)
+  if (msg.id) {
+    safeSend(via, { t: "buzzOk", id: msg.id });
+    if (via !== main) safeSend(main, { t: "buzzOk", id: msg.id });
+    if (main.lastBuzz === msg.id) return;
+    main.lastBuzz = msg.id;
+  }
+  if (main.whatisPlayer != null) apply({ type: "buzz", player: main.whatisPlayer, at: msg.at });
 }
 function sendFull(conn) {
   if (!conn.open || !S.play) return;
@@ -1412,37 +1535,66 @@ const rules = () => ({ mode: S.settings.mode, oneBuzzer: !!S.settings.oneBuzzer,
 function broadcast() {
   if (S.role !== "tv" && S.role !== "one") return;
   const msg = { t: "state", play: S.play, joined: buzzers(), counts: buzzerCounts(), rules: rules(), now: Date.now() };
-  for (const c of S.conns) if (c.open) c.send(msg);
+  for (const c of S.conns) safeSend(c, msg);
 }
 
-/* The host's phone (role "host") or a player's buzzer phone (role "player") joins the TV phone by its code. */
-function startRemote(code, role) {
+/* The host's phone (role "host") or a player's buzzer phone (role "player") joins the TV phone by its code.
+   again: this phone is rejoining by itself, so the game already on the screen stays. */
+function startRemote(code, role, again) {
   code = String(code || "").trim().toUpperCase();
   if (!/^[A-Z]{4}$/.test(code)) { toast("The code is the 4 letters shown at the top of the TV."); return; }
   LS.set("turks-quiz-show:hostcode", code);
-  S.role = role; S.play = null; S.game = null; S.joined = []; S.playerKey = null;
-  if (role === "player") { S.myPlayer = LS.get("turks-quiz-show:myplayer", null); S.sent = {}; }
-  keepAwake();                                   // buzzers and the host's phone stay on too
-  view("host");
+  const retry = again ? S.retry : 0, known = again && S.remote ? S.remote.known : false;
+  if (!again) {
+    S.role = role; S.play = null; S.game = null; S.joined = []; S.playerKey = null;
+    if (role === "player") { S.myPlayer = LS.get("turks-quiz-show:myplayer", null); S.sent = {}; }
+    keepAwake();                                 // buzzers and the host's phone stay on too
+    view("host");
+  }
   stopPeer();
+  S.remote = { code, role, known }; S.retry = retry; S.lastTV = Date.now();
   const what = role === "player" ? "buzzer" : "host";
   if (typeof Peer === "undefined") { S.hostStatus = "Linking is not available (no internet?)."; renderAll(); return; }
-  S.hostStatus = `Connecting to the TV phone (${code}) ...`; renderAll();
+  S.hostStatus = again ? `Reconnecting to the TV phone (${code}) ...` : `Connecting to the TV phone (${code}) ...`;
+  S.playerKey = null; renderAll();
   const peer = new Peer();
   S.peer = peer;
+  const lost = (why) => {                        // the link is gone: try again by itself (sooner at first, then every 10 s)
+    if (S.peer !== peer || !S.remote || peer.whatisLost) return;
+    peer.whatisLost = true;                      // its other link closes too: one retry only
+    try { peer.destroy(); } catch (e) { /* fine */ }
+    S.hostConn = null; S.fastConn = null; S.rtt = null;
+    const wait = Math.min(10000, 1000 * 2 ** Math.min(S.retry, 4));
+    S.retry += 1;
+    S.hostStatus = `${why} Trying again in ${Math.round(wait / 1000)} s ...`; S.playerKey = null; renderAll();
+    S.retryTimer = setTimeout(() => { if (S.remote && S.peer === peer) startRemote(code, role, true); }, wait);
+  };
+  S.lostNow = lost;
   peer.on("open", () => {
-    const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
+    const conn = peer.connect(PEER_PREFIX + code, { reliable: true, metadata: { role, cid: CID } });
     S.hostConn = conn;
     conn.on("open", () => {
       S.hostStatus = `Connected to the TV phone (${code}) as the ${what}.`;
+      S.retry = 0; S.lastTV = Date.now(); S.remote.known = true;
       conn.send({ t: "hello", role });
       if (role === "player" && S.myPlayer != null) conn.send({ t: "claim", player: S.myPlayer });
-      renderAll();
+      conn.send({ t: "ping", t0: Date.now() });
+      if (role === "player") {                   // the fast link, for buzzes only
+        const fast = peer.connect(PEER_PREFIX + code, { reliable: false, metadata: { role, cid: CID, fast: true } });
+        fast.on("open", () => { S.fastConn = fast; });
+        fast.on("data", (msg) => { if (msg && msg.t === "buzzOk" && msg.id === S.buzzPending) S.buzzPending = null; });
+        fast.on("close", () => { if (S.fastConn === fast) S.fastConn = null; });
+        fast.on("error", () => {});
+      }
+      S.playerKey = null; renderAll();
     });
     conn.on("data", (msg) => {
       if (!msg) return;
+      S.lastTV = Date.now();
+      if (msg.t === "pong") { gotPong(msg); return; }
+      if (msg.t === "buzzOk") { if (msg.id === S.buzzPending) S.buzzPending = null; return; }
       if (msg.t === "full") { S.game = msg.game; S.hostPlayers = msg.players; }
-      if (msg.play) { S.play = msg.play; S.clockOffset = Date.now() - msg.now; buildIndex(); }
+      if (msg.play) { S.play = msg.play; if (!S.rtts.length) S.clockOffset = Date.now() - msg.now; buildIndex(); }
       if (msg.joined) S.joined = msg.joined;
       if (msg.counts) S.counts = msg.counts;
       if (msg.rules) { S.rules = msg.rules; applySkin(msg.rules.skin); }   // linked phones follow the TV phone's skin
@@ -1453,21 +1605,66 @@ function startRemote(code, role) {
       if (role === "player" && S.myPlayer != null && S.play && S.myPlayer >= S.play.scores.length) S.myPlayer = null;
       renderAll();
     });
-    conn.on("close", () => { S.hostStatus = "Lost the TV phone."; S.hostConn = null; renderAll(); });
+    conn.on("close", () => lost("Lost the TV phone."));
+    conn.on("error", () => lost("Lost the TV phone."));
   });
   peer.on("error", (err) => {
-    S.hostStatus = err.type === "peer-unavailable" ? `No TV phone is showing the code ${code}. Check the code on the TV.`
-                                                   : `Link problem (${err.type}).`;
-    renderAll();
+    if (S.peer !== peer) return;
+    if (err.type === "peer-unavailable" && !S.remote.known) {     // never reached: most likely a wrong code
+      S.hostStatus = `No TV phone is showing the code ${code}. Check the code on the TV.`; S.playerKey = null; renderAll();
+      return;
+    }
+    lost(err.type === "peer-unavailable" ? "The TV phone is not answering." : `Link problem (${err.type}).`);
   });
   peer.on("disconnected", () => { if (!peer.destroyed && S.peer === peer) setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
 }
 const startHost = (code) => startRemote(code, "host");
 function sendToTV(msg) {
-  if (S.hostConn && S.hostConn.open) { S.hostConn.send(msg); return true; }
+  if (safeSend(S.hostConn, msg)) return true;
   toast("Not connected to the TV phone.");
   return false;
 }
+function sendBuzz() {              // a buzz with the time it was pressed, on both links, sent again until the TV phone confirms it
+  if (!(S.hostConn && S.hostConn.open)) { toast("Not connected to the TV phone."); return false; }
+  const id = Math.random().toString(36).slice(2, 10), msg = { t: "buzz", id, at: Date.now() - S.clockOffset };
+  S.buzzPending = id;
+  let tries = 0;
+  const go = () => {
+    if (S.buzzPending !== id || tries++ >= 8) return;
+    safeSend(S.fastConn, msg);
+    safeSend(S.hostConn, msg);
+    setTimeout(go, 400);
+  };
+  go();
+  return true;
+}
+function gotPong(msg) {            // the round trip, and the TV phone's clock (from the quickest of the last 10)
+  const now = Date.now(), rtt = now - msg.t0;
+  if (!(rtt >= 0)) return;
+  S.rtts = S.rtts.concat([[rtt, (msg.t0 + now) / 2 - msg.tv]]).slice(-10);
+  S.clockOffset = S.rtts.reduce((a, b) => (b[0] < a[0] ? b : a))[1];
+  S.rtt = rtt;
+  showSig();
+}
+const sigLine = () => (S.rtt != null && S.hostConn && S.hostConn.open ? ` · signal ${sigMs(S.rtt)}` : "");
+function showSig() { document.querySelectorAll("#host .sig").forEach((el) => { el.textContent = sigLine(); }); }
+
+// every PING_MS: the linked phones check the link; the TV phone drops phones it no longer hears from
+setInterval(() => {
+  const now = Date.now();
+  if (S.role === "tv" || S.role === "one") {
+    let gone = false;
+    for (const c of S.conns.concat(S.fast))
+      if ((c.pinging || c.whatisFast) && now - (c.lastSeen || now) > DEAD_MS) { dropConn(c); gone = true; }
+    if (gone) { renderAll(); broadcast(); } else renderCode();
+  } else if ((S.role === "host" || S.role === "player") && S.remote) {
+    if (S.hostConn && S.hostConn.open) {
+      safeSend(S.hostConn, { t: "ping", t0: now, rtt: S.rtt });
+      if (now - S.lastTV > LOST_MS && S.lostNow) S.lostNow("No answer from the TV phone.");
+    }
+    showSig();
+  }
+}, PING_MS);
 
 // ------------------------------------------------------------------------------------------------ start and leave
 function startGame(role, fresh) {
@@ -1677,10 +1874,11 @@ function helpCard() {
     h("details", {}, h("summary", { text: "Buzzers (players' phones)" }),
       h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button. The TV shows 📱 next to players with a buzzer (📱×3 = three phones)." }),
       h("p", { text: "Teams: set Playing as to teams and name the teams (a team photo is fun). Each team member picks the team on their own phone. All of a team's phones are one buzzer: the first of them to buzz counts for the team, and they all show \"Your team is first!\". In the final, any team member can send the team's bet and answer; every phone of the team shows what was sent, and the latest one counts. The setting Buzzer phones per player / team can allow only one phone each, so a team with more phones has no edge." }),
-      h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first buzz to arrive wins: the TV beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off)." }),
+      h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first to press wins: the TV phone waits a quarter of a second for presses still on the way, then beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off)." }),
+      h("p", { text: "A buzzer phone that loses the TV phone (a lock, another app, a Wi-Fi hiccup) joins again by itself, as the same player. Reconnect tries at once. The top of the TV shows each buzzer's signal (the round trip, for example \"Mike 40 ms\")." }),
       h("p", { text: "Screens stay on during the game: newer iPhones and iPads are asked to keep the screen on, and older ones play a tiny invisible silent video, which keeps most of them awake. If one still locks, set Settings > Display & Brightness > Auto-Lock to Never for game night." }),
       h("p", { text: "Tap ✓ or ✗ as usual. After a wrong answer the buzzers open again for the players who have not answered. Players without a phone still play: the host taps their name." }),
-      h("p", { text: "Final: players with a buzzer type their bet on their phone after seeing the category, and their answer after seeing the clue - both secret. The TV shows only who is in. After Show question, the host sees each answer and bet and taps ✓ or ✗. Everyone should be on the home Wi-Fi: the first buzz to arrive wins, and Wi-Fi keeps that fair." })),
+      h("p", { text: "Final: players with a buzzer type their bet on their phone after seeing the category, and their answer after seeing the clue - both secret. The TV shows only who is in. After Show question, the host sees each answer and bet and taps ✓ or ✗. Everyone should be on the home Wi-Fi. The first press wins, and the TV phone waits briefly so a slower link can still be first." })),
     h("details", {}, h("summary", { text: "Privacy" }),
       h("p", { text: "The spreadsheet, photos and videos are read on the phone and kept there. Nothing is uploaded. When two phones link, the game goes directly from one phone to the other; a free introduction service (PeerJS) only passes the 4-letter code." })));
 }
