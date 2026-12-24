@@ -11,7 +11,7 @@
  */
 "use strict";
 
-const VERSION = "2026-12-22";
+const VERSION = "2026-12-24";
 const SHEET_EXT = /\.(xlsx|xlsm|xls|numbers|csv|ods)$/i;
 const IMG_EXT = /\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i;
 const VID_EXT = /\.(mp4|m4v|mov|webm)$/i;
@@ -19,8 +19,11 @@ const PEER_PREFIX = "turks-quiz-show-";
 const STORE = "turks-quiz-show:";   // localStorage prefix, separate from the other Turk's Puzzles games
 // Linked phones ping the TV phone every PING_MS. The TV phone drops a phone it has not heard from for DEAD_MS.
 // A phone that has not heard back for LOST_MS rejoins by itself. A buzz waits BUZZ_WAIT, so the first PRESS wins.
-// A try that cannot find the TV (including the first one) waits 1s, 2s, 4s, 8s, then 10s, and keeps going
-// until this phone leaves the game or joins a different code.
+// A try that cannot find the TV (including the first one) waits 1s, 2s, 4s, 8s, then 10s, and after 12 tries
+// waits 30s. It keeps going until this phone leaves the game or joins a different code.
+// The introduction service (PeerJS) is only needed to find the TV. A phone already linked to the TV stays
+// linked if that service drops. A phone that still needs it waits 2s, 4s, 8s, 16s, 32s, then 60s, and starts
+// that wait over only after the service has stayed up for more than 30s. Asking faster gets this network blocked.
 const PING_MS = 2000, DEAD_MS = 10000, LOST_MS = 7000, BUZZ_WAIT = 250;
 const LINK_HINT = "Check that this phone is on the same Wi-Fi as the TV, and that the code matches.";
 let wakeWatch = 0;
@@ -96,6 +99,14 @@ function newCode() {
   const A = "ABCDEFGHJKLMNPQRSTUVWXYZ";            // no I or O (they look like 1 and 0)
   return range(4).map(() => A[Math.floor(Math.random() * A.length)]).join("");
 }
+// A host or buzzer picks its own PeerJS id. Without one, every join asks the link service twice
+// (once for an id, once to connect). The id is ours, so it cannot be the TV phone's room id.
+function remotePeerId() {
+  let tail = "";
+  while (tail.length < 16) tail += Math.random().toString(36).slice(2);
+  return PEER_PREFIX + "p-" + tail.slice(0, 16);
+}
+const linkWait = (fails) => Math.min(60000, 2000 * 2 ** Math.min(fails, 5)); // 2s, 4s, 8s, 16s, 32s, then 60s
 
 // ------------------------------------------------------------------------------------------------ state
 const S = {
@@ -112,7 +123,7 @@ const S = {
   urls: {},                                   // media name -> object URL
   shownKey: null, audio: null, wake: null, beeped: null,
   peer: null, conns: [], fast: [], code: LS.get("turks-quiz-show:code", null), tvStatus: "",
-  remote: null, retry: 0, retryTimer: null, lastTV: 0, rtt: null, rtts: [], fastConn: null, buzzPending: null,
+  remote: null, retry: 0, retryTimer: null, svcFails: 0, svcOpenedAt: 0, lastTV: 0, rtt: null, rtts: [], fastConn: null, buzzPending: null,
   linkHint: "", dialAt: 0, sawBuzzer: false,
   cands: [], candTimer: null,                 // TV phone: buzzes from the last BUZZ_WAIT (the earliest press wins)
   hostConn: null, hostStatus: "", hostPlayers: null, clockOffset: 0,
@@ -1105,7 +1116,8 @@ function renderCode() {
   for (const c of S.conns) if (c.open && c.whatisRole === "player" && c.whatisPlayer != null && c.rtt != null)
     sig[c.whatisPlayer] = Math.max(sig[c.whatisPlayer] || 0, c.rtt);
   const sigText = Object.keys(sig).map((i) => `${pname(+i)} ${sigMs(sig[i])}`).join(" · ");
-  const lines = [h("div", { text: [hosts ? "host ✓" : S.tvStatus, total ? `${total} buzzer${total > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ") })];
+  const statusText = hosts && S.tvStatus && S.tvStatus !== "ready" ? `host ✓ · ${S.tvStatus}` : (hosts ? "host ✓" : S.tvStatus);
+  const lines = [h("div", { text: [statusText, total ? `${total} buzzer${total > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ") })];
   if (sigText) lines.push(h("div", { class: "sigs", text: sigText }));
   el.replaceChildren("Code ", h("b", { text: S.code || "...." }), ...lines);
   renderBuzzRow();
@@ -1526,14 +1538,21 @@ function renderHostView() {
 // ------------------------------------------------------------------------------------------------ linking (PeerJS)
 function startPeerTV() {
   if (S.peer) return;
+  clearTimeout(S.retryTimer); S.retryTimer = null;   // a previous wait must not also fire
   if (typeof Peer === "undefined") { S.tvStatus = "linking is not available (no internet?)"; renderCode(); return; }
   if (!S.code) { S.code = newCode(); LS.set("turks-quiz-show:code", S.code); }
-  let tries = 0;
+  let tries = 0, fails = 0, openedAt = 0;
   const open = () => {
+    clearTimeout(S.retryTimer); S.retryTimer = null;
+    if (S.role !== "tv" && S.role !== "one") return;
     const peer = new Peer(PEER_PREFIX + S.code);
     S.peer = peer;
     S.tvStatus = "connecting ..."; renderCode();
-    peer.on("open", () => { S.tvStatus = "ready"; renderCode(); });
+    peer.on("open", () => {
+      openedAt = Date.now(); tries = 0;
+      clearTimeout(S.retryTimer); S.retryTimer = null;
+      S.tvStatus = "ready"; renderCode();
+    });
     peer.on("connection", (conn) => {
       const md = conn.metadata || {};
       conn.whatisRole = md.role === "player" ? "player" : "host";
@@ -1601,23 +1620,50 @@ function startPeerTV() {
       });
       conn.on("error", () => {});
     });
-    peer.on("disconnected", () => { if (!peer.destroyed && S.peer === peer) setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
+    // The link service is gone. Phones already linked stay linked (this only reconnects the introduction
+    // socket). Try again after 2, 4, 8, 16, 32, then 60 s: asking every 1.5 s gets the address blocked.
+    const serviceDown = () => {
+      if (peer.destroyed || S.peer !== peer || S.retryTimer) return;
+      if (openedAt && Date.now() - openedAt > 30000) fails = 0;   // it had worked for a while
+      openedAt = 0;
+      const wait = linkWait(fails++);
+      S.tvStatus = `link service not answering, next try in ${Math.round(wait / 1000)} s`;
+      renderCode();
+      S.retryTimer = setTimeout(() => {
+        S.retryTimer = null;
+        if (S.peer !== peer || peer.destroyed || (S.role !== "tv" && S.role !== "one")) return;
+        S.tvStatus = "connecting ..."; renderCode();
+        try { peer.reconnect(); }
+        catch (e) { if (peer.disconnected) serviceDown(); }
+      }, wait);
+    };
+    peer.on("disconnected", serviceDown);
     peer.on("error", (err) => {
+      if (S.peer !== peer) return;
       if (err.type === "unavailable-id") {             // the code is still held from before a reload: wait, then retry
-        peer.destroy(); S.peer = null;
-        if (++tries < 6) { S.tvStatus = "code still in use, retrying ..."; renderCode(); setTimeout(open, 5000); }
-        else { S.code = newCode(); LS.set("turks-quiz-show:code", S.code); tries = 0; open(); }
-      } else if (err.type !== "peer-unavailable") { S.tvStatus = `link problem (${err.type})`; renderCode(); }
+        S.peer = null;                                 // before destroy, so its "disconnected" does not also retry
+        try { peer.destroy(); } catch (e) { /* fine */ }
+        if (++tries < 6) {
+          const wait = tries < 12 ? 5000 : 30000;      // 5s, and 30s if a code is held past 12 tries
+          S.tvStatus = `code still in use, next try in ${Math.round(wait / 1000)} s`; renderCode();
+          clearTimeout(S.retryTimer);
+          S.retryTimer = setTimeout(() => { S.retryTimer = null; open(); }, wait);
+        } else { S.code = newCode(); LS.set("turks-quiz-show:code", S.code); tries = 0; open(); }
+      } else if (err.type !== "peer-unavailable" && err.type !== "network") {
+        S.tvStatus = `link problem (${err.type})`; renderCode();   // "network" is followed by "disconnected"
+      }
     });
   };
   open();
 }
 function stopPeer() {
-  if (S.peer) { try { S.peer.destroy(); } catch (e) { /* fine */ } }
+  const peer = S.peer;
+  S.peer = null; S.remote = null; S.lostNow = null;   // handlers on the way down must not schedule another try
+  if (peer) { try { peer.destroy(); } catch (e) { /* fine */ } }
   clearTimeout(S.retryTimer);
   clearTimeout(wakeWatch);
-  S.peer = null; S.conns = []; S.fast = []; S.hostConn = null; S.fastConn = null; S.remote = null; S.retryTimer = null;
-  S.rtt = null; S.rtts = []; S.buzzPending = null; S.linkHint = ""; S.dialAt = 0;
+  S.conns = []; S.fast = []; S.hostConn = null; S.fastConn = null; S.retryTimer = null;
+  S.rtt = null; S.rtts = []; S.buzzPending = null; S.linkHint = ""; S.dialAt = 0; S.svcOpenedAt = 0;
 }
 function safeSend(conn, msg) { try { if (conn && conn.open) { conn.send(msg); return true; } } catch (e) { /* closed */ } return false; }
 function dropConn(c) {                     // TV phone: a link that is gone (or replaced by the same phone's new one)
@@ -1655,6 +1701,7 @@ function startRemote(code, role, again) {
   LS.set("turks-quiz-show:hostcode", code);
   const retry = again ? S.retry : 0, known = again && S.remote ? S.remote.known : false;
   const hint = again ? S.linkHint : "";
+  const svcFails = again ? S.svcFails : 0;       // a new join starts the service wait over; a retry does not
   if (!again) {
     S.role = role; S.play = null; S.game = null; S.joined = []; S.playerKey = null;
     if (role === "player") { S.myPlayer = LS.get("turks-quiz-show:myplayer", null); S.sent = {}; }
@@ -1662,7 +1709,7 @@ function startRemote(code, role, again) {
     view("host");
   }
   stopPeer();
-  S.remote = { code, role, known }; S.retry = retry; S.lastTV = Date.now(); S.linkHint = hint;
+  S.remote = { code, role, known }; S.retry = retry; S.svcFails = svcFails; S.lastTV = Date.now(); S.linkHint = hint;
   const what = role === "player" ? "buzzer" : "host";
   if (typeof Peer === "undefined") {
     S.linkHint = LINK_HINT;
@@ -1671,25 +1718,30 @@ function startRemote(code, role, again) {
   }
   S.hostStatus = again && known ? `Reconnecting to the TV phone (${code}) ...` : `Connecting to the TV phone (${code}) ...`;
   S.playerKey = null; renderAll();
-  const peer = new Peer();
+  const peer = new Peer(remotePeerId());         // our own id: one request to the link service, not two
   S.peer = peer;
   S.dialAt = Date.now();
   let gen = 0;
-  const arm = (why) => {                         // say what failed, then how long until the next try
-    const wait = Math.min(10000, 1000 * 2 ** Math.min(S.retry, 4));
-    S.retry += 1;
+  const arm = (why, wait) => {                   // say what failed, and when the next try is
     S.linkHint = LINK_HINT;
     S.hostStatus = `${why} Trying again in ${Math.round(wait / 1000)} s ...`;
     S.playerKey = null; renderAll();
-    return wait;
   };
-  const lost = (why) => {                        // the link is gone: try again by itself (sooner at first, then every 10 s)
+  const lost = (why, service) => {               // the link is gone: try again by itself, less often the longer it fails
     if (S.peer !== peer || !S.remote || peer.whatisLost) return;
     peer.whatisLost = true;                      // its other link closes too: one retry only
     try { peer.destroy(); } catch (e) { /* fine */ }
     S.hostConn = null; S.fastConn = null; S.rtt = null;
-    const wait = arm(why);
-    S.retryTimer = setTimeout(() => { if (S.remote && S.peer === peer) startRemote(code, role, true); }, wait);
+    // Finding the TV: 1s, 2s, 4s, 8s, then 10s, and 30s after 12 tries.
+    // The link service itself: 2s, 4s, 8s, 16s, 32s, then 60s (it blocks an address that asks too often).
+    const wait = service ? linkWait(S.svcFails++) : (S.retry < 12 ? Math.min(10000, 1000 * 2 ** Math.min(S.retry, 4)) : 30000);
+    if (!service) S.retry += 1;
+    arm(why, wait);
+    clearTimeout(S.retryTimer);
+    S.retryTimer = setTimeout(() => {
+      S.retryTimer = null;
+      if (S.remote && S.peer === peer && (S.role === "host" || S.role === "player")) startRemote(code, role, true);
+    }, wait);
   };
   S.lostNow = lost;
   const dial = () => {                          // ask the broker for the TV phone (again, on the same peer, when it was not there yet)
@@ -1708,7 +1760,7 @@ function startRemote(code, role, again) {
       conn.send({ t: "hello", role });
       if (role === "player" && S.myPlayer != null) conn.send({ t: "claim", player: S.myPlayer });
       conn.send({ t: "ping", t0: Date.now() });
-      if (role === "player") {                   // the fast link, for buzzes only
+      if (role === "player" && !peer.disconnected) {   // the fast link, for buzzes only (not while the link service is down)
         const fast = peer.connect(PEER_PREFIX + code, { reliable: false, metadata: { role, cid: CID, fast: true } });
         fast.on("open", () => { if (!stale()) S.fastConn = fast; });
         fast.on("data", (msg) => { if (msg && msg.t === "buzzOk" && msg.id === S.buzzPending) S.buzzPending = null; });
@@ -1738,21 +1790,29 @@ function startRemote(code, role, again) {
     conn.on("error", () => { if (!stale()) lost("Lost the TV phone."); });
   };
   peer.on("open", () => {
+    S.svcOpenedAt = Date.now();
     if (S.hostConn && S.hostConn.open) return;  // the broker socket came back; the TV link is still up
     dial();
   });
   peer.on("error", (err) => {
-    if (S.peer !== peer) return;
+    if (S.peer !== peer || peer.whatisLost) return;
     // The fast link can miss while the main link is fine. That is not a dropped phone.
     if (err.type === "peer-unavailable" && S.hostConn && S.hostConn.open) return;
+    if (err.type === "network") return;          // "disconnected" follows, and that one retry is enough
     const wrongCode = err.type === "peer-unavailable" && S.remote && !S.remote.known;
     const why = wrongCode ? `No TV phone is showing the code ${code}. Check the code on the TV.`
       : err.type === "peer-unavailable" ? "The TV phone is not answering." : `Link problem (${err.type}).`;
     // A fresh peer hears "not registered" at once. Reusing one after that often never answers,
-    // so this builds a new peer and tries again (1s, then 2s, 4s, 8s, then every 10s).
+    // so this builds a new peer and tries again (1s, then 2s, 4s, 8s, then 10s, and 30s after 12 tries).
     lost(why);
   });
-  peer.on("disconnected", () => { if (!peer.destroyed && S.peer === peer) setTimeout(() => { if (!peer.destroyed && S.peer === peer) try { peer.reconnect(); } catch (e) { /* fine */ } }, 1500); });
+  peer.on("disconnected", () => {                // the link service is only needed to find the TV phone
+    if (peer.destroyed || S.peer !== peer || peer.whatisLost) return;
+    if (S.svcOpenedAt && Date.now() - S.svcOpenedAt > 30000) S.svcFails = 0;   // it had worked for a while
+    S.svcOpenedAt = 0;
+    if (S.hostConn && S.hostConn.open) return;  // already linked: leave that link up, and do not call the service
+    lost("The link service is not answering.", true);
+  });
 }
 const startHost = (code) => startRemote(code, "host");
 function sendToTV(msg) {
@@ -1810,9 +1870,7 @@ function onPageWake(force) {
 function checkRemoteLink(force) {
   if (!S.remote || (S.role !== "host" && S.role !== "player")) return;
   const peer = S.peer, conn = S.hostConn, now = Date.now();
-  if (peer && !peer.destroyed && peer.disconnected) {
-    try { peer.reconnect(); } catch (e) { /* a dead TV link still rejoins below */ }
-  }
+  // Do not touch the link service here. An open TV link keeps working without it, and a dead one rejoins below.
   const live = !!(conn && conn.open && peer && !peer.destroyed && !peer.whatisLost && !linkBroken(conn));
   if (live && !force && now - (S.lastTV || 0) <= LOST_MS) {
     safeSend(conn, { t: "ping", t0: now, rtt: S.rtt });
@@ -1834,7 +1892,7 @@ function checkTVLink() {
   if (S.role !== "tv" && S.role !== "one") return;
   const peer = S.peer;
   if (!peer || peer.destroyed) { S.peer = null; startPeerTV(); return; }
-  if (peer.disconnected) { try { peer.reconnect(); } catch (e) { /* fine */ } }
+  if (peer.disconnected && !S.retryTimer) { try { peer.reconnect(); } catch (e) { /* the next "disconnected" books the wait */ } }
   let gone = false;
   const now = Date.now();
   for (const c of S.conns.concat(S.fast)) {
@@ -2078,7 +2136,7 @@ function helpCard() {
       h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button. On a TV-phone game, and on a one-phone game once a buzzer has joined, the score row lists each player: green “phone on” when their buzzer phone is connected, red “no phone” when it is not. A phone that drops stays “no phone”. A team with two phones shows “2 phones”. A one-phone game with no buzzers does not show that row." }),
       h("p", { text: "Teams: set Playing as to teams and name the teams (a team photo is fun). Each team member picks the team on their own phone. All of a team's phones are one buzzer: the first of them to buzz counts for the team, and they all show \"Your team is first!\". In the final, any team member can send the team's bet and answer; every phone of the team shows what was sent, and the latest one counts. The setting Buzzer phones per player / team can allow only one phone each, so a team with more phones has no edge." }),
       h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first to press wins: the TV phone waits a quarter of a second for presses still on the way, then beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off)." }),
-      h("p", { text: "A buzzer phone that loses the TV phone (a lock, another app, a Wi-Fi hiccup) joins again by itself, as the same player. Coming back to the phone, or the network returning, tries again at once. If the first try cannot find the TV, it keeps trying (the code may be wrong) and says to check the Wi-Fi and the code. Reconnect tries at once. The top of the TV shows each buzzer's signal (the round trip, for example \"Mike 40 ms\")." }),
+      h("p", { text: "A buzzer phone that loses the TV phone (a lock, another app, a Wi-Fi hiccup) joins again by itself, as the same player. Coming back to the phone, or the network returning, tries again at once. If the first try cannot find the TV, it keeps trying (the code may be wrong) and says to check the Wi-Fi and the code. Reconnect tries at once. If the introduction service itself is not answering, the phone waits longer between tries (2 seconds, then 4, 8, 16, 32 and 60) so the service does not block this network. A phone that is already linked to the TV stays linked without it. The top of the TV shows each buzzer's signal (the round trip, for example \"Mike 40 ms\")." }),
       h("p", { text: "Screens stay on during the game: newer iPhones and iPads are asked to keep the screen on, and older ones play a tiny invisible silent video, which keeps most of them awake. If one still locks, set Settings > Display & Brightness > Auto-Lock to Never for game night." }),
       h("p", { text: "Tap ✓ or ✗ as usual. After a wrong answer the buzzers open again for the players who have not answered. Players without a phone still play: the host taps their name." }),
       h("p", { text: "Final: players with a buzzer type their bet on their phone after seeing the category, and their answer after seeing the clue - both secret. The TV shows only who is in. After Show question, the host sees each answer and bet and taps ✓ or ✗. Everyone should be on the home Wi-Fi. The first press wins, and the TV phone waits briefly so a slower link can still be first." })),
