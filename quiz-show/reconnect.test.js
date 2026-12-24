@@ -505,6 +505,73 @@ test("TV phone recovers signaling on backoff, releases its code on pagehide, and
   assert.equal(held.FakePeer.all.at(-1).id, "turks-quiz-show-" + held.api.S.code);
 });
 
+test("a TV wake does not cancel an unavailable-id hold or a destroyed signaling backoff", async () => {
+  const held = await boot({});
+  held.api.S.role = "tv";
+  held.api.S.code = "ABCD";
+  held.api.startPeerTV();
+  const waiting = held.FakePeer.all.at(-1);
+  waiting.emit("error", { type: "unavailable-id" });
+  assert.equal(held.api.S.peer, null);
+  assert.ok(held.api.S.retryTimer);
+  const duringHold = held.FakePeer.all.length;
+  held.api.onPageWake(false);
+  held.api.onPageWake(true);
+  held.clock.advance(4999);
+  assert.equal(held.FakePeer.all.length, duringHold, "wake must not dial during the code hold");
+  held.window.dispatchEvent(new held.window.Event("pagehide"));
+  assert.equal(held.api.S.retryTimer, null, "leaving the page clears the hold so a restore can dial");
+  const afterHide = held.FakePeer.all.length;
+  held.api.onPageWake(false);
+  assert.equal(held.FakePeer.all.length, afterHide + 1);
+
+  const down = await boot({});
+  down.api.S.role = "tv";
+  down.api.S.code = "DOWN";
+  down.api.startPeerTV();
+  const peer = down.FakePeer.all.at(-1);
+  peer.emit("error", { type: "server-error" });   // pre-open: backoff arms, then PeerJS destroy()
+  peer.destroy();
+  assert.equal(peer.destroyed, true);
+  assert.ok(down.api.S.retryTimer);
+  const made = down.FakePeer.all.length;
+  down.api.onPageWake(false);
+  down.clock.advance(1999);
+  assert.equal(down.FakePeer.all.length, made, "wake must not replace a destroyed socket before the backoff");
+  assert.equal(peer.reconnects, 0);
+  down.clock.advance(1);
+  assert.equal(down.FakePeer.all.length, made + 1);
+});
+
+test("remote signaling errors wait 2s and leave an open TV link up", async () => {
+  const up = await boot({});
+  up.api.startRemote("ABCD", "host");
+  const live = linkUp(up);
+  const made = up.FakePeer.all.length;
+  live.peer.emit("error", { type: "server-error" });
+  live.peer.emit("error", { type: "socket-error" });
+  up.clock.advance(3000);
+  assert.equal(live.peer.destroyed, false);
+  assert.equal(live.conn.open, true);
+  assert.equal(up.FakePeer.all.length, made);
+
+  const env = await boot({});
+  env.api.startRemote("ABCD", "host");
+  const peer = env.FakePeer.all.at(-1);
+  peer.open = true;
+  peer.emit("open");
+  const n = env.FakePeer.all.length;
+  peer.emit("error", { type: "socket-closed" });
+  assert.equal(env.api.S.svcWait, true);
+  env.clock.advance(1000);
+  assert.equal(env.FakePeer.all.length, n, "not the 1s TV-find retry");
+  env.clock.advance(999);
+  assert.equal(env.FakePeer.all.length, n);
+  env.clock.advance(1);
+  assert.equal(env.FakePeer.all.length, n + 1);
+  assert.ok(env.FakePeer.times.at(-1) - env.FakePeer.times.at(-2) >= 2000);
+});
+
 test("Reconnect stays on this screen, keeps the 12s handshake, and closes a half-open dial", async () => {
   const env = await boot({});
   env.api.startRemote("ABCD", "host");

@@ -1850,11 +1850,19 @@ function startRemote(code, role, again) {
   peer.on("error", (err) => {
     if (S.peer !== peer || peer.whatisLost) return;
     // The fast link can miss while the main link is fine. That is not a dropped phone.
-    if (err.type === "peer-unavailable" && S.hostConn && S.hostConn.open) return;
-    if (err.type === "network") return;          // "disconnected" follows, and that one retry is enough
-    const wrongCode = err.type === "peer-unavailable" && S.remote && !S.remote.known;
+    const type = err && err.type;
+    if (type === "peer-unavailable" && S.hostConn && S.hostConn.open) return;
+    if (type === "network") return;              // "disconnected" follows, and that one retry is enough
+    // The introduction socket failed. An open TV link does not need it. Otherwise this is the
+    // 2–60s signaling backoff, not the faster schedule used when the TV phone itself is missing.
+    if (type === "server-error" || type === "socket-closed" || type === "socket-error") {
+      if (S.hostConn && S.hostConn.open) return;
+      lost(`Link problem (${type}).`, true);
+      return;
+    }
+    const wrongCode = type === "peer-unavailable" && S.remote && !S.remote.known;
     const why = wrongCode ? `No TV phone is showing the code ${code}. Check the code on the TV.`
-      : err.type === "peer-unavailable" ? "The TV phone is not answering." : `Link problem (${err.type}).`;
+      : type === "peer-unavailable" ? "The TV phone is not answering." : `Link problem (${type}).`;
     // A fresh peer hears "not registered" at once. Reusing one after that often never answers,
     // so this builds a new peer and tries again (1s, then 2s, 4s, 8s, then 10s, and 30s after 12 tries).
     lost(why);
@@ -2006,7 +2014,13 @@ function checkRemoteLink(force, fromBg, away) {
 function checkTVLink() {
   if (S.role !== "tv" && S.role !== "one") return;
   const peer = S.peer;
-  if (!peer || peer.destroyed) { S.peer = null; startPeerTV(); return; }
+  // No peer, or PeerJS already destroyed it after arming a backoff (unavailable-id, or a
+  // pre-open socket error). A wake must not cancel that timer or reconnect() a destroyed peer.
+  // pagehide clears the timer, so a restored page still dials immediately.
+  if (!peer || peer.destroyed) {
+    if (!S.retryTimer) { S.peer = null; startPeerTV(); }
+    return;
+  }
   // A dropped introduction socket uses the 2–60s backoff. Never reconnect() in a tight loop on wake.
   if (peer.disconnected && S.tvServiceDown) S.tvServiceDown();
   let gone = false;
