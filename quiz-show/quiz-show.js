@@ -19,14 +19,23 @@ const PEER_PREFIX = "turks-quiz-show-";
 const STORE = "turks-quiz-show:";   // localStorage prefix, separate from the other Turk's Puzzles games
 // Linked phones ping the TV phone every PING_MS. The TV phone drops a phone it has not heard from for DEAD_MS.
 // A phone that has not heard back for LOST_MS rejoins by itself. A buzz waits BUZZ_WAIT, so the first PRESS wins.
+// Coming back to the phone pings a link that is still open before it dials again. A reload of a host or buzzer
+// phone rejoins the same game for SESSION_MS, until Leave.
 // A try that cannot find the TV (including the first one) waits 1s, 2s, 4s, 8s, then 10s, and after 12 tries
 // waits 30s. It keeps going until this phone leaves the game or joins a different code.
 // The introduction service (PeerJS) is only needed to find the TV. A phone already linked to the TV stays
 // linked if that service drops. A phone that still needs it waits 2s, 4s, 8s, 16s, 32s, then 60s, and starts
 // that wait over only after the service has stayed up for more than 30s. Asking faster gets this network blocked.
 const PING_MS = 2000, DEAD_MS = 10000, LOST_MS = 7000, BUZZ_WAIT = 250;
+const PROBE_MS = 1500, WAKE_SETTLE_MS = 400, BG_RESET_MS = 2000, RETRY_RESET_GAP = 12000;
+const SESSION_MS = 3 * 60 * 60 * 1000;
+const SESSION_KEY = "turks-quiz-show:session";
+// Hold a 4-letter code that is still taken for 65s (the 30s step is the long wait). Then mint a new code.
+const CODE_HOLD_MS = [5000, 5000, 5000, 10000, 10000, 30000];
+const TV_RECOVERABLE = { "socket-closed": 1, "socket-error": 1, "server-error": 1, "disconnected": 1 };
 const LINK_HINT = "Check that this phone is on the same Wi-Fi as the TV, and that the code matches.";
-let wakeWatch = 0;
+let wakeWatch = 0, wokeAt = 0, wokeForce = false, hiddenAt = 0;
+let probeUntil = 0, retryResetAt = 0, settling = false, settleTimer = 0;
 const MAX_PLAYERS = 5;
 const COLORS = ["#ff8a5c", "#4fc3f7", "#b388ff", "#9ccc65", "#f48fb1"];
 const HEADS = { comment: "Comment", round: "Round", category: "Category", points: "Points", question: "Question",
@@ -123,7 +132,7 @@ const S = {
   urls: {},                                   // media name -> object URL
   shownKey: null, audio: null, wake: null, beeped: null,
   peer: null, conns: [], fast: [], code: LS.get("turks-quiz-show:code", null), tvStatus: "",
-  remote: null, retry: 0, retryTimer: null, svcFails: 0, svcOpenedAt: 0, lastTV: 0, rtt: null, rtts: [], fastConn: null, buzzPending: null,
+  remote: null, retry: 0, retryTimer: null, svcFails: 0, svcOpenedAt: 0, svcWait: false, lastTV: 0, rtt: null, rtts: [], fastConn: null, buzzPending: null,
   linkHint: "", dialAt: 0, sawBuzzer: false,
   cands: [], candTimer: null,                 // TV phone: buzzes from the last BUZZ_WAIT (the earliest press wins)
   hostConn: null, hostStatus: "", hostPlayers: null, clockOffset: 0,
@@ -137,6 +146,23 @@ const S = {
 if (!Array.isArray(S.players)) S.players = [];
 // this phone's own id, so the TV phone knows a phone that rejoins and drops its old link
 const CID = LS.get("turks-quiz-show:cid", null) || (() => { const id = Math.random().toString(36).slice(2, 12); LS.set("turks-quiz-show:cid", id); return id; })();
+function rememberSession(code, role) {
+  if ((role !== "host" && role !== "player") || !/^[A-Z]{4}$/.test(code)) return;
+  LS.set(SESSION_KEY, { code, role, ts: Date.now() });
+}
+function forgetSession() { LS.del(SESSION_KEY); }
+function savedSession() {
+  const s = LS.get(SESSION_KEY, null);
+  if (!s || typeof s !== "object") return null;
+  const code = String(s.code || "").trim().toUpperCase();
+  if ((s.role !== "host" && s.role !== "player") || !/^[A-Z]{4}$/.test(code)) { forgetSession(); return null; }
+  if (!Number.isFinite(s.ts) || Date.now() - s.ts > SESSION_MS) { forgetSession(); return null; }
+  return { code, role: s.role, ts: s.ts };
+}
+function noteHidden() {
+  if (!hiddenAt) hiddenAt = Date.now();
+  if ((S.role === "host" || S.role === "player") && S.remote) rememberSession(S.remote.code, S.remote.role);
+}
 while (S.players.length < MAX_PLAYERS) S.players.push({ name: `Player ${S.players.length + 1}`, photo: null, thumb: null });
 
 const savePlay = () => LS.set("turks-quiz-show:play", S.play);
@@ -659,10 +685,13 @@ function startAwakeVideo() {
 }
 function stopAwakeVideo() { const v = $("#awake"); if (v && !v.paused) v.pause(); }
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") onPageWake(false);   // unlock, or back from another app
+  if (document.visibilityState === "hidden") noteHidden();
+  else onPageWake(false);   // unlock, or back from another app
 });
 window.addEventListener("pageshow", (e) => onPageWake(!!e.persisted));   // includes a page restored from bfcache
+window.addEventListener("pagehide", () => { noteHidden(); releaseTvPeer(); });
 window.addEventListener("online", () => onPageWake(false));
+window.addEventListener("focus", () => onPageWake(false));
 
 function setMedia(name, key) {           // the photo or video of the clue on the TV screen (synchronous: urls preloaded)
   if (key === S.shownKey) return;
@@ -1326,7 +1355,7 @@ function renderHost() {
   const kids = [h("div", { class: "hhead" }, h("b", { class: "htitle", text: "Turk's Quiz Show · host" }),
     h("div", { class: "status" }, S.hostStatus, h("span", { class: "sig", text: sigLine() }),
       S.hostConn && S.hostConn.open ? null : h("button", { class: "btn small", style: "margin-left:8px",
-        onclick: () => startHost(LS.get("turks-quiz-show:hostcode", "")) }, "Reconnect")),
+        onclick: () => manualReconnect() }, "Reconnect")),
     h("button", { class: "btn small hmenu", onclick: openMenu }, "☰ Menu"),
     linkHintNode())];
   const p = S.play;
@@ -1409,7 +1438,7 @@ function renderPlayer() {
     h("button", { class: "btn small", onclick: () => leaveGame(false) }, "Leave"))];
   kids.push(h("div", { class: "status" }, S.hostStatus, h("span", { class: "sig", text: sigLine() }),
     S.hostConn && S.hostConn.open ? null : h("button", { class: "btn small", style: "margin-left:8px",
-      onclick: () => startRemote(LS.get("turks-quiz-show:hostcode", ""), "player") }, "Reconnect")));
+      onclick: () => manualReconnect() }, "Reconnect")));
   const hint = linkHintNode();
   if (hint) kids.push(hint);
   if (!p || !S.game) { kids.push(h("p", { class: "muted", text: "Waiting for the TV phone ..." })); el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles")); return; }
@@ -1623,7 +1652,8 @@ function startPeerTV() {
     // The link service is gone. Phones already linked stay linked (this only reconnects the introduction
     // socket). Try again after 2, 4, 8, 16, 32, then 60 s: asking every 1.5 s gets the address blocked.
     const serviceDown = () => {
-      if (peer.destroyed || S.peer !== peer || S.retryTimer) return;
+      if (S.peer !== peer || S.retryTimer) return;
+      if (S.role !== "tv" && S.role !== "one") return;
       if (openedAt && Date.now() - openedAt > 30000) fails = 0;   // it had worked for a while
       openedAt = 0;
       const wait = linkWait(fails++);
@@ -1631,26 +1661,35 @@ function startPeerTV() {
       renderCode();
       S.retryTimer = setTimeout(() => {
         S.retryTimer = null;
-        if (S.peer !== peer || peer.destroyed || (S.role !== "tv" && S.role !== "one")) return;
+        if (S.peer !== peer || (S.role !== "tv" && S.role !== "one")) return;
+        if (peer.destroyed) { S.peer = null; open(); return; }   // the wait already elapsed; build a new socket
         S.tvStatus = "connecting ..."; renderCode();
         try { peer.reconnect(); }
-        catch (e) { if (peer.disconnected) serviceDown(); }
+        catch (e) { serviceDown(); }
       }, wait);
     };
+    S.tvServiceDown = serviceDown;
     peer.on("disconnected", serviceDown);
     peer.on("error", (err) => {
       if (S.peer !== peer) return;
-      if (err.type === "unavailable-id") {             // the code is still held from before a reload: wait, then retry
+      const type = err && err.type;
+      if (type === "unavailable-id") {                 // the code is still held from before a reload: wait, then retry
         S.peer = null;                                 // before destroy, so its "disconnected" does not also retry
         try { peer.destroy(); } catch (e) { /* fine */ }
-        if (++tries < 6) {
-          const wait = tries < 12 ? 5000 : 30000;      // 5s, and 30s if a code is held past 12 tries
+        // CODE_HOLD_MS sums to 65s. The old `tries < 12` wait lived inside `++tries < 6`, so the 30s step never ran.
+        const wait = CODE_HOLD_MS[tries];
+        tries += 1;
+        if (wait != null) {
           S.tvStatus = `code still in use, next try in ${Math.round(wait / 1000)} s`; renderCode();
           clearTimeout(S.retryTimer);
           S.retryTimer = setTimeout(() => { S.retryTimer = null; open(); }, wait);
         } else { S.code = newCode(); LS.set("turks-quiz-show:code", S.code); tries = 0; open(); }
-      } else if (err.type !== "peer-unavailable" && err.type !== "network") {
-        S.tvStatus = `link problem (${err.type})`; renderCode();   // "network" is followed by "disconnected"
+      } else if (type === "peer-unavailable" || type === "network") {
+        // "network" is followed by "disconnected", which books the one backoff.
+      } else if (TV_RECOVERABLE[type]) {
+        serviceDown();                                 // socket-closed, server-error, ... on the 2–60s clock
+      } else {
+        S.tvStatus = `link problem (${type})`; renderCode();
       }
     });
   };
@@ -1658,12 +1697,22 @@ function startPeerTV() {
 }
 function stopPeer() {
   const peer = S.peer;
-  S.peer = null; S.remote = null; S.lostNow = null;   // handlers on the way down must not schedule another try
+  S.peer = null; S.remote = null; S.lostNow = null; S.tvServiceDown = null;   // handlers on the way down must not schedule another try
   if (peer) { try { peer.destroy(); } catch (e) { /* fine */ } }
   clearTimeout(S.retryTimer);
   clearTimeout(wakeWatch);
+  clearTimeout(settleTimer);
+  settling = false; probeUntil = 0; settleTimer = 0;
   S.conns = []; S.fast = []; S.hostConn = null; S.fastConn = null; S.retryTimer = null;
   S.rtt = null; S.rtts = []; S.buzzPending = null; S.linkHint = ""; S.dialAt = 0; S.svcOpenedAt = 0;
+}
+function releaseTvPeer() {                 // pagehide: drop the TV id so a reload can claim the same 4 letters
+  if (S.role !== "tv" && S.role !== "one") return;
+  const peer = S.peer;
+  S.peer = null; S.tvServiceDown = null;
+  S.conns = []; S.fast = [];
+  clearTimeout(S.retryTimer); S.retryTimer = null;
+  if (peer) { try { peer.destroy(); } catch (e) { /* the code can be claimed again */ } }
 }
 function safeSend(conn, msg) { try { if (conn && conn.open) { conn.send(msg); return true; } } catch (e) { /* closed */ } return false; }
 function dropConn(c) {                     // TV phone: a link that is gone (or replaced by the same phone's new one)
@@ -1699,6 +1748,7 @@ function startRemote(code, role, again) {
   code = String(code || "").trim().toUpperCase();
   if (!/^[A-Z]{4}$/.test(code)) { toast("The code is the 4 letters shown at the top of the TV."); return; }
   LS.set("turks-quiz-show:hostcode", code);
+  rememberSession(code, role);
   const retry = again ? S.retry : 0, known = again && S.remote ? S.remote.known : false;
   const hint = again ? S.linkHint : "";
   const svcFails = again ? S.svcFails : 0;       // a new join starts the service wait over; a retry does not
@@ -1709,7 +1759,7 @@ function startRemote(code, role, again) {
     view("host");
   }
   stopPeer();
-  S.remote = { code, role, known }; S.retry = retry; S.svcFails = svcFails; S.lastTV = Date.now(); S.linkHint = hint;
+  S.remote = { code, role, known }; S.retry = retry; S.svcFails = svcFails; S.svcWait = false; S.lastTV = Date.now(); S.linkHint = hint;
   const what = role === "player" ? "buzzer" : "host";
   if (typeof Peer === "undefined") {
     S.linkHint = LINK_HINT;
@@ -1732,6 +1782,7 @@ function startRemote(code, role, again) {
     peer.whatisLost = true;                      // its other link closes too: one retry only
     try { peer.destroy(); } catch (e) { /* fine */ }
     S.hostConn = null; S.fastConn = null; S.rtt = null;
+    S.svcWait = !!service;                    // a signaling backoff must not be shortened on wake
     // Finding the TV: 1s, 2s, 4s, 8s, then 10s, and 30s after 12 tries.
     // The link service itself: 2s, 4s, 8s, 16s, 32s, then 60s (it blocks an address that asks too often).
     const wait = service ? linkWait(S.svcFails++) : (S.retry < 12 ? Math.min(10000, 1000 * 2 ** Math.min(S.retry, 4)) : 30000);
@@ -1746,7 +1797,9 @@ function startRemote(code, role, again) {
   S.lostNow = lost;
   const dial = () => {                          // ask the broker for the TV phone (again, on the same peer, when it was not there yet)
     if (S.peer !== peer || peer.destroyed || peer.whatisLost || !peer.open) return;
-    const mine = ++gen;
+    const mine = ++gen;                         // before close, so the old "close" does not book another try
+    const prev = S.hostConn;
+    if (prev) { try { prev.close(); } catch (e) { /* a half-open dial must not linger */ } }
     S.dialAt = Date.now();
     S.hostStatus = S.remote && S.remote.known ? `Reconnecting to the TV phone (${code}) ...` : `Connecting to the TV phone (${code}) ...`;
     S.playerKey = null; renderAll();
@@ -1797,11 +1850,19 @@ function startRemote(code, role, again) {
   peer.on("error", (err) => {
     if (S.peer !== peer || peer.whatisLost) return;
     // The fast link can miss while the main link is fine. That is not a dropped phone.
-    if (err.type === "peer-unavailable" && S.hostConn && S.hostConn.open) return;
-    if (err.type === "network") return;          // "disconnected" follows, and that one retry is enough
-    const wrongCode = err.type === "peer-unavailable" && S.remote && !S.remote.known;
+    const type = err && err.type;
+    if (type === "peer-unavailable" && S.hostConn && S.hostConn.open) return;
+    if (type === "network") return;              // "disconnected" follows, and that one retry is enough
+    // The introduction socket failed. An open TV link does not need it. Otherwise this is the
+    // 2–60s signaling backoff, not the faster schedule used when the TV phone itself is missing.
+    if (type === "server-error" || type === "socket-closed" || type === "socket-error") {
+      if (S.hostConn && S.hostConn.open) return;
+      lost(`Link problem (${type}).`, true);
+      return;
+    }
+    const wrongCode = type === "peer-unavailable" && S.remote && !S.remote.known;
     const why = wrongCode ? `No TV phone is showing the code ${code}. Check the code on the TV.`
-      : err.type === "peer-unavailable" ? "The TV phone is not answering." : `Link problem (${err.type}).`;
+      : type === "peer-unavailable" ? "The TV phone is not answering." : `Link problem (${type}).`;
     // A fresh peer hears "not registered" at once. Reusing one after that often never answers,
     // so this builds a new peer and tries again (1s, then 2s, 4s, 8s, then 10s, and 30s after 12 tries).
     lost(why);
@@ -1815,6 +1876,13 @@ function startRemote(code, role, again) {
   });
 }
 const startHost = (code) => startRemote(code, "host");
+function manualReconnect() {                  // keep this screen, and the 12s handshake of a game we already reached
+  if (S.role !== "host" && S.role !== "player") return;
+  const code = (S.remote && S.remote.code) || String(LS.get("turks-quiz-show:hostcode", "") || "");
+  const role = (S.remote && S.remote.role) || S.role;
+  S.retry = 0;
+  startRemote(code, role, true);
+}
 function sendToTV(msg) {
   if (safeSend(S.hostConn, msg)) return true;
   toast("Not connected to the TV phone.");
@@ -1857,42 +1925,104 @@ function linkNegotiating(conn) {    // the TV answered and the phones are still 
   const ice = conn.peerConnection.iceConnectionState;
   return ice === "checking" || ice === "connected" || ice === "completed";
 }
-/* Back from a lock, another app, or a restored page: look at the link now, and rejoin at once if it is gone. */
-let wokeAt = 0;
+/* Back from a lock, another app, or a restored page. Ping a link that is still open. Dial the
+   introduction service only when that link is gone, and never on top of a signaling backoff. */
 function onPageWake(force) {
   if (S.role) keepAwake();
   const now = Date.now();
-  if (now - wokeAt < 500) return;
+  // A force=true pageshow (page restored) must not be swallowed by the visibilitychange that just ran.
+  if (now - wokeAt < 500 && !(force && !wokeForce)) return;
   wokeAt = now;
-  if (S.role === "host" || S.role === "player") checkRemoteLink(!!force);
+  wokeForce = !!force;
+  const fromBg = hiddenAt > 0;
+  const away = fromBg ? now - hiddenAt : 0;
+  hiddenAt = 0;
+  if (S.role === "host" || S.role === "player") checkRemoteLink(!!force, fromBg, away);
   else if (S.role === "tv" || S.role === "one") checkTVLink();
 }
-function checkRemoteLink(force) {
+function wifiThen(fn, minWait) {
+  const begun = Date.now();
+  const step = () => {
+    if (!settling) return;
+    if (navigator.onLine === false && Date.now() - begun < 8000) {
+      settleTimer = setTimeout(step, 150);
+      return;
+    }
+    const wait = Math.max(minWait || 0, WAKE_SETTLE_MS - (Date.now() - begun));
+    settleTimer = setTimeout(() => {
+      if (!settling) return;
+      settling = false;
+      fn();
+    }, wait);
+  };
+  clearTimeout(settleTimer);
+  settling = true;
+  step();
+}
+function rejoinAfterWake(fromBg) {
+  if (settling) return;                        // this return is already waiting for Wi-Fi
+  const go = () => {
+    if (!S.remote || (S.role !== "host" && S.role !== "player")) return;
+    startRemote(S.remote.code, S.remote.role, true);
+  };
+  if (!fromBg) { go(); return; }
+  wifiThen(go, 0);                             // mobile Wi-Fi needs a moment, or for navigator.onLine
+}
+function pullRetryForward() {
+  clearTimeout(S.retryTimer);
+  wifiThen(() => {
+    if (S.svcWait || !S.remote || (S.role !== "host" && S.role !== "player")) return;
+    startRemote(S.remote.code, S.remote.role, true);
+  }, 1000);
+  S.retryTimer = settleTimer;                  // a second wake must not dial over this one try
+}
+function checkRemoteLink(force, fromBg, away) {
   if (!S.remote || (S.role !== "host" && S.role !== "player")) return;
   const peer = S.peer, conn = S.hostConn, now = Date.now();
-  // Do not touch the link service here. An open TV link keeps working without it, and a dead one rejoins below.
-  const live = !!(conn && conn.open && peer && !peer.destroyed && !peer.whatisLost && !linkBroken(conn));
-  if (live && !force && now - (S.lastTV || 0) <= LOST_MS) {
-    safeSend(conn, { t: "ping", t0: now, rtt: S.rtt });
-    const mark = S.lastTV;                     // no pong soon: the open link is only pretending
+  // A real unlock (hidden for a couple of seconds) may try the TV quickly again. At most once
+  // every RETRY_RESET_GAP, and never by clearing a PeerJS signaling backoff (that gets us blocked).
+  const reset = !!fromBg && away >= BG_RESET_MS && now - retryResetAt >= RETRY_RESET_GAP;
+  if (reset) { retryResetAt = now; S.retry = 0; }
+  // An open WebRTC link is pinged directly. Do not call peer.reconnect(): the introduction
+  // service is not needed, and asking it on every unlock gets this network blocked.
+  if (conn && conn.open && !linkBroken(conn)) {
+    const sent = safeSend(conn, { t: "ping", t0: now, rtt: S.rtt });
+    if (!sent) { rejoinAfterWake(!!fromBg); return; }
+    probeUntil = now + PROBE_MS;
+    const mark = S.lastTV;                     // no pong during the grace window: the open link was only pretending
     clearTimeout(wakeWatch);
     wakeWatch = setTimeout(() => {
+      probeUntil = 0;
       if (!S.remote || S.lastTV !== mark) return;
       if (S.role !== "host" && S.role !== "player") return;
-      startRemote(S.remote.code, S.remote.role, true);
-    }, 2500);
+      rejoinAfterWake(!!fromBg);
+    }, PROBE_MS);
     return;
   }
-  const young = !force && peer && !peer.destroyed && !peer.whatisLost && !live
+  if (reset && S.retryTimer && !S.svcWait) { pullRetryForward(); return; }
+  if (S.retryTimer) return;                    // a wait is already booked, including a 2–60s signaling backoff
+  // A handshake that started before this phone was hidden is stale: the sleep may have frozen it.
+  // One that started while hidden (the backoff's own retry) is still young and must be left to finish,
+  // or coming back would dial PeerJS again on top of that retry.
+  const hiddenSince = fromBg ? now - away : 0;
+  const interrupted = fromBg && (S.dialAt || 0) <= hiddenSince;
+  const young = !force && !interrupted && peer && !peer.destroyed && !peer.whatisLost
       && !linkBroken(conn) && now - (S.dialAt || 0) < 8000;
   if (young) return;                           // a handshake that just started can finish
-  startRemote(S.remote.code, S.remote.role, true);
+  rejoinAfterWake(!!fromBg);
 }
 function checkTVLink() {
   if (S.role !== "tv" && S.role !== "one") return;
   const peer = S.peer;
-  if (!peer || peer.destroyed) { S.peer = null; startPeerTV(); return; }
-  if (peer.disconnected && !S.retryTimer) { try { peer.reconnect(); } catch (e) { /* the next "disconnected" books the wait */ } }
+  // No peer, or PeerJS already destroyed it after arming a backoff (unavailable-id, or a
+  // pre-open socket error). A wake must not cancel that timer or reconnect() a destroyed peer.
+  // pagehide clears the timer, so a restored page still dials immediately.
+  if (!peer || peer.destroyed) {
+    if (!S.retryTimer) { S.peer = null; startPeerTV(); }
+    return;
+  }
+  // A dropped introduction socket uses the 2–60s backoff. Never reconnect() in a tight loop on wake.
+  if (peer.disconnected && S.tvServiceDown) S.tvServiceDown();
   let gone = false;
   const now = Date.now();
   for (const c of S.conns.concat(S.fast)) {
@@ -1909,10 +2039,14 @@ setInterval(() => {
       if (linkBroken(c) || ((c.pinging || c.whatisFast) && now - (c.lastSeen || now) > DEAD_MS)) { dropConn(c); gone = true; }
     if (gone) { renderAll(); broadcast(); } else renderCode();
   } else if ((S.role === "host" || S.role === "player") && S.remote) {
+    // The signaling backoff cools off once the peer has stayed up, even if "disconnected" never fired.
+    if (!S.svcWait && S.peer && S.peer.open && !S.peer.disconnected && S.svcOpenedAt && now - S.svcOpenedAt > 30000)
+      S.svcFails = 0;
     if (S.hostConn && S.hostConn.open) {
       safeSend(S.hostConn, { t: "ping", t0: now, rtt: S.rtt });
-      if ((now - S.lastTV > LOST_MS || linkBroken(S.hostConn)) && S.lostNow)
-        S.lostNow(linkBroken(S.hostConn) ? "Lost the TV phone." : "No answer from the TV phone.");
+      if (linkBroken(S.hostConn) && S.lostNow) S.lostNow("Lost the TV phone.");
+      else if (!(probeUntil && now < probeUntil) && now - S.lastTV > LOST_MS && S.lostNow)
+        S.lostNow("No answer from the TV phone.");   // held during a wake probe so the heartbeat cannot win the race
     } else if (!S.retryTimer && S.lostNow && S.dialAt && S.peer && !S.peer.destroyed && !S.peer.whatisLost) {
       // A missing TV usually answers at once. If that answer never comes, don't sit on "Connecting".
       const slow = S.remote.known || linkNegotiating(S.hostConn);
@@ -1948,6 +2082,7 @@ function startGame(role, fresh) {
 }
 function leaveGame(finished) {          // finished: the game is over, so it is not offered as "Continue"
   clearBuzzRace();                               // don't award a buzz after this phone has left the game
+  forgetSession();                               // an explicit leave must not auto-rejoin on the next load
   if (finished && S.role !== "host") LS.del("turks-quiz-show:play");
   stopPeer();
   try { if (S.wake) S.wake.release(); } catch (e) { /* fine */ }
@@ -2136,7 +2271,7 @@ function helpCard() {
       h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button. On a TV-phone game, and on a one-phone game once a buzzer has joined, the score row lists each player: green “phone on” when their buzzer phone is connected, red “no phone” when it is not. A phone that drops stays “no phone”. A team with two phones shows “2 phones”. A one-phone game with no buzzers does not show that row." }),
       h("p", { text: "Teams: set Playing as to teams and name the teams (a team photo is fun). Each team member picks the team on their own phone. All of a team's phones are one buzzer: the first of them to buzz counts for the team, and they all show \"Your team is first!\". In the final, any team member can send the team's bet and answer; every phone of the team shows what was sent, and the latest one counts. The setting Buzzer phones per player / team can allow only one phone each, so a team with more phones has no edge." }),
       h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first to press wins: the TV phone waits a quarter of a second for presses still on the way, then beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off)." }),
-      h("p", { text: "A buzzer phone that loses the TV phone (a lock, another app, a Wi-Fi hiccup) joins again by itself, as the same player. Coming back to the phone, or the network returning, tries again at once. If the first try cannot find the TV, it keeps trying (the code may be wrong) and says to check the Wi-Fi and the code. Reconnect tries at once. If the introduction service itself is not answering, the phone waits longer between tries (2 seconds, then 4, 8, 16, 32 and 60) so the service does not block this network. A phone that is already linked to the TV stays linked without it. The top of the TV shows each buzzer's signal (the round trip, for example \"Mike 40 ms\")." }),
+      h("p", { text: "A buzzer phone that loses the TV phone (a lock, another app, a Wi-Fi hiccup) joins again by itself, as the same player. Coming back to the phone pings the link it already has, and only joins again if that link is dead. Reloading the page joins the same game again until you tap Leave. If the first try cannot find the TV, it keeps trying (the code may be wrong) and says to check the Wi-Fi and the code. Reconnect tries at once without leaving this screen. If the introduction service itself is not answering, the phone waits longer between tries (2 seconds, then 4, 8, 16, 32 and 60) so the service does not block this network. A phone that is already linked to the TV stays linked without it. The top of the TV shows each buzzer's signal (the round trip, for example \"Mike 40 ms\")." }),
       h("p", { text: "Screens stay on during the game: newer iPhones and iPads are asked to keep the screen on, and older ones play a tiny invisible silent video, which keeps most of them awake. If one still locks, set Settings > Display & Brightness > Auto-Lock to Never for game night." }),
       h("p", { text: "Tap ✓ or ✗ as usual. After a wrong answer the buzzers open again for the players who have not answered. Players without a phone still play: the host taps their name." }),
       h("p", { text: "Final: players with a buzzer type their bet on their phone after seeing the category, and their answer after seeing the clue - both secret. The TV shows only who is in. After Show question, the host sees each answer and bet and taps ✓ or ✗. Everyone should be on the home Wi-Fi. The first press wins, and the TV phone waits briefly so a slower link can still be first." })),
@@ -2206,4 +2341,9 @@ if (S.play && !S.game) S.play = null;
 view("setup");
 renderSetup();
 loadCatalog();
-if (window.__WHATIS_TEST__) window.__WHATIS_TEST__({ S, parseSheet, chooseBonus, apply, startGame, renderShow, controlItems, buildIndex, gameInProgress, goHome });
+const held = savedSession();                     // a reloaded host or buzzer phone returns to its game
+if (held) startRemote(held.code, held.role);
+if (window.__WHATIS_TEST__) window.__WHATIS_TEST__({
+  S, parseSheet, chooseBonus, apply, startGame, renderShow, controlItems, buildIndex, gameInProgress, goHome,
+  startRemote, startHost, startPeerTV, leaveGame, onPageWake, manualReconnect, safeSend, linkBroken, LS, CID,
+});
