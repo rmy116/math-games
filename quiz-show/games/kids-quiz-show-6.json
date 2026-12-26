@@ -1,0 +1,685 @@
+{
+  "title": "Kids Quiz Show 6",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Light & Color",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Light & Color",
+                "question": "What is a shadow?",
+                "answer": "This dark shape appears on the ground when something blocks the light.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Light & Color",
+                "question": "What is a mirror?",
+                "answer": "This shiny surface bounces light back so you can see yourself.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Light & Color",
+                "question": "What is a prism?",
+                "answer": "This clear triangle of glass can split white light into a rainbow of colors.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Light & Color",
+                "question": "What is reflection?",
+                "answer": "When light bounces off a mirror or a still pond, that bounce is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Light & Color",
+                "question": "What is ultraviolet light? (accept UV light or ultraviolet)",
+                "answer": "This kind of sunlight is invisible, and too much of it can give you a sunburn.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Play Sports",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Play Sports",
+                "question": "What is swimming?",
+                "answer": "In this sport, you move through the water using your arms and legs.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Play Sports",
+                "question": "What is tennis?",
+                "answer": "In this sport, players hit a ball back and forth over a net with rackets.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Play Sports",
+                "question": "What is gymnastics?",
+                "answer": "In this sport, athletes flip, balance on a beam, and swing on bars.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Play Sports",
+                "question": "What is a marathon?",
+                "answer": "This running race is 26.2 miles long.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Play Sports",
+                "question": "What is archery?",
+                "answer": "In this sport, you shoot arrows at a target.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Find Your Way",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Find Your Way",
+                "question": "What is a map?",
+                "answer": "This drawing shows places from above, such as streets, rivers, or countries.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Find Your Way",
+                "question": "What is an island?",
+                "answer": "This is land with water all the way around it.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Find Your Way",
+                "question": "What is a globe?",
+                "answer": "This round model of Earth shows the continents and the oceans.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Find Your Way",
+                "question": "What is a map key? (accept a legend or a key)",
+                "answer": "This box on a map explains what the symbols mean.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Find Your Way",
+                "question": "What is latitude? (accept lines of latitude)",
+                "answer": "These imaginary lines run east and west around Earth and measure how far a place is from the equator.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Garden Science",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Garden Science",
+                "question": "What is a tomato?",
+                "answer": "This red garden food grows on a vine, and botanists call it a fruit.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Garden Science",
+                "question": "What is soil? (accept dirt)",
+                "answer": "Plants grow in this dark mix of tiny bits of rock and old leaves.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Garden Science",
+                "question": "What is an earthworm? (accept a worm)",
+                "answer": "This garden animal has no legs, and its tunnels help air and water reach plant roots.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Garden Science",
+                "question": "What is pollination?",
+                "answer": "When pollen moves from one flower to another, often on a bee, so the plant can make seeds, that job is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Garden Science",
+                "question": "What is photosynthesis?",
+                "answer": "Plants use sunlight, water, and air to make their own food. That process is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Push & Pull",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Push & Pull",
+                "question": "What is gravity?",
+                "answer": "This pull keeps your feet on the ground and makes a dropped ball fall.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Push & Pull",
+                "question": "What is a magnet?",
+                "answer": "This object can pull on things made of iron, and it has a north pole and a south pole.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Push & Pull",
+                "question": "What is friction?",
+                "answer": "This force makes it harder to slide your shoe across a rough sidewalk.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Push & Pull",
+                "question": "What is electricity?",
+                "answer": "This kind of energy can flow through a wire and light a lamp.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Push & Pull",
+                "question": "What is an echo?",
+                "answer": "When a sound bounces off a wall or a cliff and you hear it again, that repeat is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Toon Team",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Toon Team",
+                "question": "Who is Scooby-Doo? (accept Scooby)",
+                "answer": "This talking Great Dane helps solve mysteries and loves a snack after a scare.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Toon Team",
+                "question": "Who is Dora? (accept Dora the Explorer)",
+                "answer": "This cartoon explorer carries a backpack, and her monkey friend is named Boots.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Toon Team",
+                "question": "Who is Garfield?",
+                "answer": "This orange comic-strip cat loves lasagna and dislikes Mondays.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Toon Team",
+                "question": "Who are the Powerpuff Girls?",
+                "answer": "Blossom, Bubbles, and Buttercup are the three kindergarten superheroes on this team.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Toon Team",
+                "question": "Who is Snoopy?",
+                "answer": "This beagle sleeps on top of his doghouse and imagines he is a pilot chasing the Red Baron.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Ocean Science",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Ocean Science",
+                "question": "What is a coral reef? (accept coral)",
+                "answer": "Tiny animals build this colorful underwater neighborhood, and many fish live there.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Ocean Science",
+                "question": "What is a tide pool?",
+                "answer": "When the tide goes out, seawater left among the rocks can form this little pool.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Ocean Science",
+                "question": "What is kelp? (accept seaweed)",
+                "answer": "This long brown seaweed grows in underwater forests.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Ocean Science",
+                "question": "What is bioluminescence? (accept living light)",
+                "answer": "When a living thing makes its own light, as some jellyfish do, that glow is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Ocean Science",
+                "question": "What is the Mariana Trench?",
+                "answer": "This canyon in the Pacific Ocean is the deepest known place in the world's oceans.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Measure It",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Measure It",
+                "question": "What is a teaspoon?",
+                "answer": "Three of these small spoon measures make one tablespoon.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Measure It",
+                "question": "What is a cup?",
+                "answer": "In United States recipes, this measure holds 8 fluid ounces.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Measure It",
+                "question": "What is doubling? (accept double)",
+                "answer": "If a recipe feeds 2 people and you need it to feed 4, you do this to every amount.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Measure It",
+                "question": "What is one fourth? (accept a quarter or 1/4)",
+                "answer": "If you cut a sandwich into four equal pieces, each piece is this fraction of the sandwich.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Measure It",
+                "question": "What is 100 degrees Celsius? (accept 100 degrees or 212 degrees Fahrenheit)",
+                "answer": "At sea level, water boils at this temperature on the Celsius scale.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Science Heroes",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Science Heroes",
+                "question": "What is a microscope?",
+                "answer": "This tool uses lenses so tiny things, such as cells, look big enough to study.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Science Heroes",
+                "question": "What is a telescope?",
+                "answer": "This tool uses lenses or mirrors so faraway things, such as the planets, look closer.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Science Heroes",
+                "question": "Who is George Washington Carver?",
+                "answer": "This plant scientist, who worked at Tuskegee Institute, taught farmers that crops such as peanuts and sweet potatoes could help tired soil.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Science Heroes",
+                "question": "Who is Marie Curie? (accept Madame Curie)",
+                "answer": "This scientist studied radioactivity and was the first person to win two Nobel Prizes.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Science Heroes",
+                "question": "Who is Mae Jemison?",
+                "answer": "This doctor and astronaut became the first Black woman to travel in space, flying on the space shuttle Endeavour in 1992.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Tall Tales",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Tall Tales",
+                "question": "Who is King Arthur?",
+                "answer": "In British legend, this king gathered his knights around a round table.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Tall Tales",
+                "question": "Who is Paul Bunyan?",
+                "answer": "In American tall tales, this giant lumberjack travels with a blue ox named Babe.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Tall Tales",
+                "question": "What is a leprechaun?",
+                "answer": "In Irish folklore, this tiny shoemaker is said to hide a pot of gold.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Tall Tales",
+                "question": "Who is Thor?",
+                "answer": "In Norse myths, this god of thunder carries a hammer named Mjolnir.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Tall Tales",
+                "question": "What is a yeti? (accept the Abominable Snowman)",
+                "answer": "This legendary hairy creature is said to walk in the snowy Himalaya mountains.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Make a Band",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Make a Band",
+                "question": "What is a tambourine?",
+                "answer": "You shake this instrument, or tap it, and its metal jingles ring.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Make a Band",
+                "question": "What is a flute?",
+                "answer": "You play this instrument by blowing across a hole, a little like blowing across a bottle.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Make a Band",
+                "question": "What is a trumpet?",
+                "answer": "This bright brass instrument has three valves you press down.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Make a Band",
+                "question": "What is a harp?",
+                "answer": "This tall instrument has many strings that you pluck with your fingers.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Make a Band",
+                "question": "What is a xylophone?",
+                "answer": "This instrument has wooden bars you strike with mallets, and the longer bars play lower notes.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "World Kitchen",
+            "clues": [
+              {
+                "row": 57,
+                "category": "World Kitchen",
+                "question": "What is a dumpling? (accept dumplings)",
+                "answer": "This little pocket of dough, filled and then steamed, boiled, or fried, is loved in China and many other places.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "World Kitchen",
+                "question": "What is falafel?",
+                "answer": "This crispy food, popular in the Middle East, is often made from ground chickpeas formed into balls.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "World Kitchen",
+                "question": "What is sushi?",
+                "answer": "This Japanese dish is rice seasoned with vinegar, often served with fish or vegetables.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "World Kitchen",
+                "question": "What is naan? (accept naan bread)",
+                "answer": "This soft flatbread, popular in India, is often baked in a very hot oven called a tandoor.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "World Kitchen",
+                "question": "What is pho?",
+                "answer": "This Vietnamese soup is a savory broth with rice noodles and fresh herbs.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Deep Space",
+      "question": "What is a black hole?",
+      "answer": "This place in space has a pull so strong that not even light can escape it.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

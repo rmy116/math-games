@@ -1,0 +1,685 @@
+{
+  "title": "Kids Quiz Show 4",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Space & Planets",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Space & Planets",
+                "question": "What is the Sun? (accept our star)",
+                "answer": "This star sits in the center of our solar system and gives Earth its daylight.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Space & Planets",
+                "question": "What is Saturn?",
+                "answer": "Wide, bright rings made mostly of ice circle this planet.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Space & Planets",
+                "question": "What is an astronaut? (accept a cosmonaut)",
+                "answer": "This is a person trained to travel and work in space.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Space & Planets",
+                "question": "What is Neptune?",
+                "answer": "This deep-blue planet is the farthest planet from the Sun.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Space & Planets",
+                "question": "What is the Milky Way? (accept our galaxy)",
+                "answer": "Our solar system sits inside this galaxy, named for the milky band of stars across the night sky.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Ocean Creatures",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Ocean Creatures",
+                "question": "What is a dolphin?",
+                "answer": "This ocean animal looks a bit like a fish, but it is a mammal that breathes air.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Ocean Creatures",
+                "question": "What is an octopus?",
+                "answer": "This sea animal has eight arms and can squirt a cloud of ink.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Ocean Creatures",
+                "question": "What is a seahorse? (accept a sea horse)",
+                "answer": "For this fish, the father carries the eggs in a pouch until the babies come out.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Ocean Creatures",
+                "question": "What is a sea star? (accept a starfish)",
+                "answer": "Many of these sea animals can grow a new arm if one breaks off.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Ocean Creatures",
+                "question": "What is a shark?",
+                "answer": "This fish keeps extra rows of teeth, and a new tooth moves up when an old one falls out.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "World Wonders",
+            "clues": [
+              {
+                "row": 12,
+                "category": "World Wonders",
+                "question": "What is the Eiffel Tower?",
+                "answer": "This tall iron tower stands in Paris, France.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "World Wonders",
+                "question": "What is the Statue of Liberty?",
+                "answer": "This giant green statue in New York Harbor holds up a torch.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "World Wonders",
+                "question": "What is the Colosseum? (accept the Coliseum or the Roman Colosseum)",
+                "answer": "Gladiators once fought in this huge oval stadium in Rome.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "World Wonders",
+                "question": "What is the Taj Mahal?",
+                "answer": "This famous white marble building in India was built as a tomb.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "World Wonders",
+                "question": "What is Machu Picchu?",
+                "answer": "This old Inca stone city sits high in the mountains of Peru.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Wild Weather",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Wild Weather",
+                "question": "What is rain?",
+                "answer": "These drops of water fall from clouds.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Wild Weather",
+                "question": "What is a rainbow?",
+                "answer": "Sunlight shining through raindrops can paint this colorful arch in the sky.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Wild Weather",
+                "question": "What is lightning?",
+                "answer": "This bright zigzag of electricity shoots from a storm cloud.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Wild Weather",
+                "question": "What is a tornado? (accept a twister)",
+                "answer": "This spinning column of wind reaches from a storm cloud down to the ground.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Wild Weather",
+                "question": "What is humidity?",
+                "answer": "This word means how much water vapor is in the air, and a high amount makes a hot day feel sticky.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Kitchen & Cooking",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Kitchen & Cooking",
+                "question": "What is a spatula? (accept a flipper)",
+                "answer": "This flat kitchen tool slides under a pancake so you can flip it.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Kitchen & Cooking",
+                "question": "What is a recipe?",
+                "answer": "This list tells you the ingredients and the steps for cooking something.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Kitchen & Cooking",
+                "question": "What is a whisk?",
+                "answer": "This tool has wire loops for beating eggs or whipping cream.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Kitchen & Cooking",
+                "question": "What is boiling? (accept a boil)",
+                "answer": "When water bubbles hard and turns to hot gas, it has reached this point.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Kitchen & Cooking",
+                "question": "What is yeast?",
+                "answer": "This tiny ingredient feeds on sugar in dough and makes the gas that puffs bread up.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Comic Heroes",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Comic Heroes",
+                "question": "Who is Iron Man? (accept Tony Stark)",
+                "answer": "This hero built his own suit of metal armor, and his everyday name is Tony Stark.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Comic Heroes",
+                "question": "Who is Batman? (accept Bruce Wayne)",
+                "answer": "This hero's everyday name is Bruce Wayne, and he has no superpowers.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Comic Heroes",
+                "question": "Who is Wonder Woman? (accept Diana or Diana Prince)",
+                "answer": "This hero's magic lasso gets people to tell the truth, and she is an Amazon princess.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Comic Heroes",
+                "question": "Who is Black Panther? (accept T'Challa)",
+                "answer": "This hero is the king of the fictional country of Wakanda.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Comic Heroes",
+                "question": "What is a speech bubble? (accept a speech balloon or a word balloon)",
+                "answer": "In a comic, the words a character says often sit inside this round shape.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Mythical Creatures",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Mythical Creatures",
+                "question": "What is a dragon?",
+                "answer": "In stories, this creature has scales and wings and breathes fire.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Mythical Creatures",
+                "question": "What is a mermaid? (accept a merman)",
+                "answer": "This story character is a person from the waist up and a fish from the waist down.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Mythical Creatures",
+                "question": "What is a phoenix?",
+                "answer": "Stories say this magical bird burns away and then rises again from the ashes.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Mythical Creatures",
+                "question": "What is Pegasus? (accept a winged horse)",
+                "answer": "In Greek myths, this horse has wings and can fly.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Mythical Creatures",
+                "question": "What is a griffin? (accept a griffon or a gryphon)",
+                "answer": "This mythical animal has the head and wings of an eagle and the body of a lion.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Creepy Crawlies",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Creepy Crawlies",
+                "question": "What is a grasshopper?",
+                "answer": "This insect has long back legs made for jumping.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Creepy Crawlies",
+                "question": "What is a caterpillar?",
+                "answer": "This crawling young insect later becomes a butterfly or a moth.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Creepy Crawlies",
+                "question": "What is a beetle?",
+                "answer": "This insect has a hard cover over its wings.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Creepy Crawlies",
+                "question": "What is a centipede?",
+                "answer": "This crawler has many legs, with one pair on each section of its body.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Creepy Crawlies",
+                "question": "What is molting? (accept shedding)",
+                "answer": "When an insect casts off its old outer shell so it can grow, that change is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Movie Magic",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Movie Magic",
+                "question": "What is animation? (accept a cartoon)",
+                "answer": "In this kind of movie, drawings or computer pictures seem to move.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Movie Magic",
+                "question": "What is a director?",
+                "answer": "This person is in charge of filming a movie and guides the actors.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Movie Magic",
+                "question": "What are subtitles? (accept captions)",
+                "answer": "These words along the bottom of the screen show what the people in a movie are saying.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Movie Magic",
+                "question": "What is a stunt?",
+                "answer": "A dangerous jump or fall filmed for a movie, often by a trained stand-in, is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Movie Magic",
+                "question": "What is stop-motion? (accept stop motion)",
+                "answer": "In this kind of animation, a model is moved a tiny bit between each photo so it seems to come alive.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Everyday Math",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Everyday Math",
+                "question": "What is a pair?",
+                "answer": "Shoes come in this, a matched set of two.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Everyday Math",
+                "question": "What is an equals sign? (accept an equal sign)",
+                "answer": "This math symbol, written as two short lines, means both sides have the same amount.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Everyday Math",
+                "question": "What is perimeter?",
+                "answer": "If you walk all the way around the edge of a playground, the distance you walk is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Everyday Math",
+                "question": "What is an even number?",
+                "answer": "2, 4, 6, and 8 can each be split into two equal groups, so each one is this kind of number.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Everyday Math",
+                "question": "What is a fraction?",
+                "answer": "A number such as 1/2 or 3/4, which names part of a whole, is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Cool Inventions",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Cool Inventions",
+                "question": "What is a microwave? (accept a microwave oven)",
+                "answer": "This kitchen box heats leftover food quickly.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Cool Inventions",
+                "question": "What are eyeglasses? (accept glasses or spectacles)",
+                "answer": "Lenses set in a frame, worn so people can see more clearly, are called this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Cool Inventions",
+                "question": "What is a zipper?",
+                "answer": "This clothing fastener has two rows of teeth that lock together when you pull the slider.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Cool Inventions",
+                "question": "What is Velcro? (accept hook-and-loop or a hook and loop fastener)",
+                "answer": "Burrs stuck to a dog's fur inspired this fastener, which uses tiny hooks and loops.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Cool Inventions",
+                "question": "What is the printing press? (accept movable type)",
+                "answer": "In the 1400s, Johannes Gutenberg built one of these machines, using movable metal letters so books could be copied much faster than by hand.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Around the World",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Around the World",
+                "question": "What is Italy?",
+                "answer": "This European country is shaped like a boot, and Rome is its capital.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Around the World",
+                "question": "What is Egypt?",
+                "answer": "The Nile River flows through this African country and watered its farms long ago.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Around the World",
+                "question": "What is Kenya?",
+                "answer": "This East African country is famous for safaris, where people watch lions, elephants, and giraffes.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Around the World",
+                "question": "What is Brazil?",
+                "answer": "This is the biggest country in South America, and most of the Amazon rainforest grows there.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Around the World",
+                "question": "What is the equator?",
+                "answer": "This imaginary line runs around the middle of Earth, halfway between the North Pole and the South Pole.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Star Pictures",
+      "question": "What is a constellation?",
+      "answer": "A picture people imagine by connecting a group of stars, such as a hunter or a bear, is called this.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
