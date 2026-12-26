@@ -1,0 +1,685 @@
+{
+  "title": "Kids Quiz Show 5",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Pixel Play",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Pixel Play",
+                "question": "What is a controller? (accept a game controller or a gamepad)",
+                "answer": "You hold this in your hands and press its buttons to play many video games.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Pixel Play",
+                "question": "What is Minecraft?",
+                "answer": "In this game, players dig and build in a world made of cubes.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Pixel Play",
+                "question": "What is pause? (accept the pause button)",
+                "answer": "When you need a break in a video game, you press this so the action freezes.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Pixel Play",
+                "question": "What is a checkpoint? (accept a save point)",
+                "answer": "In many video games, this is a saved spot you come back to if your character has to start again.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Pixel Play",
+                "question": "What is an avatar? (accept a player character)",
+                "answer": "The character you control on the screen, standing in for you, is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Weird & Wild Animals",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Weird & Wild Animals",
+                "question": "What is a chameleon?",
+                "answer": "This lizard can change the color of its skin.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Weird & Wild Animals",
+                "question": "What is a platypus?",
+                "answer": "This Australian mammal has a bill like a duck and lays eggs.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Weird & Wild Animals",
+                "question": "What is an axolotl?",
+                "answer": "This salamander from lakes near Mexico City keeps its feathery gills as an adult and can regrow a lost limb.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Weird & Wild Animals",
+                "question": "What is a narwhal?",
+                "answer": "This Arctic whale grows one long spiral tooth that sticks out like a horn.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Weird & Wild Animals",
+                "question": "What is a tardigrade? (accept a water bear or a moss piglet)",
+                "answer": "This tiny animal, also called a water bear, has survived the freezing cold and airless vacuum of outer space in experiments.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Snack Lab",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Snack Lab",
+                "question": "What is popcorn?",
+                "answer": "Heating these hard kernels makes them burst into a fluffy snack.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Snack Lab",
+                "question": "What is a pretzel?",
+                "answer": "This salty snack is dough twisted into a knot and baked.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Snack Lab",
+                "question": "What is a smoothie?",
+                "answer": "This thick drink is made by blending fruit, sometimes with yogurt or milk.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Snack Lab",
+                "question": "What is guacamole? (accept avocado dip)",
+                "answer": "This dip is made from mashed avocados.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Snack Lab",
+                "question": "What is cinnamon?",
+                "answer": "This warm, sweet spice comes from the inner bark of a tree.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Up in the Air",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Up in the Air",
+                "question": "What is a kite?",
+                "answer": "This toy flies on a string when the wind catches it.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Up in the Air",
+                "question": "What is a parachute?",
+                "answer": "This cloth canopy slows a person who is falling through the sky.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Up in the Air",
+                "question": "What is a hot-air balloon? (accept a hot air balloon)",
+                "answer": "This aircraft rises because the heated air inside its huge bag is lighter than the cooler air outside.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Up in the Air",
+                "question": "What is a glider? (accept a sailplane)",
+                "answer": "This aircraft has wings but no engine, so it rides currents of air.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Up in the Air",
+                "question": "What is a maglev train? (accept a maglev or a magnetic levitation train)",
+                "answer": "This very fast train floats just above its track by using magnets.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Once Upon a Time",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Once Upon a Time",
+                "question": "Who is Goldilocks?",
+                "answer": "This girl tastes three bowls of porridge in the three bears' house.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Once Upon a Time",
+                "question": "What is a carriage? (accept a coach)",
+                "answer": "In the story of Cinderella, the fairy godmother turns a pumpkin into this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Once Upon a Time",
+                "question": "Who are Hansel and Gretel?",
+                "answer": "These two children drop breadcrumbs on the path and find a house made of sweets.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Once Upon a Time",
+                "question": "What is a genie? (accept a jinn or a djinn)",
+                "answer": "In the story of Aladdin, rubbing a lamp calls this wish-granting being.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Once Upon a Time",
+                "question": "Who is Anansi? (accept Anansi the Spider)",
+                "answer": "This clever spider is the hero of many West African and Caribbean folktales.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Art Box",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Art Box",
+                "question": "What is a crayon?",
+                "answer": "This waxy stick is a favorite tool for coloring.",
+                "media": "",
+                "bonus": "",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Art Box",
+                "question": "What is a paintbrush?",
+                "answer": "An artist dips this tool in paint and sweeps color across the paper.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Art Box",
+                "question": "What are the primary colors?",
+                "answer": "In painting, red, yellow, and blue are called this, because mixing them makes other colors.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Art Box",
+                "question": "What is a sculpture?",
+                "answer": "A statue you can walk around, carved or built in the round, is this kind of art.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Art Box",
+                "question": "What is a collage?",
+                "answer": "This artwork is made by gluing bits of paper, cloth, or photos onto a surface.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Sports Play",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Sports Play",
+                "question": "What is a goal?",
+                "answer": "In soccer, sending the ball into the net scores this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Sports Play",
+                "question": "What is a home run?",
+                "answer": "In baseball, a hit that lets the batter run all the way around the bases is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Sports Play",
+                "question": "What is a helmet?",
+                "answer": "Bike riders and football players wear this hard hat to protect the head.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Sports Play",
+                "question": "What is a referee? (accept an official)",
+                "answer": "In soccer, this official blows a whistle when a player breaks a rule.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Sports Play",
+                "question": "What is a triathlon?",
+                "answer": "In this race, one athlete swims, then rides a bicycle, and then runs.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Robot Lab",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Robot Lab",
+                "question": "What is a robot?",
+                "answer": "This machine follows a program to move and do a job, sometimes with an arm or on wheels.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Robot Lab",
+                "question": "What is a sensor?",
+                "answer": "A robot uses this kind of part, such as a camera or a bumper, to notice the world around it.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Robot Lab",
+                "question": "What is a drone?",
+                "answer": "This flying robot can hover and take pictures from the sky.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Robot Lab",
+                "question": "What is coding? (accept programming or computer programming)",
+                "answer": "Writing the instructions that tell a computer or a robot what to do is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Robot Lab",
+                "question": "What is a rover? (accept a Mars rover)",
+                "answer": "NASA has sent wheeled robots like this to drive on Mars and send pictures home.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Water Works",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Water Works",
+                "question": "What is ice?",
+                "answer": "Water that has frozen solid is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Water Works",
+                "question": "What is water vapor? (accept steam)",
+                "answer": "When water boils, it becomes this invisible gas.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Water Works",
+                "question": "What is a glacier?",
+                "answer": "This huge, slow river of ice is found in very cold places.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Water Works",
+                "question": "What is salt?",
+                "answer": "Ocean water tastes salty because a lot of this is dissolved in it.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Water Works",
+                "question": "What is the water cycle?",
+                "answer": "Water rises into the air, forms clouds, and falls again as rain or snow. That repeating path is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Baby Animals",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Baby Animals",
+                "question": "What is a kitten?",
+                "answer": "A baby cat is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Baby Animals",
+                "question": "What is a calf?",
+                "answer": "A baby cow is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Baby Animals",
+                "question": "What is a joey?",
+                "answer": "A baby kangaroo, which rides in its mother's pouch, is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Baby Animals",
+                "question": "What is a tadpole? (accept a polliwog or a pollywog)",
+                "answer": "A baby frog starts out with a tail and no legs, and it is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Baby Animals",
+                "question": "What is a cygnet?",
+                "answer": "A baby swan is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Build It",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Build It",
+                "question": "What is a bridge?",
+                "answer": "This structure lets cars or people cross over a river.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Build It",
+                "question": "What is concrete?",
+                "answer": "Builders pour this mix while it is wet, and then it hardens like rock.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Build It",
+                "question": "What is an arch?",
+                "answer": "This strong curved shape holds up many doorways and bridges.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Build It",
+                "question": "What is a skyscraper?",
+                "answer": "A very tall building with many floors, like the ones in a city skyline, is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Build It",
+                "question": "What is a blueprint? (accept building plans)",
+                "answer": "Builders follow this detailed plan, once printed in blue, that shows how a building will be made.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Five Senses",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Five Senses",
+                "question": "What is sight? (accept seeing or vision)",
+                "answer": "Your eyes take care of this sense.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Five Senses",
+                "question": "What is hearing?",
+                "answer": "Your ears take care of this sense.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Five Senses",
+                "question": "What are taste buds?",
+                "answer": "These tiny sensors on your tongue help you notice flavors such as sweet and salty.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Five Senses",
+                "question": "What is touch? (accept the sense of touch)",
+                "answer": "This sense tells you when something is hot, cold, rough, or soft.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Five Senses",
+                "question": "What is the brain?",
+                "answer": "This body part, inside your skull, takes in messages from your eyes, ears, and skin and makes sense of them.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Moon Rocks",
+      "question": "What is a crater? (accept an impact crater)",
+      "answer": "A bowl-shaped dent on the Moon, left where a space rock crashed, is called this.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

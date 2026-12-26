@@ -51,6 +51,21 @@
       "audience": "Kids"
     },
     {
+      "file": "kids-quiz-show-4.json",
+      "title": "Kids Quiz Show 4",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-quiz-show-5.json",
+      "title": "Kids Quiz Show 5",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-quiz-show-6.json",
+      "title": "Kids Quiz Show 6",
+      "audience": "Kids"
+    },
+    {
       "file": "skips-house.json",
       "title": "Skip's House",
       "audience": "Adults"

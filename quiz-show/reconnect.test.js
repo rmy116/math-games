@@ -143,10 +143,11 @@ function linkUp(env) {
   return { peer, conn };
 }
 
-test("cache bust is 20261226a", () => {
+test("cache bust is 20261226b", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert.match(html, /quiz-show\.css\?v=20261226a/);
-  assert.match(html, /quiz-show\.js\?v=20261226a/);
+  assert.match(html, /quiz-show\.css\?v=20261226b/);
+  assert.match(html, /quiz-show\.js\?v=20261226b/);
+  assert.equal(html.includes("20261226a"), false);
 });
 
 test("fresh host and buzzer sessions rejoin on load; a stale one does not", async () => {
@@ -853,4 +854,69 @@ test("a linked host and a locked buzzer phone follow the lock", async () => {
   assert.ok(player.document.querySelector(".fbox input"));
   assert.match(player.document.querySelector(".sitout").textContent, /final/);
   assert.equal(player.document.querySelector("button.buzz"), null);
+});
+
+test("team icons replace photo upload, survive an old save, and sync as a string", async () => {
+  const env = await boot({
+    "turks-quiz-show:players": [
+      { name: "Red Team", photo: "data:image/jpeg;base64,AAAA", thumb: "data:image/jpeg;base64,BBBB" },
+      null,
+      "nope",
+    ],
+  });
+  assert.equal(env.document.getElementById("photo"), null);
+  const players = env.api.S.players;
+  assert.equal(players[0].name, "Red Team");
+  assert.equal(players[0].icon, "🐶");
+  assert.equal(players[0].photo, undefined);
+  assert.equal(players[0].thumb, undefined);
+  assert.equal(players[1].name, "Player 2");
+  assert.equal(players[1].icon, "🦖");
+  assert.equal(players[2].name, "Player 3");
+  assert.equal(players[2].icon, "🚀");
+  assert.equal([...players[3].icon].map((c) => c.codePointAt(0)).join(","), "9917"); // soccer ball
+  assert.equal([...players[4].icon].map((c) => c.codePointAt(0)).join(","), "128081"); // crown
+  assert.equal(env.window.localStorage.getItem("turks-quiz-show:players").includes("data:image"), false);
+  const faces = [...env.document.querySelectorAll(".prow .face")];
+  assert.deepEqual(faces.map((b) => b.textContent), ["🐶", "🦖", "🚀"]);
+  faces[0].click();
+  const choices = [...env.document.querySelectorAll(".icon-pick")];
+  assert.equal(choices.length, 40);
+  choices.find((b) => b.textContent === "🐙").click();
+  assert.equal(env.api.S.players[0].icon, "🐙");
+  assert.equal(env.document.querySelector(".prow .face").textContent, "🐙");
+  assert.equal(env.document.getElementById("modal").hidden, true);
+
+  for (const skin of ["beach", "football", "baseball", "christmas", "easter", "original"]) {
+    env.api.applySkin(skin);
+    assert.equal(env.document.documentElement.dataset.skin, skin);
+  }
+  env.api.applySkin("not-a-skin");
+  assert.equal(env.document.documentElement.dataset.skin, "original");
+
+  env.api.S.play = { scores: [0, 0, 0] };
+  const conn = { open: true, sent: [], send(m) { this.sent.push(m); } };
+  env.api.sendFull(conn);
+  const sent0 = conn.sent[0].players[0];
+  assert.equal(sent0.name, "Red Team");
+  assert.equal([...sent0.icon].map((c) => c.codePointAt(0)).join(","), "128025");
+  assert.equal(Object.hasOwn(conn.sent[0].players[0], "thumb"), false);
+  assert.equal(Object.hasOwn(conn.sent[0].players[0], "photo"), false);
+  assert.ok(JSON.stringify(conn.sent[0].players).length < 400);
+
+  const phone = await boot({});
+  phone.api.startRemote("ABCD", "player");
+  const up = linkUp(phone);
+  up.conn.emit("data", {
+    t: "full",
+    game: tinyGame(),
+    players: [{ name: "Waves", icon: "🐙" }, { name: "Rocks", icon: "🦖" }],
+    play: { round: "first", scores: [0, 0], used: [], bonus: [], lockedOut: [], cur: null, final: null },
+    joined: [], counts: {}, rules: RULES, now: phone.clock.t,
+  });
+  const picks = [...phone.document.querySelectorAll(".pickme")];
+  assert.match(picks[0].textContent, /🐙/);
+  assert.match(picks[0].textContent, /Waves/);
+  assert.match(picks[1].textContent, /🦖/);
+  assert.match(picks[1].textContent, /Rocks/);
 });

@@ -38,12 +38,24 @@ let wakeWatch = 0, wokeAt = 0, wokeForce = false, hiddenAt = 0;
 let probeUntil = 0, retryResetAt = 0, settling = false, settleTimer = 0;
 const MAX_PLAYERS = 5;
 const COLORS = ["#ff8a5c", "#4fc3f7", "#b388ff", "#9ccc65", "#f48fb1"];
+// Team marks are emoji strings (one tap, no photo upload, no image blobs on the link).
+const TEAM_ICONS = [
+  ["🐶", "Dog"], ["🦖", "T-Rex"], ["🚀", "Rocket"], ["⚽", "Soccer ball"], ["👑", "Crown"],
+  ["🐱", "Cat"], ["🦕", "Dinosaur"], ["🪐", "Planet"], ["🏀", "Basketball"], ["🦸", "Superhero"],
+  ["🐰", "Bunny"], ["🐙", "Octopus"], ["🎮", "Game controller"], ["🎸", "Guitar"], ["🍕", "Pizza"],
+  ["🦊", "Fox"], ["🦈", "Shark"], ["👽", "Alien"], ["🏈", "Football"], ["🍦", "Ice cream"],
+  ["🐼", "Panda"], ["🐸", "Frog"], ["🎵", "Music"], ["🚗", "Car"], ["🍪", "Cookie"],
+  ["🦁", "Lion"], ["🦋", "Butterfly"], ["🎲", "Dice"], ["✈️", "Airplane"], ["🧁", "Cupcake"],
+  ["🐧", "Penguin"], ["🐝", "Bee"], ["🎯", "Target"], ["🚒", "Fire truck"], ["🍩", "Donut"],
+  ["🦉", "Owl"], ["🧙", "Wizard"], ["⚾", "Baseball"], ["🌈", "Rainbow"], ["🦄", "Unicorn"],
+];
+const DEFAULT_ICONS = ["🐶", "🦖", "🚀", "⚽", "👑"];
 const HEADS = { comment: "Comment", round: "Round", category: "Category", points: "Points", question: "Question",
                 answer: "Answer", bonus: "Bonus", note: "Note", media: "Media" };
 const REQUIRED = ["round", "category", "points", "question", "answer"];
 const ROUND_NAME = { first: "first round", second: "second round", final: "final", end: "end" };
 const RANDOM_BONUS = { first: 1, second: 2 };
-const SKINS = [["original", "Original"], ["christmas", "Christmas"], ["easter", "Easter"]];   // the look (quiz-show.css: :root[data-skin=...])
+const SKINS = [["original", "Original"], ["christmas", "Christmas"], ["easter", "Easter"], ["beach", "Beach"], ["football", "Football Field"], ["baseball", "Baseball Field"]];   // the look (quiz-show.css: :root[data-skin=...])
 
 // ------------------------------------------------------------------------------------------------ small helpers
 const $ = (sel) => document.querySelector(sel);
@@ -123,7 +135,7 @@ const S = {
   book: LS.get("turks-quiz-show:book", null),          // the spreadsheet as text: {file, sheets: [{name, rows}], sheet}
   media: LS.get("turks-quiz-show:media", []),          // the photo / video file names loaded (lower case)
   parsed: null,                               // {errors, warnings, game} of the chosen sheet
-  players: LS.get("turks-quiz-show:players", null),    // [{name, photo, thumb}]
+  players: LS.get("turks-quiz-show:players", null),    // [{name, icon}] (older saves may still have photo / thumb)
   settings: Object.assign({ count: 3, timer: 0, finalTimer: 30, buzzOpen: "host", buzzLock: 500, mode: "players", oneBuzzer: false, skin: "original", playMode: "one" }, LS.get("turks-quiz-show:settings", {})),
   game: LS.get("turks-quiz-show:game", null),          // the game being played (fixed when it starts)
   play: LS.get("turks-quiz-show:play", null),          // scores, used squares, the open clue ...
@@ -163,11 +175,42 @@ function noteHidden() {
   if (!hiddenAt) hiddenAt = Date.now();
   if ((S.role === "host" || S.role === "player") && S.remote) rememberSession(S.remote.code, S.remote.role);
 }
-while (S.players.length < MAX_PLAYERS) S.players.push({ name: `Player ${S.players.length + 1}`, photo: null, thumb: null });
+function validIcon(icon) {
+  return typeof icon === "string" && TEAM_ICONS.some(([mark]) => mark === icon) ? icon : "";
+}
+function playerIcon(pl, i) {
+  const n = ((Number(i) % DEFAULT_ICONS.length) + DEFAULT_ICONS.length) % DEFAULT_ICONS.length;
+  return validIcon(pl && pl.icon) || DEFAULT_ICONS[n];
+}
+function freshPlayer(i) {
+  return { name: `Player ${i + 1}`, icon: DEFAULT_ICONS[i % DEFAULT_ICONS.length] };
+}
+// Older phones saved {name, photo, thumb} with JPEG blobs. Keep the name, drop the blobs, and
+// give every slot an icon so a half-written save cannot crash setup or the scoreboard.
+function normalizePlayer(raw, i) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { player: freshPlayer(i), changed: true };
+  const name = typeof raw.name === "string" && raw.name.trim() ? raw.name : `Player ${i + 1}`;
+  const icon = playerIcon(raw, i);
+  const changed = raw.name !== name || raw.icon !== icon || raw.photo != null || raw.thumb != null
+    || Object.keys(raw).some((k) => k !== "name" && k !== "icon");
+  return { player: { name, icon }, changed };
+}
+(function settlePlayers() {
+  const src = Array.isArray(S.players) ? S.players : [];
+  let changed = !Array.isArray(S.players) || src.length !== MAX_PLAYERS;
+  const next = [];
+  for (let i = 0; i < MAX_PLAYERS; i++) {
+    const got = normalizePlayer(src[i], i);
+    if (got.changed) changed = true;
+    next.push(got.player);
+  }
+  S.players = next;
+  if (changed) LS.set("turks-quiz-show:players", S.players);
+})();
 
 const savePlay = () => LS.set("turks-quiz-show:play", S.play);
 const saveSettings = () => LS.set("turks-quiz-show:settings", S.settings);
-const savePlayers = () => { if (!LS.set("turks-quiz-show:players", S.players)) toast("The photos are too big to remember on this phone."); };
+const savePlayers = () => { if (!LS.set("turks-quiz-show:players", S.players)) toast("The players could not be saved on this phone."); };
 
 function players() {                          // the people in the game being shown
   if ((S.role === "host" || S.role === "player") && S.hostPlayers) return S.hostPlayers;
@@ -395,17 +438,6 @@ async function preloadMedia() {
   } catch (e) { /* no IndexedDB (private window): media is not available */ }
 }
 
-async function photoData(file, size) {          // a square, centred JPEG of a picked photo
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
-    const c = document.createElement("canvas");
-    c.width = c.height = size;
-    const s = Math.min(img.naturalWidth, img.naturalHeight);
-    c.getContext("2d").drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, size, size);
-    return c.toDataURL("image/jpeg", 0.85);
-  } finally { URL.revokeObjectURL(url); }
-}
 
 // ------------------------------------------------------------------------------------------------ the game rules
 function buildIndex() {
@@ -780,13 +812,9 @@ function renderAll() {
 }
 function face(i, list) {
   const pl = (list || players())[i] || {};
-  const src = pl.photo || pl.thumb;
-  return h("div", { class: "face", style: `background:${COLORS[i % COLORS.length]}` },
-    src ? h("img", { src, alt: "" }) : initial(pl.name));
-}
-function initial(name) {          // "Red Team" -> R, "Team 2" -> 2, "Mike" -> M
-  const nm = String(name || "?").trim();
-  return ((/^team\s+\S/i.test(nm) ? nm.replace(/^team\s+/i, "") : nm).charAt(0) || "?").toUpperCase();
+  const icon = playerIcon(pl, i);
+  const name = (TEAM_ICONS.find(([mark]) => mark === icon) || [, "team icon"])[1];
+  return h("div", { class: "face iconface", style: `background:${COLORS[i % COLORS.length]}`, role: "img", "aria-label": name, text: icon });
 }
 
 // ---------------- the TV screen
@@ -807,7 +835,7 @@ function renderShow() {
   cue.hidden = fres.hidden = true;
   const board = $("#board"), clue = $("#clue"), banner = $("#banner");
   board.hidden = clue.hidden = banner.hidden = true;
-  const showBanner = (...kids) => { banner.hidden = false; banner.replaceChildren(...kids); setMedia(null, null); };
+  const showBanner = (...kids) => { banner.hidden = false; banner.replaceChildren(...kids.filter((k) => k != null && k !== false)); setMedia(null, null); };
 
   if (p.round === "end") {
     const order = range(n).sort((a, b) => p.scores[b] - p.scores[a]);
@@ -1766,7 +1794,7 @@ function renderPlayer() {
   // redraw only when something this screen shows has changed (so typing is not wiped out)
   const key = JSON.stringify([S.hostStatus, S.linkHint, !!(S.hostConn && S.hostConn.open), me, !!S.game, p && p.round, p && p.scores, p && p.lockedOut,
     c && [c.id, c.stage, c.player, c.judged[me], c.buzz && [c.buzz.open, c.buzz.winner]], lockedFor > 0,
-    f && [f.stage, f.players, (f.sub || {})[me], f.judged[me]], me == null ? S.counts : null, S.rules, players().map((x) => x && x.name)]);
+    f && [f.stage, f.players, (f.sub || {})[me], f.judged[me]], me == null ? S.counts : null, S.rules, players().map((x) => x && [x.name, x.icon])]);
   if (key === S.playerKey) return;
   S.playerKey = key;
   const el = $("#host");
@@ -2078,7 +2106,7 @@ function takeBuzz(main, via, msg) {        // a buzz, maybe sent twice (both lin
 }
 function sendFull(conn) {
   if (!conn.open || !S.play) return;
-  conn.send({ t: "full", game: S.game, players: S.players.slice(0, S.play.scores.length).map((p) => ({ name: p.name, thumb: p.thumb })),
+  conn.send({ t: "full", game: S.game, players: S.players.slice(0, S.play.scores.length).map((p, i) => ({ name: p.name, icon: playerIcon(p, i) })),
               play: S.play, joined: buzzers(), counts: buzzerCounts(), rules: rules(), now: Date.now() });
 }
 const rules = () => ({ mode: S.settings.mode, oneBuzzer: !!S.settings.oneBuzzer, skin: S.settings.skin, timer: S.settings.timer,
@@ -2520,13 +2548,16 @@ function renderSetup() {
       range(MAX_PLAYERS).map((k) => k + 1).map((k) => h("option", { value: k, selected: k === n, text: k })))));
   for (let i = 0; i < n; i++) {
     const pl = S.players[i];
+    const icon = playerIcon(pl, i);
+    const label = (TEAM_ICONS.find(([mark]) => mark === icon) || [, "icon"])[1];
     pc.append(h("div", { class: "prow" },
-      h("button", { class: "face", style: `background:${COLORS[i]}`, title: "Choose a photo",
-        onclick: () => { S.photoFor = i; $("#photo").click(); } }, pl.photo ? h("img", { src: pl.photo, alt: "" }) : "📷"),
-      h("input", { type: "text", value: pl.name, maxlength: 18, onchange: (e) => { pl.name = e.target.value.trim() || defaultName(i); savePlayers(); } }),
-      pl.photo ? h("button", { class: "btn small", onclick: () => { pl.photo = pl.thumb = null; savePlayers(); renderSetup(); } }, "No photo") : null));
+      h("button", { type: "button", class: "face iconface", style: `background:${COLORS[i]}`,
+        title: `Choose an icon (${label})`,
+        "aria-label": `Choose an icon for ${pl.name}. Current icon: ${label}.`,
+        onclick: () => openIconPicker(i), text: icon }),
+      h("input", { type: "text", value: pl.name, maxlength: 18, onchange: (e) => { pl.name = e.target.value.trim() || defaultName(i); savePlayers(); } })));
   }
-  pc.append(h("div", { class: "muted", text: "Tap a circle to choose a photo. Names and photos are remembered on this phone." }));
+  pc.append(h("div", { class: "muted", text: "Tap an icon to pick a picture. Each player or team starts with a different one. Names and icons are remembered on this phone." }));
   kids.push(pc);
 
   // settings
@@ -2609,9 +2640,9 @@ function helpCard() {
       h("p", { text: "Final: players with more than 0 points write their bet on paper after seeing the category. After the question is shown, type each bet and tap ✓ or ✗." }),
       h("p", { text: "Home (during a game) asks before going back to this screen, and it keeps the saved game. ☰ (top right) has Undo, Change scores, Settings (skin, timers, buzzers - they can change during a game), Skip, Back to setup and All Turk's Puzzles. The game is saved as you play: closing the page does not lose it, and Back to setup > Continue picks it up again. Starting a new game asks before it replaces the saved one." })),
     h("details", {}, h("summary", { text: "On the TV" }),
-      h("p", { text: "Turn the phone sideways, Rotation Lock off. Control Center > Screen Mirroring > your TV. Best opened from the Home Screen icon (Share > Add to Home Screen): no Safari bars. The Home Screen icon keeps its own saved game, players and photos, separate from Safari." }),
+      h("p", { text: "Turn the phone sideways, Rotation Lock off. Control Center > Screen Mirroring > your TV. Best opened from the Home Screen icon (Share > Add to Home Screen): no Safari bars. The Home Screen icon keeps its own saved game, players and icons, separate from Safari." }),
       h("p", { text: "Settings > Display & Brightness > Auto-Lock > Never while playing: if the phone locks, mirroring stops." }),
-      h("p", { text: "Skin (top of this screen, or ☰ > Settings during a game): Original, Christmas (with falling snow) or Easter (pastel colors and confetti). The host's phone and the buzzers follow the TV phone's skin." }),
+      h("p", { text: "Skin (top of this screen, or ☰ > Settings during a game): Original, Christmas (with falling snow), Easter (pastel colors and confetti), Beach (sun and sand), Football Field (turf and yard lines), or Baseball Field (outfield, clay, and chalk). The host's phone and the buzzers follow the TV phone's skin." }),
       h("p", { text: "Video sound: if a video plays without sound, tap \"Tap for sound\" on the TV phone." }),
       h("p", { text: "Sounds: video sound, the timer's beep (when the clue timer is on) and the buzz-in sound. On newer iPhones they play even with the phone on silent; on older ones the beeps need the silent switch off. While mirroring, the sound comes from the TV: check its volume." })),
     h("details", {}, h("summary", { text: "Two phones (linked)" }),
@@ -2619,7 +2650,7 @@ function helpCard() {
       h("p", { text: "If linking does not work: run the game on the TV phone as one phone, and on the host's phone load the same game and use Host view: tap the same square to see its question." })),
     h("details", {}, h("summary", { text: "Buzzers (players' phones)" }),
       h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button. On a TV-phone game, and on a one-phone game once a buzzer has joined, the score row lists each player: green “phone on” when their buzzer phone is connected, red “no phone” when it is not. A phone that drops stays “no phone”. A team with two phones shows “2 phones”. A one-phone game with no buzzers does not show that row." }),
-      h("p", { text: "Teams: set Playing as to teams and name the teams (a team photo is fun). Each team member picks the team on their own phone. All of a team's phones are one buzzer: the first of them to buzz counts for the team, and they all show \"Your team is first!\". In the final, any team member can send the team's bet and answer; every phone of the team shows what was sent, and the latest one counts. The setting Buzzer phones per player / team can allow only one phone each, so a team with more phones has no edge." }),
+      h("p", { text: "Teams: set Playing as to teams and name the teams (tap the icon to pick a picture). Each team member picks the team on their own phone. All of a team's phones are one buzzer: the first of them to buzz counts for the team, and they all show \"Your team is first!\". In the final, any team member can send the team's bet and answer; every phone of the team shows what was sent, and the latest one counts. The setting Buzzer phones per player / team can allow only one phone each, so a team with more phones has no edge." }),
       h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first to press wins: the TV phone waits a quarter of a second for presses still on the way, then beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off). The host can also sit one player out: tap Lock next to their name (on the host's phone, or on the TV phone's buttons in a one-phone game). That buzzer stops and says it is sitting out; everyone else can still buzz. Tap Unlock to let them back in. Scores, whose turn it is, and the final are unchanged. A new game clears every lock." }),
       h("p", { text: "A buzzer phone that loses the TV phone (a lock, another app, a Wi-Fi hiccup) joins again by itself, as the same player. Coming back to the phone pings the link it already has, and only joins again if that link is dead. Reloading the page joins the same game again until you tap Leave. If the first try cannot find the TV, it keeps trying (the code may be wrong) and says to check the Wi-Fi and the code. Reconnect tries at once without leaving this screen. If the introduction service itself is not answering, the phone waits longer between tries (2 seconds, then 4, 8, 16, 32 and 60) so the service does not block this network. A phone that is already linked to the TV stays linked without it. The top of the TV shows each buzzer's signal (the round trip, for example \"Mike 40 ms\")." }),
       h("p", { text: "Screens stay on during the game: newer iPhones and iPads are asked to keep the screen on, and older ones play a tiny invisible silent video, which keeps most of them awake. If one still locks, set Settings > Display & Brightness > Auto-Lock to Never for game night." }),
@@ -2630,18 +2661,22 @@ function helpCard() {
 }
 
 $("#files").addEventListener("change", (e) => { const f = e.target.files; loadFiles(f).finally(() => { e.target.value = ""; }); });
-$("#photo").addEventListener("change", async (e) => {
-  const f = e.target.files[0];
-  e.target.value = "";
-  if (!f || S.photoFor == null) return;
-  try {
-    const pl = S.players[S.photoFor];
-    pl.photo = await photoData(f, 240);
-    pl.thumb = await photoData(f, 72);
-    savePlayers();
-  } catch (err) { toast("That photo could not be read."); }
-  renderSetup();
-});
+function openIconPicker(i) {
+  const pl = S.players[i];
+  if (!pl) return;
+  const close = () => { $("#modal").hidden = true; };
+  const current = playerIcon(pl, i);
+  const grid = h("div", { class: "icon-grid", role: "listbox", "aria-label": "Icons" }, TEAM_ICONS.map(([mark, name]) =>
+    h("button", { type: "button", class: "icon-pick" + (mark === current ? " on" : ""), role: "option",
+      "aria-selected": mark === current ? "true" : "false", "aria-label": name, title: name,
+      onclick: () => { pl.icon = mark; savePlayers(); close(); renderSetup(); } }, mark)));
+  $("#modal").replaceChildren(h("div", { class: "sheet icons" },
+    h("h3", { text: `Icon for ${pl.name}` }),
+    h("p", { class: "muted", text: "Tap a picture. It shows on the TV, the host phone, and the buzzers." }),
+    grid,
+    h("button", { type: "button", class: "btn", onclick: close }, "Close")));
+  $("#modal").hidden = false;
+}
 
 // ------------------------------------------------------------------------------------------------ home (back to setup) and All Turk's Puzzles
 let leaveTo = null;
@@ -2705,5 +2740,5 @@ else if (urlCode) startRemote(urlCode, "player");
 if (window.__WHATIS_TEST__) window.__WHATIS_TEST__({
   S, parseSheet, chooseBonus, apply, startGame, renderShow, controlItems, buildIndex, gameInProgress, goHome,
   startRemote, startHost, startPeerTV, leaveGame, onPageWake, manualReconnect, safeSend, linkBroken, LS, CID,
-  qrMatrix, joinUrl, urlRoomCode, sendBuzz, isLockedOut,
+  qrMatrix, joinUrl, urlRoomCode, sendBuzz, isLockedOut, sendFull, playerIcon, applySkin, openIconPicker, renderAll,
 });
