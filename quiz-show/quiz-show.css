@@ -172,6 +172,8 @@ details summary { cursor: pointer; font-weight: 600; }
 .rank .pts { color: var(--gold); font-size: 5vh; }
 #controls { flex: none; display: flex; gap: .8vw; align-items: center; overflow-x: auto; padding-top: 1.2vh;
             height: 13vh; -webkit-overflow-scrolling: touch; }
+#controls .locks { flex: none; flex-wrap: nowrap; height: 10vh; }
+#controls .locks .c { height: 8vh; font-size: max(12px, 2.1vh); padding: 0 1.1vw; }
 #controls .c { font-size: 3.4vh; height: 10vh; padding: 0 1.6vw; border-radius: 1.4vh; }
 #controls .judge { height: 10vh; padding: 0 .6vw; border-radius: 1.4vh; }
 #controls .judge .c { height: 8vh; font-size: 3.6vh; padding: 0 1.2vw; }
@@ -193,11 +195,34 @@ details summary { cursor: pointer; font-weight: 600; }
            border-radius: 999px; border: 0; background: #fff; font-size: max(26px, 5.4vh); font-weight: 900; line-height: 1;
            color: var(--blue); box-shadow: 0 .4vh 0 var(--line); z-index: 6; }
 #menuBtn:active { background: #eef3ff; }
-#tvcode { position: absolute; top: 1.4vh; left: max(1.4vw, env(safe-area-inset-left)); font-size: 2.3vh; line-height: 1.25;
-          color: var(--muted); max-width: 15vw; overflow: hidden; }
-#tvcode b { color: var(--gold-ink); letter-spacing: .3vw; font-size: 3.4vh; }
-#tvcode div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#tvcode .sigs { font-size: 2vh; }
+#tvcode { position: absolute; top: 0.8vh; left: max(0.4vw, env(safe-area-inset-left)); z-index: 5;
+          display: flex; align-items: flex-start; gap: 6px; max-width: min(46vw, 360px);
+          color: var(--muted); font-size: 2.2vh; line-height: 1.2; }
+#tvcode b { color: var(--gold-ink); letter-spacing: .12em; font-size: 3.2vh; }
+#tvcode .qrtext { min-width: 0; }
+#tvcode .qrtext div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tvcode .sigs { font-size: 1.8vh; }
+#tvcode .qrhit { flex: none; width: max(64px, 12vh); height: max(74px, 13.6vh); padding: 3px 3px 0;
+                 display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+                 background: #fff; border: 0; border-radius: 8px; box-shadow: 0 2px 0 rgba(0, 0, 0, .28); }
+#tvcode .qrhit svg { flex: 1 1 auto; width: 100%; min-height: 0; display: block; }
+#tvcode .qrhit span { flex: none; background: var(--gold); color: #1b1b1b; font-weight: 900;
+                      font-size: max(11px, 1.5vh); line-height: 1.15; text-align: center;
+                      border-radius: 0 0 5px 5px; padding: 2px 0 3px; }
+#qrover { position: fixed; inset: 0; z-index: 40; background: rgba(8, 12, 28, .72);
+          display: flex; align-items: center; justify-content: center; padding: 2vh; }
+#qrover .qrcard { background: #fff; color: #14213d; border-radius: 18px; padding: 2vh 2.2vw;
+                  display: flex; flex-direction: column; align-items: center; gap: 0.8vh;
+                  max-width: min(92vw, 760px); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); }
+#qrover h3 { margin: 0; font-size: max(22px, 4vh); font-weight: 900; color: #14213d; }
+#qrover #qrbig { width: min(62vh, 70vw); height: min(62vh, 70vw); background: #fff; }
+#qrover #qrbig svg { width: 100%; height: 100%; display: block; }
+#qrover #qrbits { font-size: max(28px, 6vh); font-weight: 900; letter-spacing: .18em; line-height: 1; color: #14213d; }
+#qrover p { margin: 0; font-size: max(15px, 2.2vh); font-weight: 700; text-align: center; max-width: 28em; color: #243056; }
+#qrclose { border: 0; background: #1f4fbf; color: #fff; font: inherit; font-weight: 900;
+           font-size: max(16px, 2.6vh); border-radius: 999px; min-height: 48px; padding: 8px 28px; margin-top: 0.4vh; }
+.locks { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.c.lock.on { background: #7a1f1f; color: #fff; box-shadow: 0 .45vh 0 #4a1010; }
 /* who has a buzzer phone, just under the scores, so a dropout is obvious and the clue stays clear */
 #bzrow { flex: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
          gap: 6px 8px; margin: 0.5vh 0 0; max-width: 100%; }
@@ -213,6 +238,8 @@ details summary { cursor: pointer; font-weight: 600; }
 #bzrow .bz.on .st { color: #086b34; }
 #bzrow .bz.off i { background: transparent; box-shadow: inset 0 0 0 0.16em #b4232f; }
 #bzrow .bz.off .st { color: #b4232f; }
+#bzrow .bz.lock i { background: #b4232f; box-shadow: 0 0 0 0.18em rgba(180, 35, 47, .18); }
+#bzrow .bz.lock .st { color: #b4232f; }
 #rotate { display: none; }
 @media (orientation: portrait) {
   /* The menu is much wider upright. Put the score cards under it so the names keep their width. */
@@ -245,6 +272,12 @@ details summary { cursor: pointer; font-weight: 600; }
 #host .hscore .hn span { font-size: 17px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #host .hscore b { color: var(--points); font-size: 27px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
 #host .hscore.hot { border-color: var(--gold); }
+#host .hscore.locked { border-color: #b4232f; }
+#host .locktag { font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: #b4232f; }
+#host .locks { width: 100%; }
+#host .locks .c { min-height: 44px; font-size: 15px; flex: 1 1 120px; }
+#host .sitout { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: #fde8e8; color: #7a1a1a;
+                font-weight: 900; font-size: 16px; line-height: 1.3; }
 #host .hboard { display: grid; gap: 4px; margin: 12px 0; }
 #host .hcat { font-size: 11px; font-weight: 700; text-transform: uppercase; text-align: center; background: var(--cat);
               border-radius: 6px; padding: 4px 2px; overflow: hidden; display: flex; align-items: center; justify-content: center;
@@ -264,6 +297,7 @@ details summary { cursor: pointer; font-weight: 600; }
 #host .ctl { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 #host.remote .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 12px; }
 #host.remote .ctl > * { grid-column: 1 / -1; }             /* a player's row (and notes) across the screen */
+#host.remote .ctl > .locks { grid-column: 1 / -1; }
 #host.remote .ctl > .c { grid-column: auto; }              /* other buttons two to a row */
 #host.remote .ctl > .c.go { grid-column: 1 / -1; }         /* the next step across the screen */
 #host.remote .ctl > .c.pair { grid-column: auto; }         /* Open buzzers | Show question */
@@ -518,6 +552,10 @@ body[data-view="show"] .hhome .hi { font-size: max(16px, 2.8vh); }
 :root[data-skin="christmas"] #bzrow .bz.on i, :root[data-skin="easter"] #bzrow .bz.on i { background: #9cf0c0; box-shadow: 0 0 0 0.18em rgba(156, 240, 192, .25); }
 :root[data-skin="christmas"] #bzrow .bz.off .st, :root[data-skin="easter"] #bzrow .bz.off .st { color: #ffc1c1; }
 :root[data-skin="christmas"] #bzrow .bz.off i, :root[data-skin="easter"] #bzrow .bz.off i { background: transparent; box-shadow: inset 0 0 0 0.16em #ffb4b4; }
+:root[data-skin="christmas"] #bzrow .bz.lock .st, :root[data-skin="easter"] #bzrow .bz.lock .st { color: #ffb4b4; }
+:root[data-skin="christmas"] #bzrow .bz.lock i, :root[data-skin="easter"] #bzrow .bz.lock i { background: #ffb4b4; box-shadow: 0 0 0 0.18em rgba(255, 180, 180, .25); }
+:root[data-skin="christmas"] #host .sitout, :root[data-skin="easter"] #host .sitout { background: rgba(0, 0, 0, .28); color: #ffd0d0; }
+:root[data-skin="christmas"] #host .locktag, :root[data-skin="easter"] #host .locktag { color: #ffb4b4; }
 :root[data-skin="christmas"] #host .linkhint, :root[data-skin="easter"] #host .linkhint { color: #ffe08a; background: rgba(0, 0, 0, .28); border-color: rgba(255, 224, 138, .45); }
 :root[data-skin="christmas"] .card, :root[data-skin="easter"] .card { border-color: transparent; }
 :root[data-skin="christmas"] .c.pair:not(.buzzopen):not(.go),

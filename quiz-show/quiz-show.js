@@ -11,7 +11,7 @@
  */
 "use strict";
 
-const VERSION = "2026-12-24";
+const VERSION = "2026-12-26";
 const SHEET_EXT = /\.(xlsx|xlsm|xls|numbers|csv|ods)$/i;
 const IMG_EXT = /\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i;
 const VID_EXT = /\.(mp4|m4v|mov|webm)$/i;
@@ -443,6 +443,10 @@ function buzzers() {          // the players who have a buzzer phone linked
   }
   return S.joined || [];
 }
+function isLockedOut(i) {     // the host sat this player out of buzzing (not the brief early-buzz lock)
+  const list = S.play && S.play.lockedOut;
+  return Array.isArray(list) && list.includes(i);
+}
 function newBuzz(auto) { return { open: !!auto, winner: null, locked: {} }; }
 function startTimer(t, secs) { t.timerSecs = secs; t.timerEnd = secs > 0 ? Date.now() + secs * 1000 : null; }
 function activeTimer() {
@@ -465,7 +469,7 @@ function apply(a) {
       const bonus = p.bonus.includes(a.id);
       clearBuzzRace();
       p.cur = { id: a.id, stage: bonus ? "bonus" : "clue", judged: {}, player: null, bet: null, timerEnd: null,
-                buzz: newBuzz(!bonus && S.settings.buzzOpen === "auto" && buzzers().length > 0) };
+                buzz: newBuzz(!bonus && S.settings.buzzOpen === "auto" && buzzers().some((i) => !isLockedOut(i))) };
       if (p.cur.buzz.open) p.cur.buzz.openedAt = Date.now();
       if (!bonus) startTimer(p.cur, S.settings.timer);
       break;
@@ -477,7 +481,7 @@ function apply(a) {
       break;
     case "buzz": {          // from a player's phone (the player is the phone's, never the message's)
       const c = p.cur, i = a.player;
-      if (!c || c.stage !== "clue" || c.player != null || c.judged[i] || !c.buzz || c.buzz.winner != null) { changed = false; break; }
+      if (!c || c.stage !== "clue" || c.player != null || c.judged[i] || !c.buzz || c.buzz.winner != null || isLockedOut(i)) { changed = false; break; }
       const now = Date.now();
       let at = Number(a.at);                                // when it was pressed (the TV phone's clock), else now
       if (!Number.isFinite(at) || at > now || at < now - 3000) at = now;
@@ -529,7 +533,7 @@ function apply(a) {
       if (a.right) { c.stage = "question"; c.timerEnd = null; if (c.buzz) c.buzz.open = false; }
       else if (c.buzz && c.player == null) {                 // wrong: the buzzers open again for the others
         c.buzz.winner = null;
-        c.buzz.open = buzzers().some((i) => !c.judged[i]);
+        c.buzz.open = buzzers().some((i) => !c.judged[i] && !isLockedOut(i));
         c.buzz.openedAt = Date.now();
       }
       break;
@@ -587,11 +591,21 @@ function apply(a) {
       else t.timerEnd = null;
       break;
     }
+    case "lockout": {   // host sat one player out of buzzing; scores and the final are left alone
+      const i = Number(a.player);
+      if (!Number.isInteger(i) || i < 0 || i >= p.scores.length) { changed = false; break; }
+      const cur = (Array.isArray(p.lockedOut) ? p.lockedOut : []).filter((x) => Number.isInteger(x) && x >= 0 && x < p.scores.length);
+      if (!!a.on === cur.includes(i)) { changed = false; break; }
+      p.lockedOut = (a.on ? cur.concat(i) : cur.filter((x) => x !== i)).sort((x, y) => x - y);
+      break;
+    }
     case "undo": {
+      const keep = Array.isArray(p.lockedOut) ? p.lockedOut.slice() : [];
       const prev = S.history.pop();
       if (!prev) { toast("Nothing to undo."); return; }
       clearBuzzRace();                                 // a press still in the 250 ms window must not land on the restored clue
       S.play = JSON.parse(prev);
+      S.play.lockedOut = keep;                         // a lock is not an undo step, and undo does not clear one
       savePlay(); renderAll(); broadcast();
       return;
     }
@@ -599,7 +613,7 @@ function apply(a) {
       changed = false;
   }
   if (!changed) return;
-  if (!["timer", "buzz", "finalBet", "finalAnswer", "settings"].includes(a.type)) { S.history.push(before); if (S.history.length > 60) S.history.shift(); }
+  if (!["timer", "buzz", "finalBet", "finalAnswer", "settings", "lockout"].includes(a.type)) { S.history.push(before); if (S.history.length > 60) S.history.shift(); }
   savePlay(); renderAll(); broadcast();
 }
 
@@ -615,7 +629,7 @@ function decideBuzz() {
   S.cands = []; S.candTimer = null;
   const p = S.play, c = p && p.cur;
   if (!c || c.stage !== "clue" || c.player != null || !c.buzz || c.buzz.winner != null || !c.buzz.open) return;
-  const ok = cands.filter((x) => x.id === c.id && !c.judged[x.i]).sort((a, b) => a.at - b.at);
+  const ok = cands.filter((x) => x.id === c.id && !c.judged[x.i] && !isLockedOut(x.i)).sort((a, b) => a.at - b.at);
   if (!ok.length) return;
   c.buzz.winner = ok[0].i; c.buzz.open = false;
   buzzSound();
@@ -1133,11 +1147,303 @@ function hotPlayer() {          // the player answering now: the bonus player, o
   if (c.player != null) return c.player;
   return c.buzz && c.buzz.winner != null ? c.buzz.winner : null;
 }
+/* A QR code drawn on this page (no image server). Byte mode, the smallest version
+   that fits, error correction Q when it can, so a phone across the room can scan it. */
+const QR_SPEC = {
+  L: [null,
+    [7, 1, 19, 0, 0], [10, 1, 34, 0, 0], [15, 1, 55, 0, 0], [20, 1, 80, 0, 0], [26, 1, 108, 0, 0],
+    [18, 2, 68, 0, 0], [20, 2, 78, 0, 0], [24, 2, 97, 0, 0], [30, 2, 116, 0, 0], [18, 2, 68, 2, 69]],
+  M: [null,
+    [10, 1, 16, 0, 0], [16, 1, 28, 0, 0], [26, 1, 44, 0, 0], [18, 2, 32, 0, 0], [24, 2, 43, 0, 0],
+    [16, 4, 27, 0, 0], [18, 4, 31, 0, 0], [22, 2, 38, 2, 39], [22, 3, 36, 2, 37], [26, 4, 43, 1, 44]],
+  Q: [null,
+    [13, 1, 13, 0, 0], [22, 1, 22, 0, 0], [18, 2, 17, 0, 0], [26, 2, 24, 0, 0], [18, 2, 15, 2, 16],
+    [24, 4, 19, 0, 0], [18, 2, 14, 4, 15], [22, 4, 18, 2, 19], [20, 4, 16, 4, 17], [24, 6, 19, 2, 20]],
+};
+const QR_ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+const QR_EC_BITS = { L: 1, M: 0, Q: 3 };
+const QR_EXP = new Uint8Array(512), QR_LOG = new Uint8Array(256);
+(() => {
+  let x = 1;
+  for (let i = 0; i < 255; i++) { QR_EXP[i] = x; QR_LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) QR_EXP[i] = QR_EXP[i - 255];
+})();
+const qrMul = (a, b) => (a && b ? QR_EXP[QR_LOG[a] + QR_LOG[b]] : 0);
+const qrRsCache = {};
+function qrRsCoef(degree) {
+  if (qrRsCache[degree]) return qrRsCache[degree];
+  const coef = new Array(degree).fill(0);
+  coef[degree - 1] = 1;
+  let root = 1;
+  for (let i = 0; i < degree; i++) {
+    for (let j = 0; j < degree; j++) {
+      coef[j] = qrMul(coef[j], root);
+      if (j + 1 < degree) coef[j] ^= coef[j + 1];
+    }
+    root = qrMul(root, 2);
+  }
+  qrRsCache[degree] = coef;
+  return coef;
+}
+function qrRsRemainder(coef, data) {
+  const result = new Array(coef.length).fill(0);
+  for (const b of data) {
+    const factor = b ^ result[0];
+    result.copyWithin(0, 1);
+    result[result.length - 1] = 0;
+    for (let i = 0; i < result.length; i++) result[i] ^= qrMul(coef[i], factor);
+  }
+  return result;
+}
+function qrUtf8(text) {
+  const out = [];
+  for (let i = 0; i < text.length; i++) {
+    let c = text.charCodeAt(i);
+    if (c >= 0xD800 && c <= 0xDBFF && i + 1 < text.length) {
+      const n = text.charCodeAt(i + 1);
+      if (n >= 0xDC00 && n <= 0xDFFF) { c = 0x10000 + ((c - 0xD800) << 10) + (n - 0xDC00); i++; }
+    }
+    if (c < 0x80) out.push(c);
+    else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+    else if (c < 0x10000) out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    else out.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+  }
+  return out;
+}
+function qrPick(len) {
+  for (const level of ["Q", "M", "L"]) {
+    for (let version = 1; version <= 10; version++) {
+      const spec = QR_SPEC[level][version];
+      const total = spec[1] * spec[2] + spec[3] * spec[4];
+      const bits = 4 + (version <= 9 ? 8 : 16) + 8 * len;
+      if (Math.ceil(bits / 8) <= total) return { level, version, spec, total };
+    }
+  }
+  return null;
+}
+function qrDataBytes(raw, version, total) {
+  const bits = [];
+  const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  push(0b0100, 4);
+  push(raw.length, version <= 9 ? 8 : 16);
+  for (const b of raw) push(b, 8);
+  const cap = total * 8;
+  const term = Math.min(4, Math.max(0, cap - bits.length));
+  if (term) push(0, term);
+  while (bits.length % 8) bits.push(0);
+  const pads = [0xEC, 0x11];
+  let p = 0;
+  while (bits.length + 8 <= cap) push(pads[p++ % 2], 8);
+  const out = [];
+  for (let i = 0; i < bits.length; i += 8) {
+    let v = 0;
+    for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+    out.push(v);
+  }
+  return out;
+}
+function qrInterleave(codewords, spec) {
+  const ecLen = spec[0], groups = [[spec[1], spec[2]]];
+  if (spec[3]) groups.push([spec[3], spec[4]]);
+  const coef = qrRsCoef(ecLen), blocks = [];
+  let off = 0;
+  for (const [count, len] of groups) {
+    for (let i = 0; i < count; i++) {
+      const data = codewords.slice(off, off + len);
+      off += len;
+      blocks.push({ data, ec: qrRsRemainder(coef, data) });
+    }
+  }
+  const out = [], max = Math.max(...blocks.map((b) => b.data.length));
+  for (let i = 0; i < max; i++) for (const b of blocks) if (i < b.data.length) out.push(b.data[i]);
+  for (let i = 0; i < ecLen; i++) for (const b of blocks) out.push(b.ec[i]);
+  return out;
+}
+function qrFormatBits(level, mask) {
+  const data = (QR_EC_BITS[level] << 3) | mask;
+  let rem = data;
+  for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+  return ((data << 10) | rem) ^ 0x5412;
+}
+function qrVersionBits(version) {
+  let rem = version;
+  for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+  return (version << 12) | rem;
+}
+const QR_MASKS = [
+  (x, y) => ((x + y) & 1) === 0,
+  (x, y) => (y & 1) === 0,
+  (x, y) => x % 3 === 0,
+  (x, y) => (x + y) % 3 === 0,
+  (x, y) => (((y >> 1) + Math.floor(x / 3)) & 1) === 0,
+  (x, y) => ((x * y) % 2 + (x * y) % 3) === 0,
+  (x, y) => (((x * y) % 2 + (x * y) % 3) & 1) === 0,
+  (x, y) => ((((x + y) & 1) + (x * y) % 3) & 1) === 0,
+];
+function qrPenalty(grid) {
+  const n = grid.length;
+  let score = 0;
+  const runs = (line) => {
+    let s = 0, run = 1;
+    for (let i = 1; i < line.length; i++) {
+      if (line[i] === line[i - 1]) { run++; if (run === 5) s += 3; else if (run > 5) s += 1; }
+      else run = 1;
+    }
+    return s;
+  };
+  const finderish = (line) => {
+    let s = 0;
+    for (let i = 0; i + 10 < line.length; i++) {
+      const a = line.slice(i, i + 11).join("");
+      if (a === "00001011101" || a === "10111010000") s += 40;
+    }
+    return s;
+  };
+  for (let y = 0; y < n; y++) score += runs(grid[y]) + finderish(grid[y]);
+  for (let x = 0; x < n; x++) {
+    const col = [];
+    for (let y = 0; y < n; y++) col.push(grid[y][x]);
+    score += runs(col) + finderish(col);
+  }
+  for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) {
+    const v = grid[y][x];
+    if (v === grid[y][x + 1] && v === grid[y + 1][x] && v === grid[y + 1][x + 1]) score += 3;
+  }
+  let dark = 0;
+  for (const row of grid) for (const v of row) dark += v;
+  score += 10 * Math.floor(Math.abs(dark * 100 / (n * n) - 50) / 5);
+  return score;
+}
+function qrMatrix(text) {
+  const raw = qrUtf8(String(text));
+  const picked = qrPick(raw.length);
+  if (!picked) return null;
+  const { level, version, spec, total } = picked;
+  const bytes = qrInterleave(qrDataBytes(raw, version, total), spec);
+  const n = 17 + 4 * version;
+  const grid = range(n).map(() => new Array(n).fill(0));
+  const func = range(n).map(() => new Array(n).fill(false));
+  const finder = (x0, y0) => {
+    for (let dy = -1; dy <= 7; dy++) for (let dx = -1; dx <= 7; dx++) {
+      const x = x0 + dx, y = y0 + dy;
+      if (x < 0 || y < 0 || x >= n || y >= n) continue;
+      const on = dx >= 0 && dx <= 6 && dy >= 0 && dy <= 6 &&
+        (dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4));
+      grid[y][x] = on ? 1 : 0;
+      func[y][x] = true;
+    }
+  };
+  finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+  for (let i = 0; i < n; i++) {
+    if (!func[6][i]) { grid[6][i] = i % 2 === 0 ? 1 : 0; func[6][i] = true; }
+    if (!func[i][6]) { grid[i][6] = i % 2 === 0 ? 1 : 0; func[i][6] = true; }
+  }
+  const pos = QR_ALIGN[version], last = pos.length - 1;
+  for (let i = 0; i < pos.length; i++) for (let j = 0; j < pos.length; j++) {
+    if ((i === 0 && j === 0) || (i === 0 && j === last) || (i === last && j === 0)) continue;
+    const cx = pos[j], cy = pos[i];
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      grid[cy + dy][cx + dx] = Math.max(Math.abs(dx), Math.abs(dy)) !== 1 ? 1 : 0;
+      func[cy + dy][cx + dx] = true;
+    }
+  }
+  grid[n - 8][8] = 1; func[n - 8][8] = true;
+  const reserve = (x, y) => { if (x >= 0 && y >= 0 && x < n && y < n) func[y][x] = true; };
+  for (let i = 0; i <= 8; i++) { if (i !== 6) { reserve(8, i); reserve(i, 8); } }
+  for (let i = 0; i < 8; i++) reserve(n - 1 - i, 8);
+  for (let i = 0; i < 7; i++) reserve(8, n - 7 + i);
+  if (version >= 7) {
+    const bits = qrVersionBits(version);
+    for (let i = 0; i < 18; i++) {
+      const on = (bits >>> i) & 1;
+      const a = n - 11 + (i % 3), b = Math.floor(i / 3);
+      grid[b][a] = on; func[b][a] = true;
+      grid[a][b] = on; func[a][b] = true;
+    }
+  }
+  const data = range(n).map(() => new Array(n).fill(0));
+  let bitI = 0;
+  for (let right = n - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let vert = 0; vert < n; vert++) {
+      for (let j = 0; j < 2; j++) {
+        const x = right - j;
+        const y = ((right + 1) & 2) === 0 ? n - 1 - vert : vert;
+        if (!func[y][x] && bitI < bytes.length * 8) {
+          data[y][x] = (bytes[bitI >> 3] >> (7 - (bitI & 7))) & 1;
+          bitI++;
+        }
+      }
+    }
+  }
+  let best = null, bestScore = Infinity;
+  for (let mask = 0; mask < 8; mask++) {
+    const fn = QR_MASKS[mask];
+    const painted = range(n).map((y) => range(n).map((x) => (func[y][x] ? grid[y][x] : data[y][x] ^ (fn(x, y) ? 1 : 0))));
+    const bits = qrFormatBits(level, mask);
+    const bit = (i) => (bits >>> i) & 1;
+    for (let i = 0; i <= 5; i++) painted[i][8] = bit(i);
+    painted[7][8] = bit(6); painted[8][8] = bit(7); painted[8][7] = bit(8);
+    for (let i = 9; i < 15; i++) painted[8][14 - i] = bit(i);
+    for (let i = 0; i < 8; i++) painted[8][n - 1 - i] = bit(i);
+    for (let i = 8; i < 15; i++) painted[n - 15 + i][8] = bit(i);
+    painted[n - 8][8] = 1;
+    const score = qrPenalty(painted);
+    if (score < bestScore) { bestScore = score; best = painted; }
+  }
+  return best;
+}
+function qrSvg(text) {
+  const m = qrMatrix(text);
+  if (!m) return null;
+  const NS = "http://www.w3.org/2000/svg", n = m.length, q = 4, s = n + q * 2;
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${s} ${s}`);
+  svg.setAttribute("shape-rendering", "crispEdges");
+  svg.setAttribute("aria-hidden", "true");
+  const bg = document.createElementNS(NS, "rect");
+  bg.setAttribute("width", String(s)); bg.setAttribute("height", String(s)); bg.setAttribute("fill", "#fff");
+  const path = document.createElementNS(NS, "path");
+  let d = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m[y][x]) d += `M${x + q} ${y + q}h1v1h-1z`;
+  path.setAttribute("d", d); path.setAttribute("fill", "#111");
+  svg.append(bg, path);
+  return svg;
+}
+function joinUrl() {
+  const base = location.origin + location.pathname;
+  const code = String(S.code || "").trim().toUpperCase();
+  return /^[A-Z]{4}$/.test(code) ? base + "?code=" + code : base;
+}
+function urlRoomCode() {
+  try {
+    const code = String(new URLSearchParams(location.search).get("code") || "").trim().toUpperCase();
+    return /^[A-Z]{4}$/.test(code) ? code : "";
+  } catch (e) { return ""; }
+}
+function showJoinQr() {
+  const url = joinUrl();
+  const box = $("#qrbig");
+  if (box && box.dataset.url !== url) {
+    box.dataset.url = url;
+    const svg = qrSvg(url);
+    box.replaceChildren(svg || h("div", { text: url }));
+  }
+  const bits = $("#qrbits");
+  if (bits) bits.textContent = /^[A-Z]{4}$/.test(String(S.code || "")) ? S.code : "";
+  const over = $("#qrover");
+  if (over) over.hidden = false;
+}
+function closeJoinQr() {
+  const over = $("#qrover");
+  if (over) over.hidden = true;
+}
+
 function renderCode() {
   const el = $("#tvcode");
-  const on = S.role === "tv" || S.role === "one";
-  el.hidden = !on;
-  if (!on) return;
+  const show = S.role === "tv" || S.role === "one";
+  el.hidden = !show;
+  if (!show) { closeJoinQr(); return; }
   const hosts = S.conns.filter((c) => c.open && c.whatisRole === "host").length;
   const bz = buzzers(), total = Object.values(buzzerCounts()).reduce((a, b) => a + b, 0);
   el.title = bz.length ? `Buzzers: ${bz.map((i) => pname(i) + phones(i)).join(", ")}` : "";
@@ -1148,9 +1454,19 @@ function renderCode() {
   const statusText = hosts && S.tvStatus && S.tvStatus !== "ready" ? `host ✓ · ${S.tvStatus}` : (hosts ? "host ✓" : S.tvStatus);
   const lines = [h("div", { text: [statusText, total ? `${total} buzzer${total > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ") })];
   if (sigText) lines.push(h("div", { class: "sigs", text: sigText }));
-  el.replaceChildren("Code ", h("b", { text: S.code || "...." }), ...lines);
+  const url = joinUrl();
+  const svg = qrSvg(url);
+  const qrBtn = h("button", { type: "button", class: "qrhit", onclick: showJoinQr,
+    "aria-label": "Enlarge the QR code so the room can scan to join" }, svg, h("span", { text: "Enlarge" }));
+  el.replaceChildren(qrBtn, h("div", { class: "qrtext" }, "Code ", h("b", { text: S.code || "...." }), ...lines));
+  if (show) syncOpenQr();
   renderBuzzRow();
   fitScoreRow();
+}
+function syncOpenQr() {
+  const over = $("#qrover");
+  if (!over || over.hidden) return;
+  showJoinQr();
 }
 /* Under the scores once buzzer phones are part of this game: the TV-phone setup, or a one-phone
    game after a buzzer has joined. A later dropout stays on the row as "no phone". */
@@ -1164,15 +1480,17 @@ function renderBuzzRow() {
   el.hidden = !on;
   if (!on) { el.dataset.key = ""; return; }
   const counts = buzzerCounts();
-  const key = range(S.play.scores.length).map((i) => `${i}:${counts[i] || 0}:${pname(i)}`).join("|");
+  const locked = new Set(S.play.lockedOut || []);
+  const key = range(S.play.scores.length).map((i) => `${i}:${counts[i] || 0}:${locked.has(i) ? 1 : 0}:${pname(i)}`).join("|");
   if (el.dataset.key === key) return;
   el.dataset.key = key;
   el.replaceChildren(h("span", { class: "bzlabel", text: "Buzzers" }), ...range(S.play.scores.length).map((i) => {
     const n = counts[i] || 0;
     const connected = n > 0;
-    const state = n > 1 ? `${n} phones` : connected ? "phone on" : "no phone";
-    return h("span", { class: "bz " + (connected ? "on" : "off"),
-      title: connected ? `${pname(i)} has a buzzer phone connected` : `${pname(i)} has no buzzer phone` },
+    const sitting = locked.has(i);
+    const state = sitting ? "locked out" : n > 1 ? `${n} phones` : connected ? "phone on" : "no phone";
+    return h("span", { class: "bz " + (sitting ? "lock" : connected ? "on" : "off"),
+      title: sitting ? `${pname(i)} is locked out of buzzing` : connected ? `${pname(i)} has a buzzer phone connected` : `${pname(i)} has no buzzer phone` },
       h("i", { "aria-hidden": "true" }),
       h("span", { class: "nm", text: pname(i) }),
       h("span", { class: "st", text: state }));
@@ -1181,14 +1499,34 @@ function renderBuzzRow() {
 const sigMs = (ms) => (ms == null ? "" : ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${Math.round(ms)} ms`);
 
 // ---------------- the buttons (bottom of the TV screen in one-phone mode; the host's phone when linked)
+function lockoutBar() {
+  const p = S.play;
+  if (!p || p.round === "end" || !p.scores) return null;
+  const locked = new Set(p.lockedOut || []);
+  return h("div", { class: "locks" }, range(p.scores.length).map((i) => {
+    const on = locked.has(i);
+    return h("button", { type: "button", class: "c lock" + (on ? " on" : ""), "data-player": String(i),
+      "aria-pressed": on ? "true" : "false",
+      title: on ? `Let ${pname(i)} buzz again` : `Lock ${pname(i)} out of buzzing`,
+      onclick: () => act({ type: "lockout", player: i, on: !on }) },
+      on ? `Unlock ${pname(i)}` : `Lock ${pname(i)}`);
+  }));
+}
 function controlItems() {
   const p = S.play, items = [];
+  const pack = (list) => {
+    const bar = lockoutBar();
+    if (!bar) return list;
+    if (S.role === "host") list.unshift(bar);
+    else list.push(bar);
+    return list;
+  };
   const B = (text, a, cls, dis) => h("button", { class: "c " + (cls || ""), disabled: dis, onclick: () => act(a) }, text);
   if (!(p.cur && p.cur.stage === "bonus")) S.ui.bonusPlayer = null;
   if (p.round === "end") {
     items.push(S.role === "host" ? h("button", { class: "c go", onclick: () => leaveGame(false) }, "Disconnect")
                                  : h("button", { class: "c go", onclick: () => leaveGame(true) }, "New game / setup"));
-    return items;
+    return pack(items);
   }
   if (p.round === "final") {
     const f = p.final;
@@ -1203,13 +1541,13 @@ function controlItems() {
       const all = f.players.every((i) => f.judged[i]);
       items.push(B("Final scores", { type: "end" }, all ? "go" : ""));
     }
-    return items;
+    return pack(items);
   }
   if (p.cur) {
     const c = p.cur;
-    if (c.stage === "bonus") return [bonusItem()];
+    if (c.stage === "bonus") return pack([bonusItem()]);
     const b = c.buzz;
-    const canOpen = c.stage === "clue" && c.player == null && b && !b.open && b.winner == null && buzzers().some((i) => !c.judged[i]);
+    const canOpen = c.stage === "clue" && c.player == null && b && !b.open && b.winner == null && buzzers().some((i) => !c.judged[i] && !isLockedOut(i));
     if (canOpen) items.push(B("Open buzzers", { type: "openBuzz" }, "buzzopen pair"));   // green, beside Show question
     if (c.stage === "clue" && c.player == null && !buzzers().length && S.role !== "host")   // the host's card says it too
       items.push(h("span", { class: "note", text: "No buzzer phones joined" }));
@@ -1220,15 +1558,15 @@ function controlItems() {
     for (const i of who) items.push(judgeItem(i, c));
     if (c.stage === "clue") items.push(c.timerEnd ? B("Stop timer", { type: "timer", on: false }) : B("Start timer", { type: "timer", on: true }));
     items.push(B("Board", { type: "close" }, c.stage === "question" ? "go" : ""));
-    return items;
+    return pack(items);
   }
   if (roundDone()) {
     const nx = nextRound(p.round);
     items.push(B(nx === "second" ? "Start the second round" : nx === "final" ? "Go to the final" : "Final scores", { type: "next" }, "go"));
-    return items;
+    return pack(items);
   }
   if (S.role === "one") items.push(h("span", { class: "note", text: "Tap a square" }));
-  return items;
+  return pack(items);
 }
 function judgeItem(i, c) {
   const res = c.judged[i];
@@ -1366,8 +1704,9 @@ function renderHost() {
   }
   const hot = hotPlayer(), bz = buzzers(), left = [];
   left.push(h("div", { class: "hscores" }, range(p.scores.length).map((i) =>
-    h("div", { class: "hscore" + (hot === i ? " hot" : ""), style: `--pc:${COLORS[i]}` },
+    h("div", { class: "hscore" + (hot === i ? " hot" : "") + (isLockedOut(i) ? " locked" : ""), style: `--pc:${COLORS[i]}` },
       h("span", { class: "hn" }, face(i), h("span", { text: pname(i) + phones(i) })),
+      isLockedOut(i) ? h("span", { class: "locktag", text: "locked out" }) : null,
       h("b", { text: fmt(p.scores[i]) })))));
   const card = (label, c, extra) => h("div", { class: "qcard" }, h("div", { class: "lbl", text: label }),
     h("div", { class: "clue", text: c.answer }),
@@ -1425,7 +1764,7 @@ function renderPlayer() {
   const c = p && p.cur, f = p && p.final;
   const lockedFor = c && c.buzz && me != null ? (c.buzz.locked[me] || 0) - tvNow : 0;
   // redraw only when something this screen shows has changed (so typing is not wiped out)
-  const key = JSON.stringify([S.hostStatus, S.linkHint, !!(S.hostConn && S.hostConn.open), me, !!S.game, p && p.round, p && p.scores,
+  const key = JSON.stringify([S.hostStatus, S.linkHint, !!(S.hostConn && S.hostConn.open), me, !!S.game, p && p.round, p && p.scores, p && p.lockedOut,
     c && [c.id, c.stage, c.player, c.judged[me], c.buzz && [c.buzz.open, c.buzz.winner]], lockedFor > 0,
     f && [f.stage, f.players, (f.sub || {})[me], f.judged[me]], me == null ? S.counts : null, S.rules, players().map((x) => x && x.name)]);
   if (key === S.playerKey) return;
@@ -1455,16 +1794,24 @@ function renderPlayer() {
   kids.push(h("div", { class: "me" }, face(me), h("div", {}, h("div", { class: "nm", text: pname(me) }),
     h("div", { class: "pts" + (p.scores[me] < 0 ? " neg" : ""), text: fmt(p.scores[me]) }))));
   const box = (cls, text, onTap) => {
-    const b = h("button", { class: `buzz ${cls}`, onpointerdown: onTap ? (e) => { e.preventDefault(); onTap(e); } : null }, text);
+    const b = h("button", { type: "button", class: `buzz ${cls}`, disabled: cls === "locked" && !onTap,
+      onpointerdown: onTap ? (e) => { e.preventDefault(); onTap(e); } : null }, text);
     return ["ready", "open", "first", "locked"].includes(cls) ? h("div", { class: `buzzbase ${cls}` }, b) : b;
   };
   const buzz = (e) => { if (sendBuzz()) { e.currentTarget.classList.add("sent"); } };
+  const hostLocked = isLockedOut(me);
+  if (hostLocked && p.round !== "end") kids.push(h("div", { class: "sitout", text: p.round === "final"
+    ? "Your buzzer is locked out. You can still enter the final on this phone."
+    : "Sitting out for now. The host locked your buzzer." }));
   let big;
+  const answering = c && (c.player === me || (c.buzz && c.buzz.winner === me) || c.judged[me]);
   if (p.round === "end") {
     const best = Math.max(...p.scores);
     big = box(p.scores[me] === best ? "first" : "wait", p.scores[me] === best ? T("You win! 🎉", "Your team wins! 🎉") : `Game over · ${fmt(p.scores[me])}`);
   } else if (p.round === "final") {
     big = playerFinal(me);
+  } else if (hostLocked && !answering) {
+    big = box("locked", "Locked out");
   } else if (!c) {
     big = box("wait", "Wait for the clue");
   } else if (c.stage === "bonus" || c.player != null) {
@@ -1889,6 +2236,7 @@ function sendToTV(msg) {
   return false;
 }
 function sendBuzz() {              // a buzz with the time it was pressed, on both links, sent again until the TV phone confirms it
+  if (isLockedOut(S.myPlayer)) return false;
   if (!(S.hostConn && S.hostConn.open)) { toast("Not connected to the TV phone."); return false; }
   const id = Math.random().toString(36).slice(2, 10), msg = { t: "buzz", id, at: Date.now() - S.clockOffset };
   S.buzzPending = id;
@@ -2067,7 +2415,7 @@ function startGame(role, fresh) {
     S.game = JSON.parse(JSON.stringify(S.parsed.game));
     LS.set("turks-quiz-show:game", S.game);
     S.play = { round: "first", scores: Array(S.settings.count).fill(0), used: [], bonus: chooseBonus(S.game),
-               cur: null, final: null, started: new Date().toLocaleString() };
+               cur: null, final: null, lockedOut: [], started: new Date().toLocaleString() };
     S.history = [];
   }
   S.play.role = role;
@@ -2109,11 +2457,13 @@ function renderSetup() {
         SKINS.map(([v, t]) => h("option", { value: v, selected: v === S.settings.skin, text: t }))))];
 
   // joining someone else's game (host's phone, buzzer, host view): nothing else on this screen is needed
-  const codeIn = h("input", { class: "code", maxlength: 4, placeholder: "CODE", value: LS.get("turks-quiz-show:hostcode", "") || "", autocapitalize: "characters", autocomplete: "off" });
-  kids.push(h("details", { class: "card join" }, h("summary", {}, h("b", { text: "Joining a game shown on another phone? " }), h("span", { class: "muted", text: "(host's phone or buzzer)" })),
+  const urlCode = urlRoomCode();
+  const codeIn = h("input", { class: "code", maxlength: 4, placeholder: "CODE", value: urlCode || LS.get("turks-quiz-show:hostcode", "") || "", autocapitalize: "characters", autocomplete: "off" });
+  kids.push(h("details", { class: "card join", open: !!urlCode }, h("summary", {}, h("b", { text: "Joining a game shown on another phone? " }), h("span", { class: "muted", text: "(host's phone or buzzer)" })),
     h("div", { class: "row" }, h("span", { text: "Code from the top of the TV:" }), codeIn),
+    urlCode ? h("div", { class: "muted", text: "This code came from the QR code. You'll join as a buzzer. Tap Host's phone instead if you are running the game." }) : null,
     h("div", { class: "row" }, h("button", { class: "btn go", onclick: () => startHost(codeIn.value) }, "Host's phone"),
-      h("button", { class: "btn go", onclick: () => startRemote(codeIn.value, "player") }, "Buzzer (player or team)")),
+      h("button", { class: urlCode ? "btn primary" : "btn go", onclick: () => startRemote(codeIn.value, "player") }, "Buzzer (player or team)")),
     h("div", { class: "muted", text: "Not linking? Host view: load the same game below (1. The game), then:" }),
     h("div", { class: "row" }, h("button", { class: "btn", disabled: !(pr && pr.game), onclick: () => { S.role = "hostview"; view("host"); renderHostView(); } }, "Host view (not linked)"))));
 
@@ -2265,12 +2615,12 @@ function helpCard() {
       h("p", { text: "Video sound: if a video plays without sound, tap \"Tap for sound\" on the TV phone." }),
       h("p", { text: "Sounds: video sound, the timer's beep (when the clue timer is on) and the buzz-in sound. On newer iPhones they play even with the phone on silent; on older ones the beeps need the silent switch off. While mirroring, the sound comes from the TV: check its volume." })),
     h("details", {}, h("summary", { text: "Two phones (linked)" }),
-      h("p", { text: "TV phone: 4. Play > TV phone, linked > Go!. A 4-letter code shows at the top of the TV. Host's phone: open Turk's Quiz Show, tap “Joining a game shown on another phone?”, type the code, tap Host's phone. The host's phone shows the board, the question of each clue (privately), and all the buttons. Both phones need the internet (best: the same Wi-Fi). If the host's phone cannot find the TV, it keeps trying, and tells you to check the Wi-Fi and the code." }),
+      h("p", { text: "TV phone: 4. Play > TV phone, linked > Go!. A 4-letter code shows at the top of the TV, next to a QR code. Tap the QR code (Enlarge) to make it big enough to scan from across the room. A phone that scans it opens this page with the code filled in and joins as a buzzer. Host's phone: open Turk's Quiz Show, tap “Joining a game shown on another phone?”, type the code, tap Host's phone. The host's phone shows the board, the question of each clue (privately), and all the buttons. Both phones need the internet (best: the same Wi-Fi). If the host's phone cannot find the TV, it keeps trying, and tells you to check the Wi-Fi and the code." }),
       h("p", { text: "If linking does not work: run the game on the TV phone as one phone, and on the host's phone load the same game and use Host view: tap the same square to see its question." })),
     h("details", {}, h("summary", { text: "Buzzers (players' phones)" }),
       h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button. On a TV-phone game, and on a one-phone game once a buzzer has joined, the score row lists each player: green “phone on” when their buzzer phone is connected, red “no phone” when it is not. A phone that drops stays “no phone”. A team with two phones shows “2 phones”. A one-phone game with no buzzers does not show that row." }),
       h("p", { text: "Teams: set Playing as to teams and name the teams (a team photo is fun). Each team member picks the team on their own phone. All of a team's phones are one buzzer: the first of them to buzz counts for the team, and they all show \"Your team is first!\". In the final, any team member can send the team's bet and answer; every phone of the team shows what was sent, and the latest one counts. The setting Buzzer phones per player / team can allow only one phone each, so a team with more phones has no edge." }),
-      h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first to press wins: the TV phone waits a quarter of a second for presses still on the way, then beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off)." }),
+      h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first to press wins: the TV phone waits a quarter of a second for presses still on the way, then beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off). The host can also sit one player out: tap Lock next to their name (on the host's phone, or on the TV phone's buttons in a one-phone game). That buzzer stops and says it is sitting out; everyone else can still buzz. Tap Unlock to let them back in. Scores, whose turn it is, and the final are unchanged. A new game clears every lock." }),
       h("p", { text: "A buzzer phone that loses the TV phone (a lock, another app, a Wi-Fi hiccup) joins again by itself, as the same player. Coming back to the phone pings the link it already has, and only joins again if that link is dead. Reloading the page joins the same game again until you tap Leave. If the first try cannot find the TV, it keeps trying (the code may be wrong) and says to check the Wi-Fi and the code. Reconnect tries at once without leaving this screen. If the introduction service itself is not answering, the phone waits longer between tries (2 seconds, then 4, 8, 16, 32 and 60) so the service does not block this network. A phone that is already linked to the TV stays linked without it. The top of the TV shows each buzzer's signal (the round trip, for example \"Mike 40 ms\")." }),
       h("p", { text: "Screens stay on during the game: newer iPhones and iPads are asked to keep the screen on, and older ones play a tiny invisible silent video, which keeps most of them awake. If one still locks, set Settings > Display & Brightness > Auto-Lock to Never for game night." }),
       h("p", { text: "Tap ✓ or ✗ as usual. After a wrong answer the buzzers open again for the players who have not answered. Players without a phone still play: the host taps their name." }),
@@ -2330,7 +2680,13 @@ document.addEventListener("click", (e) => {
     leaveLabel: "Leave",
   });
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#leave").hidden) { e.preventDefault(); closeLeave(); } });
+$("#qrclose").addEventListener("click", closeJoinQr);
+$("#qrover").addEventListener("click", (e) => { if (e.target.id === "qrover") closeJoinQr(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (!$("#leave").hidden) { e.preventDefault(); closeLeave(); return; }
+  if ($("#qrover") && !$("#qrover").hidden) { e.preventDefault(); closeJoinQr(); }
+});
 
 // ------------------------------------------------------------------------------------------------ go
 applySkin(S.settings.skin);
@@ -2341,9 +2697,13 @@ if (S.play && !S.game) S.play = null;
 view("setup");
 renderSetup();
 loadCatalog();
+const urlCode = urlRoomCode();                   // a scanned QR code: ?code=ABCD
+if (urlCode) LS.set("turks-quiz-show:hostcode", urlCode);
 const held = savedSession();                     // a reloaded host or buzzer phone returns to its game
-if (held) startRemote(held.code, held.role);
+if (held && (!urlCode || held.code === urlCode)) startRemote(held.code, held.role);
+else if (urlCode) startRemote(urlCode, "player");
 if (window.__WHATIS_TEST__) window.__WHATIS_TEST__({
   S, parseSheet, chooseBonus, apply, startGame, renderShow, controlItems, buildIndex, gameInProgress, goHome,
   startRemote, startHost, startPeerTV, leaveGame, onPageWake, manualReconnect, safeSend, linkBroken, LS, CID,
+  qrMatrix, joinUrl, urlRoomCode, sendBuzz, isLockedOut,
 });

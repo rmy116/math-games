@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<link rel="stylesheet" href="quiz-show.css?v=20261224b">
+<link rel="stylesheet" href="quiz-show.css?v=20261226a">
 </head>
 <body>
   <div class="stripes" id="stripes"></div>
@@ -54,6 +54,15 @@
     </div>
     <footer id="controls" hidden></footer>
     <div id="tvcode" hidden></div>
+    <div id="qrover" hidden>
+      <div class="qrcard" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+        <h3 id="qrTitle">Scan to join</h3>
+        <div id="qrbig"></div>
+        <div id="qrbits"></div>
+        <p>Open the camera on a phone and scan. That phone joins this game as a buzzer.</p>
+        <button type="button" id="qrclose">Close</button>
+      </div>
+    </div>
     <button id="menuBtn" aria-label="Menu">&#9776;</button>
     <div id="rotate">Turn the phone sideways for the TV</div>
   </section>
@@ -80,6 +89,6 @@
 
   <script src="vendor/xlsx.full.min.js"></script>
   <script src="vendor/peerjs.min.js"></script>
-  <script src="quiz-show.js?v=20261224b"></script>
+  <script src="quiz-show.js?v=20261226a"></script>
 </body>
 </html>

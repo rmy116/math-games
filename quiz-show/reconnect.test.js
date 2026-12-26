@@ -47,9 +47,10 @@ function installClock(window) {
   return clock;
 }
 
-async function boot(seed) {
+async function boot(seed, opts) {
+  opts = opts || {};
   const dom = new JSDOM(HTML, {
-    url: "https://example.com/quiz-show/index.html",
+    url: opts.url || "https://example.com/quiz-show/index.html",
     runScripts: "dangerously",
     pretendToBeVisual: true,
   });
@@ -142,11 +143,10 @@ function linkUp(env) {
   return { peer, conn };
 }
 
-test("cache bust is 20261224b", () => {
+test("cache bust is 20261226a", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert.match(html, /quiz-show\.css\?v=20261224b/);
-  assert.match(html, /quiz-show\.js\?v=20261224b/);
-  assert.equal(html.includes("20261224a"), false);
+  assert.match(html, /quiz-show\.css\?v=20261226a/);
+  assert.match(html, /quiz-show\.js\?v=20261226a/);
 });
 
 test("fresh host and buzzer sessions rejoin on load; a stale one does not", async () => {
@@ -623,4 +623,234 @@ test("Reconnect stays on this screen, keeps the 12s handshake, and closes a half
   assert.notEqual(dial.api.S.hostConn, first);
   assert.equal(p.destroyed, false);
   assert.equal(p.reconnects, 0);
+});
+
+function jsQR() {
+  const mod = require("jsqr");
+  return mod.default || mod;
+}
+
+function rasterQr(matrix) {
+  const decode = jsQR();
+  const q = 4, scale = 4, n = matrix.length;
+  const size = (n + q * 2) * scale;
+  const data = new Uint8ClampedArray(size * size * 4);
+  data.fill(255);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (matrix[y][x]) {
+    for (let dy = 0; dy < scale; dy++) for (let dx = 0; dx < scale; dx++) {
+      const px = (x + q) * scale + dx, py = (y + q) * scale + dy;
+      const i = (py * size + px) * 4;
+      data[i] = data[i + 1] = data[i + 2] = 0;
+      data[i + 3] = 255;
+    }
+  }
+  const code = decode(data, size, size);
+  return code && code.data;
+}
+
+function tinyGame() {
+  const clue = { id: "c1", category: "Animals", question: "What is a dog?", answer: "A pet", points: 200, bonus: "N", media: "" };
+  return {
+    rounds: { first: { cats: [{ name: "Animals", clues: [clue] }] } },
+    final: { category: "End", question: "What is done?", answer: "Finished", points: 0, bonus: "", media: "" },
+  };
+}
+
+const RULES = { mode: "players", oneBuzzer: false, skin: "original", timer: 0, finalTimer: 30, buzzOpen: "host", buzzLock: 500 };
+
+test("the TV QR code encodes the join link and a scan joins as a buzzer", async () => {
+  const env = await boot({});
+  const expectUrl = "https://example.com/quiz-show/index.html?code=WXYZ";
+  env.api.S.role = "one";
+  env.api.S.code = "WXYZ";
+  env.api.S.game = tinyGame();
+  env.api.S.play = { round: "first", scores: [0, 0, 0], used: [], bonus: [], cur: null, final: null };
+  env.api.buildIndex();
+  env.api.renderShow();
+  assert.equal(env.api.joinUrl(), expectUrl);
+  assert.ok(env.document.querySelector("#tvcode svg"));
+  assert.equal(env.document.querySelector("#tvcode .qrhit span").textContent, "Enlarge");
+  assert.equal(rasterQr(env.api.qrMatrix(expectUrl)), expectUrl);
+  for (const text of ["A", "https://rmy116.github.io/math-games/quiz-show/?code=ABCD", "x".repeat(90), "y".repeat(140)]) {
+    assert.equal(rasterQr(env.api.qrMatrix(text)), text);
+  }
+  env.document.querySelector("#tvcode .qrhit").click();
+  assert.equal(env.document.getElementById("qrover").hidden, false);
+  assert.equal(env.document.getElementById("qrbits").textContent, "WXYZ");
+  assert.ok(env.document.querySelector("#qrbig svg"));
+  env.document.querySelector("#qrover .qrcard").dispatchEvent(new env.window.MouseEvent("click", { bubbles: true }));
+  assert.equal(env.document.getElementById("qrover").hidden, false);
+  env.document.getElementById("qrclose").click();
+  assert.equal(env.document.getElementById("qrover").hidden, true);
+  env.document.querySelector("#tvcode .qrhit").click();
+  env.document.getElementById("qrover").dispatchEvent(new env.window.MouseEvent("click", { bubbles: true }));
+  assert.equal(env.document.getElementById("qrover").hidden, true);
+
+  const scanned = await boot({}, { url: "https://example.com/quiz-show/index.html?code=abcd" });
+  assert.equal(scanned.api.S.role, "player");
+  assert.notEqual(scanned.api.S.role, "host");
+  assert.equal(scanned.api.S.remote.code, "ABCD");
+  assert.equal(scanned.document.querySelector("input.code").value, "ABCD");
+  assert.equal(scanned.document.querySelector("details.join").open, true);
+  scanned.api.leaveGame(false);
+  assert.equal(scanned.api.S.role, null);
+  assert.equal(scanned.document.querySelector("input.code").value, "ABCD");
+  assert.equal(scanned.document.getElementById("setup").hidden, false);
+
+  const sameHost = await boot({
+    "turks-quiz-show:session": { code: "WXYZ", role: "host", ts: 1_700_000_000_000 - 1000 },
+  }, { url: "https://example.com/quiz-show/index.html?code=WXYZ" });
+  assert.equal(sameHost.api.S.role, "host");
+  assert.equal(sameHost.api.S.remote.code, "WXYZ");
+
+  const otherRoom = await boot({
+    "turks-quiz-show:session": { code: "ABCD", role: "host", ts: 1_700_000_000_000 - 1000 },
+  }, { url: "https://example.com/quiz-show/index.html?code=QRST" });
+  assert.equal(otherRoom.api.S.role, "player");
+  assert.equal(otherRoom.api.S.remote.code, "QRST");
+
+  const plain = await boot({});
+  assert.equal(plain.api.S.role, null);
+  assert.equal(plain.api.urlRoomCode(), "");
+  assert.equal(plain.FakePeer.all.length, 0);
+
+  const bad = await boot({}, { url: "https://example.com/quiz-show/index.html?code=12" });
+  assert.equal(bad.api.S.role, null);
+
+  const typed = await boot({});
+  typed.api.startRemote("MNOP", "host");
+  assert.equal(typed.api.S.role, "host");
+  assert.equal(typed.api.S.remote.code, "MNOP");
+});
+
+test("the host can lock one buzzer, and a new game clears the locks", async () => {
+  const env = await boot({});
+  const game = tinyGame();
+  env.api.S.role = "one";
+  env.api.S.code = "WXYZ";
+  env.api.S.sawBuzzer = true;
+  env.api.S.settings.buzzOpen = "host";
+  env.api.S.settings.timer = 0;
+  env.api.S.game = game;
+  env.api.buildIndex();
+  env.api.S.play = { round: "first", scores: [0, 0, 0], used: [], bonus: [], cur: null, final: null, lockedOut: [] };
+  env.api.S.conns = [0, 1, 2].map((i) => ({
+    open: true, whatisRole: "player", whatisPlayer: i, sent: [], send(m) { this.sent.push(JSON.parse(JSON.stringify(m))); },
+  }));
+  env.api.apply({ type: "pick", id: "c1" });
+  env.api.apply({ type: "openBuzz" });
+  env.api.apply({ type: "buzz", player: 0, at: env.clock.t });
+  env.api.apply({ type: "lockout", player: 0, on: true });
+  env.clock.advance(300);
+  assert.equal(env.api.S.play.cur.buzz.winner, null);
+  assert.equal(env.api.S.play.cur.buzz.open, true);
+  assert.deepEqual(env.api.S.play.scores, [0, 0, 0]);
+  const state = env.api.S.conns[0].sent.filter((m) => m.t === "state").at(-1);
+  assert.deepEqual(state.play.lockedOut, [0]);
+  env.api.apply({ type: "buzz", player: 0, at: env.clock.t });
+  env.api.apply({ type: "buzz", player: 1, at: env.clock.t });
+  env.clock.advance(300);
+  assert.equal(env.api.S.play.cur.buzz.winner, 1);
+  env.api.apply({ type: "judge", player: 1, right: false });
+  assert.equal(env.api.S.play.scores[1], -200);
+  assert.equal(env.api.S.play.cur.buzz.open, true);
+  env.api.apply({ type: "buzz", player: 0, at: env.clock.t });
+  env.clock.advance(300);
+  assert.equal(env.api.S.play.cur.buzz.winner, null);
+  env.api.apply({ type: "buzz", player: 2, at: env.clock.t });
+  env.clock.advance(300);
+  assert.equal(env.api.S.play.cur.buzz.winner, 2);
+
+  env.api.renderShow();
+  const lockBtn = env.document.querySelector('#controls [data-player="0"]');
+  assert.equal(lockBtn.textContent, "Unlock Player 1");
+  assert.equal(lockBtn.getAttribute("aria-pressed"), "true");
+  assert.equal(env.document.querySelector("#bzrow .bz.lock .st").textContent, "locked out");
+  lockBtn.click();
+  assert.deepEqual(env.api.S.play.lockedOut, []);
+  assert.equal(env.document.querySelector('#controls [data-player="0"]').textContent, "Lock Player 1");
+
+  env.api.S.play.round = "final";
+  env.api.S.play.cur = null;
+  env.api.S.play.scores = [100, 40, 0];
+  env.api.S.play.lockedOut = [0];
+  env.api.S.play.final = { stage: "category", players: [0, 1], bets: {}, judged: {}, sub: {}, timerEnd: null };
+  env.api.apply({ type: "finalBet", player: 0, bet: 25 });
+  assert.equal(env.api.S.play.final.sub[0].bet, 25);
+  assert.equal(env.api.S.play.scores[0], 100);
+
+  env.api.apply({ type: "lockout", player: 1, on: true });
+  env.api.apply({ type: "undo" });
+  assert.deepEqual(env.api.S.play.lockedOut, [0, 1]);
+  env.api.apply({ type: "lockout", player: 1, on: false });
+  const before = JSON.stringify(env.api.S.play.scores);
+  env.api.apply({ type: "undo" });
+  assert.equal(JSON.stringify(env.api.S.play.scores), before);
+  assert.deepEqual(env.api.S.play.lockedOut, [0]);
+
+  env.api.S.parsed = { errors: [], warnings: [], game };
+  env.api.S.settings.count = 3;
+  env.api.S.play.lockedOut = [0, 2];
+  env.api.startGame("one", true);
+  assert.equal(JSON.stringify(env.api.S.play.lockedOut), "[]");
+  assert.equal(env.api.S.play.round, "first");
+});
+
+test("a linked host and a locked buzzer phone follow the lock", async () => {
+  const host = await boot({});
+  host.api.startRemote("ABCD", "host");
+  const up = linkUp(host);
+  const game = tinyGame();
+  const names = [{ name: "Alex" }, { name: "Blair" }, { name: "Casey" }];
+  const play = { round: "first", scores: [0, 0, 0], used: [], bonus: [], lockedOut: [], cur: null, final: null };
+  up.conn.emit("data", {
+    t: "full", game, players: names, play, joined: [0, 1], counts: { 0: 1, 1: 1 }, rules: RULES, now: host.clock.t,
+  });
+  const btn = host.document.querySelector('#host [data-player="0"]');
+  assert.equal(btn.textContent, "Lock Alex");
+  btn.click();
+  const act = up.conn.sent.filter((m) => m.t === "act").at(-1);
+  assert.equal(act.a.type, "lockout");
+  assert.equal(act.a.player, 0);
+  assert.equal(act.a.on, true);
+  up.conn.emit("data", {
+    t: "state",
+    play: Object.assign({}, play, { lockedOut: [0] }),
+    joined: [0, 1], counts: { 0: 1, 1: 1 }, rules: RULES, now: host.clock.t,
+  });
+  assert.equal(host.document.querySelector('#host [data-player="0"]').textContent, "Unlock Alex");
+  assert.equal(host.document.querySelector("#host .locktag").textContent, "locked out");
+  assert.ok(host.document.querySelector("#host .hscore.locked"));
+
+  const player = await boot({ "turks-quiz-show:myplayer": 0 });
+  player.api.startRemote("ABCD", "player");
+  const p = linkUp(player);
+  const openPlay = {
+    round: "first", scores: [0, 0, 0], used: [], bonus: [], lockedOut: [0],
+    cur: { id: "c1", stage: "clue", judged: {}, player: null, bet: null, timerEnd: null,
+      buzz: { open: true, winner: null, locked: {} } },
+    final: null,
+  };
+  p.conn.emit("data", {
+    t: "full", game, players: names, play: openPlay, joined: [0], counts: { 0: 1 }, rules: RULES, now: player.clock.t,
+  });
+  assert.match(player.document.querySelector(".sitout").textContent, /Sitting out for now/);
+  const buzz = player.document.querySelector("button.buzz");
+  assert.equal(buzz.disabled, true);
+  assert.equal(buzz.textContent, "Locked out");
+  assert.equal(player.api.sendBuzz(), false);
+  const unlocked = JSON.parse(JSON.stringify(openPlay));
+  unlocked.lockedOut = [];
+  p.conn.emit("data", { t: "state", play: unlocked, joined: [0], counts: { 0: 1 }, rules: RULES, now: player.clock.t });
+  assert.equal(player.document.querySelector("button.buzz").textContent, "BUZZ!");
+  assert.equal(player.document.querySelector("button.buzz").disabled, false);
+
+  const finalPlay = {
+    round: "final", scores: [80, 10, 0], used: [], bonus: [], lockedOut: [0], cur: null,
+    final: { stage: "category", players: [0], bets: {}, judged: {}, sub: {}, timerEnd: null },
+  };
+  p.conn.emit("data", { t: "state", play: finalPlay, joined: [0], counts: { 0: 1 }, rules: RULES, now: player.clock.t });
+  assert.ok(player.document.querySelector(".fbox input"));
+  assert.match(player.document.querySelector(".sitout").textContent, /final/);
+  assert.equal(player.document.querySelector("button.buzz"), null);
 });
