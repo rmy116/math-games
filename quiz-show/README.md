@@ -8,7 +8,9 @@ Open it at `quiz-show/` (https://rmy116.github.io/math-games/quiz-show/). It is 
 
 On the setup screen, pick a ready-made game or upload your own spreadsheet (Excel, Numbers or CSV), plus any photos and videos. Then set the players and press Go. A game in progress is saved on the phone. Home asks before leaving it, and it does not erase that save. All Turk's Puzzles goes back to the dashboard.
 
-`qr.png` is a QR code for https://rmy116.github.io/math-games/quiz-show/.
+On the TV, a QR code sits beside the room code. Tap it to enlarge it so a phone across the room can scan and join as a buzzer, with the code already filled in. The host can lock one player's buzzer from the host controls; a new game clears those locks. Scores, turn order, and the final are left as they are.
+
+`qr.png` is a QR code for https://rmy116.github.io/math-games/quiz-show/ (the page, without a room code).
 
 ## Adding a ready-made game
 
