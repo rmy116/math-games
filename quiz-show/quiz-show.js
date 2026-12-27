@@ -11,7 +11,7 @@
  */
 "use strict";
 
-const VERSION = "2026-12-26";
+const VERSION = "2026-12-27";
 const SHEET_EXT = /\.(xlsx|xlsm|xls|numbers|csv|ods)$/i;
 const IMG_EXT = /\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i;
 const VID_EXT = /\.(mp4|m4v|mov|webm)$/i;
@@ -136,7 +136,7 @@ const S = {
   media: LS.get("turks-quiz-show:media", []),          // the photo / video file names loaded (lower case)
   parsed: null,                               // {errors, warnings, game} of the chosen sheet
   players: LS.get("turks-quiz-show:players", null),    // [{name, icon}] (older saves may still have photo / thumb)
-  settings: Object.assign({ count: 3, timer: 0, finalTimer: 30, buzzOpen: "host", buzzLock: 500, mode: "players", oneBuzzer: false, skin: "original", playMode: "one" }, LS.get("turks-quiz-show:settings", {})),
+  settings: Object.assign({ count: 3, timer: 0, finalTimer: 30, buzzOpen: "host", buzzLock: 500, mode: "players", oneBuzzer: false, skin: "original", playMode: "one", lockout: false }, LS.get("turks-quiz-show:settings", {})),
   game: LS.get("turks-quiz-show:game", null),          // the game being played (fixed when it starts)
   play: LS.get("turks-quiz-show:play", null),          // scores, used squares, the open clue ...
   index: {},                                  // clue id -> clue
@@ -150,12 +150,13 @@ const S = {
   hostConn: null, hostStatus: "", hostPlayers: null, clockOffset: 0,
   joined: [],                                 // host / player phones: the players with a buzzer phone (from the TV)
   myPlayer: null, sent: {},                   // player phone: who I am; what I sent in the final
-  counts: {}, rules: { mode: "players", oneBuzzer: false },   // host / player phones: from the TV
+  counts: {}, rules: { mode: "players", oneBuzzer: false, lockout: false },   // host / player phones: from the TV
   hv: LS.get("turks-quiz-show:hv", { round: "first", used: [], open: null }),
-  ui: { bonusPlayer: null },
+  ui: { bonusPlayer: null, scoreEdit: false },
   loadNote: null,
 };
 if (!Array.isArray(S.players)) S.players = [];
+S.settings.lockout = !!S.settings.lockout;
 // this phone's own id, so the TV phone knows a phone that rejoins and drops its old link
 const CID = LS.get("turks-quiz-show:cid", null) || (() => { const id = Math.random().toString(36).slice(2, 12); LS.set("turks-quiz-show:cid", id); return id; })();
 function rememberSession(code, role) {
@@ -475,7 +476,12 @@ function buzzers() {          // the players who have a buzzer phone linked
   }
   return S.joined || [];
 }
+function lockoutEnabled() {  // setup switch. The host phone follows the TV's rules; the TV uses its own setting.
+  if (S.role === "host" || S.role === "player") return !!(S.rules && S.rules.lockout);
+  return !!S.settings.lockout;
+}
 function isLockedOut(i) {     // the host sat this player out of buzzing (not the brief early-buzz lock)
+  if (!lockoutEnabled()) return false;
   const list = S.play && S.play.lockedOut;
   return Array.isArray(list) && list.includes(i);
 }
@@ -603,9 +609,15 @@ function apply(a) {
     case "end":
       p.cur = null; p.round = "end";
       break;
-    case "adjust":
-      p.scores[a.player] = a.score;
+    case "adjust": {    // host typed a score, or nudged it. 0 and negatives are allowed.
+      const i = Number(a.player);
+      const score = Number(a.score);
+      if (!Number.isInteger(i) || i < 0 || i >= p.scores.length) { changed = false; break; }
+      if (!Number.isInteger(score) || score < -1000000 || score > 1000000) { changed = false; break; }
+      if (p.scores[i] === score) { changed = false; break; }
+      p.scores[i] = score;
       break;
+    }
     case "settings": {
       const v = a.values || {};
       if (SKINS.some(([k]) => k === v.skin)) S.settings.skin = v.skin;
@@ -624,6 +636,10 @@ function apply(a) {
       break;
     }
     case "lockout": {   // host sat one player out of buzzing; scores and the final are left alone
+      if (!S.settings.lockout) {
+        if (Array.isArray(p.lockedOut) && p.lockedOut.length) { p.lockedOut = []; break; }
+        changed = false; break;
+      }
       const i = Number(a.player);
       if (!Number.isInteger(i) || i < 0 || i >= p.scores.length) { changed = false; break; }
       const cur = (Array.isArray(p.lockedOut) ? p.lockedOut : []).filter((x) => Number.isInteger(x) && x >= 0 && x < p.scores.length);
@@ -897,6 +913,7 @@ function renderShow() {
   const ctl = $("#controls");
   ctl.hidden = S.role !== "one";
   ctl.classList.toggle("many", n >= 5);
+  ctl.classList.toggle("scoreopen", S.role === "one" && !!S.ui.scoreEdit);
   if (S.role === "one") ctl.replaceChildren(...controlItems());
   renderCode();
   fitShowText();
@@ -1508,17 +1525,15 @@ function renderBuzzRow() {
   el.hidden = !on;
   if (!on) { el.dataset.key = ""; return; }
   const counts = buzzerCounts();
-  const locked = new Set(S.play.lockedOut || []);
-  const key = range(S.play.scores.length).map((i) => `${i}:${counts[i] || 0}:${locked.has(i) ? 1 : 0}:${pname(i)}`).join("|");
+  const key = range(S.play.scores.length).map((i) => `${i}:${counts[i] || 0}:${pname(i)}`).join("|");
   if (el.dataset.key === key) return;
   el.dataset.key = key;
   el.replaceChildren(h("span", { class: "bzlabel", text: "Buzzers" }), ...range(S.play.scores.length).map((i) => {
     const n = counts[i] || 0;
     const connected = n > 0;
-    const sitting = locked.has(i);
-    const state = sitting ? "locked out" : n > 1 ? `${n} phones` : connected ? "phone on" : "no phone";
-    return h("span", { class: "bz " + (sitting ? "lock" : connected ? "on" : "off"),
-      title: sitting ? `${pname(i)} is locked out of buzzing` : connected ? `${pname(i)} has a buzzer phone connected` : `${pname(i)} has no buzzer phone` },
+    const state = n > 1 ? `${n} phones` : connected ? "phone on" : "no phone";
+    return h("span", { class: "bz " + (connected ? "on" : "off"),
+      title: connected ? `${pname(i)} has a buzzer phone connected` : `${pname(i)} has no buzzer phone` },
       h("i", { "aria-hidden": "true" }),
       h("span", { class: "nm", text: pname(i) }),
       h("span", { class: "st", text: state }));
@@ -1527,22 +1542,99 @@ function renderBuzzRow() {
 const sigMs = (ms) => (ms == null ? "" : ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${Math.round(ms)} ms`);
 
 // ---------------- the buttons (bottom of the TV screen in one-phone mode; the host's phone when linked)
+const SCORE_CAP = 1000000;
+function readExact(raw) {
+  const s = String(raw == null ? "" : raw).trim();
+  if (!/^-?\d+$/.test(s)) return null;
+  const v = Number(s);
+  if (v < -SCORE_CAP || v > SCORE_CAP) return null;
+  return v;
+}
+function commitScore(i, raw) {
+  const v = readExact(raw);
+  if (v == null) { toast("Type a whole number, including 0 or a negative."); return; }
+  if (!S.play || v === S.play.scores[i]) return;
+  act({ type: "adjust", player: i, score: v });
+}
+function nudgeScore(i, delta, input) {
+  if (!S.play) return;
+  const typed = input ? readExact(input.value) : null;
+  const base = typed == null ? Number(S.play.scores[i]) || 0 : typed;
+  const next = Math.max(-SCORE_CAP, Math.min(SCORE_CAP, base + delta));
+  if (next === S.play.scores[i]) return;
+  act({ type: "adjust", player: i, score: next });
+}
+function scoreLine(i) {
+  const input = h("input", { type: "number", inputmode: "numeric", "aria-label": `Score for ${pname(i)}`,
+    value: String(S.play.scores[i]),
+    onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); commitScore(i, e.currentTarget.value); } },
+    onfocusout: (e) => {
+      const to = e.relatedTarget;
+      const row = e.currentTarget.closest && e.currentTarget.closest(".scoreline");
+      if (to && to.classList && to.classList.contains("step") && row && to.closest && to.closest(".scoreline") === row) return;
+      commitScore(i, e.currentTarget.value);
+    } });
+  return h("div", { class: "scoreline", "data-player": String(i) },
+    h("span", { class: "sn", text: pname(i) }),
+    h("button", { type: "button", class: "step", "aria-label": `Subtract 100 from ${pname(i)}`,
+      onclick: () => nudgeScore(i, -100, input) }, "−100"),
+    input,
+    h("button", { type: "button", class: "step", "aria-label": `Add 100 to ${pname(i)}`,
+      onclick: () => nudgeScore(i, 100, input) }, "+100"));
+}
+function scoreEditor() {
+  const p = S.play;
+  if (!p || !p.scores) return null;
+  const open = !!S.ui.scoreEdit;
+  const toggleScores = (e) => {
+    // A pointer press commits a focused score first. The press itself closes the drawer,
+    // so the redraw from that commit does not swallow the tap.
+    if (e.type === "click" && e.detail) return;
+    if (e.type === "pointerdown") {
+      e.preventDefault();
+      const field = document.querySelector(".scoreedit input:focus");
+      S.ui.scoreEdit = !S.ui.scoreEdit;
+      if (field) {
+        const i = Number(field.closest(".scoreline") && field.closest(".scoreline").getAttribute("data-player"));
+        const before = S.play && S.play.scores[i];
+        if (Number.isInteger(i)) commitScore(i, field.value);
+        if (!S.play || S.play.scores[i] === before) renderAll();
+        return;
+      }
+      renderAll();
+      return;
+    }
+    S.ui.scoreEdit = !S.ui.scoreEdit;
+    renderAll();
+  };
+  const toggle = h("button", { type: "button", class: "btn small scoretoggle",
+    "aria-expanded": open ? "true" : "false",
+    onpointerdown: toggleScores, onclick: toggleScores },
+    open ? "Close scores" : "Edit scores");
+  if (!open) return h("div", { class: "scoreedit" }, toggle);
+  return h("div", { class: "scoreedit open" }, toggle,
+    h("div", { class: "scoredrawer" }, range(p.scores.length).map(scoreLine)));
+}
 function lockoutBar() {
   const p = S.play;
-  if (!p || p.round === "end" || !p.scores) return null;
+  if (!lockoutEnabled() || !p || p.round === "end" || !p.scores) return null;
   const locked = new Set(p.lockedOut || []);
-  return h("div", { class: "locks" }, range(p.scores.length).map((i) => {
-    const on = locked.has(i);
-    return h("button", { type: "button", class: "c lock" + (on ? " on" : ""), "data-player": String(i),
-      "aria-pressed": on ? "true" : "false",
-      title: on ? `Let ${pname(i)} buzz again` : `Lock ${pname(i)} out of buzzing`,
-      onclick: () => act({ type: "lockout", player: i, on: !on }) },
-      on ? `Unlock ${pname(i)}` : `Lock ${pname(i)}`);
-  }));
+  return h("div", { class: "locks" },
+    h("span", { class: "locklabel", text: "Block" }),
+    range(p.scores.length).map((i) => {
+      const on = locked.has(i);
+      return h("button", { type: "button", class: "c lock" + (on ? " on" : ""), "data-player": String(i),
+        "aria-pressed": on ? "true" : "false",
+        "aria-label": on ? `Unlock ${pname(i)}` : `Lock ${pname(i)}`,
+        title: on ? `Let ${pname(i)} buzz again` : `Block ${pname(i)} from buzzing. Only you can see this.`,
+        onclick: () => act({ type: "lockout", player: i, on: !on }) },
+        pname(i));
+    }));
 }
 function controlItems() {
   const p = S.play, items = [];
   const pack = (list) => {
+    if (S.role === "one") list.unshift(scoreEditor());
     const bar = lockoutBar();
     if (!bar) return list;
     if (S.role === "host") list.unshift(bar);
@@ -1735,7 +1827,8 @@ function renderHost() {
     h("div", { class: "hscore" + (hot === i ? " hot" : "") + (isLockedOut(i) ? " locked" : ""), style: `--pc:${COLORS[i]}` },
       h("span", { class: "hn" }, face(i), h("span", { text: pname(i) + phones(i) })),
       isLockedOut(i) ? h("span", { class: "locktag", text: "locked out" }) : null,
-      h("b", { text: fmt(p.scores[i]) })))));
+      h("b", { text: fmt(p.scores[i]) })))),
+    scoreEditor());
   const card = (label, c, extra) => h("div", { class: "qcard" }, h("div", { class: "lbl", text: label }),
     h("div", { class: "clue", text: c.answer }),
     c.media ? h("div", { class: "media", text: `${VID_EXT.test(c.media) ? "🎬 video" : "📷 photo"}: ${c.media}` }) : null,
@@ -1792,7 +1885,7 @@ function renderPlayer() {
   const c = p && p.cur, f = p && p.final;
   const lockedFor = c && c.buzz && me != null ? (c.buzz.locked[me] || 0) - tvNow : 0;
   // redraw only when something this screen shows has changed (so typing is not wiped out)
-  const key = JSON.stringify([S.hostStatus, S.linkHint, !!(S.hostConn && S.hostConn.open), me, !!S.game, p && p.round, p && p.scores, p && p.lockedOut,
+  const key = JSON.stringify([S.hostStatus, S.linkHint, !!(S.hostConn && S.hostConn.open), me, !!S.game, p && p.round, p && p.scores,
     c && [c.id, c.stage, c.player, c.judged[me], c.buzz && [c.buzz.open, c.buzz.winner]], lockedFor > 0,
     f && [f.stage, f.players, (f.sub || {})[me], f.judged[me]], me == null ? S.counts : null, S.rules, players().map((x) => x && [x.name, x.icon])]);
   if (key === S.playerKey) return;
@@ -1827,19 +1920,12 @@ function renderPlayer() {
     return ["ready", "open", "first", "locked"].includes(cls) ? h("div", { class: `buzzbase ${cls}` }, b) : b;
   };
   const buzz = (e) => { if (sendBuzz()) { e.currentTarget.classList.add("sent"); } };
-  const hostLocked = isLockedOut(me);
-  if (hostLocked && p.round !== "end") kids.push(h("div", { class: "sitout", text: p.round === "final"
-    ? "Your buzzer is locked out. You can still enter the final on this phone."
-    : "Sitting out for now. The host locked your buzzer." }));
   let big;
-  const answering = c && (c.player === me || (c.buzz && c.buzz.winner === me) || c.judged[me]);
   if (p.round === "end") {
     const best = Math.max(...p.scores);
     big = box(p.scores[me] === best ? "first" : "wait", p.scores[me] === best ? T("You win! 🎉", "Your team wins! 🎉") : `Game over · ${fmt(p.scores[me])}`);
   } else if (p.round === "final") {
     big = playerFinal(me);
-  } else if (hostLocked && !answering) {
-    big = box("locked", "Locked out");
   } else if (!c) {
     big = box("wait", "Wait for the clue");
   } else if (c.stage === "bonus" || c.player != null) {
@@ -2110,7 +2196,8 @@ function sendFull(conn) {
               play: S.play, joined: buzzers(), counts: buzzerCounts(), rules: rules(), now: Date.now() });
 }
 const rules = () => ({ mode: S.settings.mode, oneBuzzer: !!S.settings.oneBuzzer, skin: S.settings.skin, timer: S.settings.timer,
-                       finalTimer: S.settings.finalTimer, buzzOpen: S.settings.buzzOpen, buzzLock: S.settings.buzzLock });
+                       finalTimer: S.settings.finalTimer, buzzOpen: S.settings.buzzOpen, buzzLock: S.settings.buzzLock,
+                       lockout: !!S.settings.lockout });
 function broadcast() {
   if (S.role !== "tv" && S.role !== "one") return;
   const msg = { t: "state", play: S.play, joined: buzzers(), counts: buzzerCounts(), rules: rules(), now: Date.now() };
@@ -2264,7 +2351,7 @@ function sendToTV(msg) {
   return false;
 }
 function sendBuzz() {              // a buzz with the time it was pressed, on both links, sent again until the TV phone confirms it
-  if (isLockedOut(S.myPlayer)) return false;
+  // A host block is not shown here. The tap still goes out; the TV phone ignores it.
   if (!(S.hostConn && S.hostConn.open)) { toast("Not connected to the TV phone."); return false; }
   const id = Math.random().toString(36).slice(2, 10), msg = { t: "buzz", id, at: Date.now() - S.clockOffset };
   S.buzzPending = id;
@@ -2446,11 +2533,14 @@ function startGame(role, fresh) {
                cur: null, final: null, lockedOut: [], started: new Date().toLocaleString() };
     S.history = [];
   }
+  if (!fresh && S.play && !S.settings.lockout) S.play.lockedOut = [];
+  else if (S.play && !Array.isArray(S.play.lockedOut)) S.play.lockedOut = [];
   S.play.role = role;
   savePlay();
   buildIndex();
   S.role = role;
   S.ui.bonusPlayer = null;
+  S.ui.scoreEdit = false;
   keepAwake();
   view("show");
   renderShow();
@@ -2471,6 +2561,17 @@ function leaveGame(finished) {          // finished: the game is over, so it is 
   if (S.play && !S.game) S.play = null;
   view("setup");
   renderSetup();
+}
+
+function setLockout(on) {
+  S.settings.lockout = !!on;
+  saveSettings();
+  if (!S.settings.lockout && S.play && Array.isArray(S.play.lockedOut) && S.play.lockedOut.length) {
+    S.play.lockedOut = [];
+    savePlay();
+  }
+  if (S.role === "one" || S.role === "tv" || S.role === "host") renderAll();
+  else renderSetup();
 }
 
 // ------------------------------------------------------------------------------------------------ setup screen
@@ -2576,6 +2677,15 @@ function renderSetup() {
       h("select", { onchange: (e) => { S.settings.oneBuzzer = e.target.value === "one"; saveSettings(); } },
         h("option", { value: "any", selected: !S.settings.oneBuzzer, text: "any number" }),
         h("option", { value: "one", selected: !!S.settings.oneBuzzer, text: "one (the fairest for teams)" }))),
+    h("div", { class: "row" }, h("span", { text: "Buzzer lockout:" }),
+      h("button", { type: "button", class: "btn small lockset", role: "switch",
+        "aria-checked": S.settings.lockout ? "true" : "false",
+        "aria-label": "Buzzer lockout",
+        onclick: () => setLockout(!S.settings.lockout) },
+        S.settings.lockout ? "On" : "Off")),
+    h("div", { class: "muted", text: S.settings.lockout
+      ? "On: the host can block a buzzer. Only the host sees who is blocked. The TV and that player's phone look normal, and their buzz is ignored."
+      : "Off: no one is blocked, and the block buttons stay hidden. Turn this on only when you need it." }),
     h("div", { class: "muted", text: "Optional: if no player joins with a phone, the game plays without buzzers." }));
   kids.push(h("div", { class: "card" }, h("h2", { text: "3. Timer" }),
     h("div", { class: "row" }, h("span", { text: "Clue timer:" }),
@@ -2651,7 +2761,7 @@ function helpCard() {
     h("details", {}, h("summary", { text: "Buzzers (players' phones)" }),
       h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button. On a TV-phone game, and on a one-phone game once a buzzer has joined, the score row lists each player: green “phone on” when their buzzer phone is connected, red “no phone” when it is not. A phone that drops stays “no phone”. A team with two phones shows “2 phones”. A one-phone game with no buzzers does not show that row." }),
       h("p", { text: "Teams: set Playing as to teams and name the teams (tap the icon to pick a picture). Each team member picks the team on their own phone. All of a team's phones are one buzzer: the first of them to buzz counts for the team, and they all show \"Your team is first!\". In the final, any team member can send the team's bet and answer; every phone of the team shows what was sent, and the latest one counts. The setting Buzzer phones per player / team can allow only one phone each, so a team with more phones has no edge." }),
-      h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first to press wins: the TV phone waits a quarter of a second for presses still on the way, then beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off). The host can also sit one player out: tap Lock next to their name (on the host's phone, or on the TV phone's buttons in a one-phone game). That buzzer stops and says it is sitting out; everyone else can still buzz. Tap Unlock to let them back in. Scores, whose turn it is, and the final are unchanged. A new game clears every lock." }),
+      h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first to press wins: the TV phone waits a quarter of a second for presses still on the way, then beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off). Buzzer lockout starts off. Turn it on under Buzzers when you need it. The host's phone (or the buttons on a one-phone game) then shows a compact Block row. Tap a name to block that buzzer, and tap it again to allow it. The TV and that player's phone look the same as always, and their buzz is ignored. Scores, whose turn it is, and the final are unchanged. A new game clears every block. Edit scores, on the host phone and on a one-phone game, corrects a score by 100 or to any whole number, including 0 or a negative." }),
       h("p", { text: "A buzzer phone that loses the TV phone (a lock, another app, a Wi-Fi hiccup) joins again by itself, as the same player. Coming back to the phone pings the link it already has, and only joins again if that link is dead. Reloading the page joins the same game again until you tap Leave. If the first try cannot find the TV, it keeps trying (the code may be wrong) and says to check the Wi-Fi and the code. Reconnect tries at once without leaving this screen. If the introduction service itself is not answering, the phone waits longer between tries (2 seconds, then 4, 8, 16, 32 and 60) so the service does not block this network. A phone that is already linked to the TV stays linked without it. The top of the TV shows each buzzer's signal (the round trip, for example \"Mike 40 ms\")." }),
       h("p", { text: "Screens stay on during the game: newer iPhones and iPads are asked to keep the screen on, and older ones play a tiny invisible silent video, which keeps most of them awake. If one still locks, set Settings > Display & Brightness > Auto-Lock to Never for game night." }),
       h("p", { text: "Tap ✓ or ✗ as usual. After a wrong answer the buzzers open again for the players who have not answered. Players without a phone still play: the host taps their name." }),
