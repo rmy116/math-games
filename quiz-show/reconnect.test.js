@@ -143,11 +143,11 @@ function linkUp(env) {
   return { peer, conn };
 }
 
-test("cache bust is 20261226b", () => {
+test("cache bust is 20261227a", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert.match(html, /quiz-show\.css\?v=20261226b/);
-  assert.match(html, /quiz-show\.js\?v=20261226b/);
-  assert.equal(html.includes("20261226a"), false);
+  assert.match(html, /quiz-show\.css\?v=20261227a/);
+  assert.match(html, /quiz-show\.js\?v=20261227a/);
+  assert.equal(html.includes("20261226b"), false);
 });
 
 test("fresh host and buzzer sessions rejoin on load; a stale one does not", async () => {
@@ -732,6 +732,7 @@ test("the host can lock one buzzer, and a new game clears the locks", async () =
   env.api.S.sawBuzzer = true;
   env.api.S.settings.buzzOpen = "host";
   env.api.S.settings.timer = 0;
+  env.api.S.settings.lockout = true;
   env.api.S.game = game;
   env.api.buildIndex();
   env.api.S.play = { round: "first", scores: [0, 0, 0], used: [], bonus: [], cur: null, final: null, lockedOut: [] };
@@ -764,12 +765,16 @@ test("the host can lock one buzzer, and a new game clears the locks", async () =
 
   env.api.renderShow();
   const lockBtn = env.document.querySelector('#controls [data-player="0"]');
-  assert.equal(lockBtn.textContent, "Unlock Player 1");
+  assert.equal(lockBtn.getAttribute("aria-label"), "Unlock Player 1");
+  assert.equal(lockBtn.textContent, "Player 1");
   assert.equal(lockBtn.getAttribute("aria-pressed"), "true");
-  assert.equal(env.document.querySelector("#bzrow .bz.lock .st").textContent, "locked out");
+  assert.equal(env.document.querySelector("#bzrow .bz.lock"), null);
+  assert.equal(env.document.querySelector("#bzrow .bz .st").textContent, "phone on");
+  assert.equal(/locked|blocked/i.test(env.document.querySelector("#scores").textContent), false);
+  assert.equal(/locked|blocked/i.test(env.document.querySelector("#stage").textContent), false);
   lockBtn.click();
   assert.deepEqual(env.api.S.play.lockedOut, []);
-  assert.equal(env.document.querySelector('#controls [data-player="0"]').textContent, "Lock Player 1");
+  assert.equal(env.document.querySelector('#controls [data-player="0"]').getAttribute("aria-label"), "Lock Player 1");
 
   env.api.S.play.round = "final";
   env.api.S.play.cur = null;
@@ -804,11 +809,13 @@ test("a linked host and a locked buzzer phone follow the lock", async () => {
   const game = tinyGame();
   const names = [{ name: "Alex" }, { name: "Blair" }, { name: "Casey" }];
   const play = { round: "first", scores: [0, 0, 0], used: [], bonus: [], lockedOut: [], cur: null, final: null };
+  const lockRules = Object.assign({}, RULES, { lockout: true });
   up.conn.emit("data", {
-    t: "full", game, players: names, play, joined: [0, 1], counts: { 0: 1, 1: 1 }, rules: RULES, now: host.clock.t,
+    t: "full", game, players: names, play, joined: [0, 1], counts: { 0: 1, 1: 1 }, rules: lockRules, now: host.clock.t,
   });
   const btn = host.document.querySelector('#host [data-player="0"]');
-  assert.equal(btn.textContent, "Lock Alex");
+  assert.equal(btn.getAttribute("aria-label"), "Lock Alex");
+  assert.equal(btn.textContent, "Alex");
   btn.click();
   const act = up.conn.sent.filter((m) => m.t === "act").at(-1);
   assert.equal(act.a.type, "lockout");
@@ -817,9 +824,9 @@ test("a linked host and a locked buzzer phone follow the lock", async () => {
   up.conn.emit("data", {
     t: "state",
     play: Object.assign({}, play, { lockedOut: [0] }),
-    joined: [0, 1], counts: { 0: 1, 1: 1 }, rules: RULES, now: host.clock.t,
+    joined: [0, 1], counts: { 0: 1, 1: 1 }, rules: lockRules, now: host.clock.t,
   });
-  assert.equal(host.document.querySelector('#host [data-player="0"]').textContent, "Unlock Alex");
+  assert.equal(host.document.querySelector('#host [data-player="0"]').getAttribute("aria-label"), "Unlock Alex");
   assert.equal(host.document.querySelector("#host .locktag").textContent, "locked out");
   assert.ok(host.document.querySelector("#host .hscore.locked"));
 
@@ -833,13 +840,16 @@ test("a linked host and a locked buzzer phone follow the lock", async () => {
     final: null,
   };
   p.conn.emit("data", {
-    t: "full", game, players: names, play: openPlay, joined: [0], counts: { 0: 1 }, rules: RULES, now: player.clock.t,
+    t: "full", game, players: names, play: openPlay, joined: [0], counts: { 0: 1 }, rules: Object.assign({}, RULES, { lockout: true }), now: player.clock.t,
   });
-  assert.match(player.document.querySelector(".sitout").textContent, /Sitting out for now/);
+  assert.equal(player.document.querySelector(".sitout"), null);
+  assert.equal(player.document.querySelector(".locktag"), null);
   const buzz = player.document.querySelector("button.buzz");
-  assert.equal(buzz.disabled, true);
-  assert.equal(buzz.textContent, "Locked out");
-  assert.equal(player.api.sendBuzz(), false);
+  assert.equal(buzz.disabled, false);
+  assert.equal(buzz.textContent, "BUZZ!");
+  assert.equal(/locked|blocked|sitting out/i.test(player.document.getElementById("host").textContent), false);
+  assert.equal(player.api.sendBuzz(), true);
+  assert.equal(p.conn.sent.some((m) => m.t === "buzz"), true);
   const unlocked = JSON.parse(JSON.stringify(openPlay));
   unlocked.lockedOut = [];
   p.conn.emit("data", { t: "state", play: unlocked, joined: [0], counts: { 0: 1 }, rules: RULES, now: player.clock.t });
@@ -850,10 +860,11 @@ test("a linked host and a locked buzzer phone follow the lock", async () => {
     round: "final", scores: [80, 10, 0], used: [], bonus: [], lockedOut: [0], cur: null,
     final: { stage: "category", players: [0], bets: {}, judged: {}, sub: {}, timerEnd: null },
   };
-  p.conn.emit("data", { t: "state", play: finalPlay, joined: [0], counts: { 0: 1 }, rules: RULES, now: player.clock.t });
+  p.conn.emit("data", { t: "state", play: finalPlay, joined: [0], counts: { 0: 1 }, rules: Object.assign({}, RULES, { lockout: true }), now: player.clock.t });
   assert.ok(player.document.querySelector(".fbox input"));
-  assert.match(player.document.querySelector(".sitout").textContent, /final/);
+  assert.equal(player.document.querySelector(".sitout"), null);
   assert.equal(player.document.querySelector("button.buzz"), null);
+  assert.equal(/locked|blocked|sitting out/i.test(player.document.getElementById("host").textContent), false);
 });
 
 test("team icons replace photo upload, survive an old save, and sync as a string", async () => {
@@ -919,4 +930,170 @@ test("team icons replace photo upload, survive an old save, and sync as a string
   assert.match(picks[0].textContent, /Waves/);
   assert.match(picks[1].textContent, /🦖/);
   assert.match(picks[1].textContent, /Rocks/);
+});
+
+function quietBoard(document) {
+  const board = ["#scores", "#bzrow", "#stage", "#buzzCue", "#banner"].map((sel) => document.querySelector(sel)).filter(Boolean);
+  const text = board.map((el) => el.textContent).join("\n");
+  assert.equal(/locked|blocked|sitting out/i.test(text), false, text);
+  assert.equal(document.querySelector("#bzrow .bz.lock"), null);
+  assert.equal(document.querySelector("#scores .locktag"), null);
+  assert.equal(document.querySelector(".sitout"), null);
+}
+
+test("manual score corrections sync and survive a reload", async () => {
+  const env = await boot({});
+  env.api.S.role = "one";
+  env.api.S.game = tinyGame();
+  env.api.buildIndex();
+  env.api.S.play = { round: "first", scores: [200, 80, 40], used: [], bonus: [], cur: null, final: null, lockedOut: [] };
+  env.api.S.conns = [{
+    open: true, whatisRole: "player", whatisPlayer: 0, sent: [],
+    send(m) { this.sent.push(JSON.parse(JSON.stringify(m))); },
+  }];
+  env.api.renderShow();
+  const edit = [...env.document.querySelectorAll("#controls button")].find((b) => b.textContent === "Edit scores");
+  assert.ok(edit);
+  assert.equal(env.document.querySelector(".scoredrawer"), null);
+  edit.click();
+  assert.ok(env.document.querySelector("#controls.scoreopen .scoredrawer"));
+  env.document.querySelector('[aria-label="Add 100 to Player 1"]').click();
+  assert.equal(env.api.S.play.scores[0], 300);
+  const state = env.api.S.conns[0].sent.filter((m) => m.t === "state").at(-1);
+  assert.equal(JSON.stringify(state.play.scores), "[300,80,40]");
+  assert.equal(JSON.stringify(JSON.parse(env.window.localStorage.getItem("turks-quiz-show:play")).scores), "[300,80,40]");
+  const zero = env.document.querySelector('.scoreline[data-player="1"] input');
+  zero.value = "0";
+  zero.dispatchEvent(new env.window.Event("focusout"));
+  assert.equal(env.api.S.play.scores[1], 0);
+  const neg = env.document.querySelector('.scoreline[data-player="2"] input');
+  neg.value = "-250";
+  neg.dispatchEvent(new env.window.Event("focusout"));
+  assert.equal(env.api.S.play.scores[2], -250);
+  assert.match(env.document.querySelector("#scores").textContent, /300/);
+  assert.match(env.document.querySelector("#scores").textContent, /250/);
+  env.document.querySelector(".scoretoggle").click();
+  assert.equal(env.document.querySelector(".scoredrawer"), null);
+
+  const host = await boot({});
+  host.api.startRemote("ABCD", "host");
+  const up = linkUp(host);
+  const play = { round: "first", scores: [200, 80, 40], used: [], bonus: [], cur: null, final: null, lockedOut: [] };
+  const names = [{ name: "Alex" }, { name: "Blair" }, { name: "Casey" }];
+  up.conn.emit("data", {
+    t: "full", game: tinyGame(), players: names, play, joined: [], counts: {}, rules: RULES, now: host.clock.t,
+  });
+  host.document.querySelector(".scoretoggle").click();
+  host.document.querySelector('[aria-label="Subtract 100 from Alex"]').click();
+  let adj = up.conn.sent.filter((m) => m.t === "act").at(-1);
+  assert.equal(adj.a.type, "adjust");
+  assert.equal(adj.a.player, 0);
+  assert.equal(adj.a.score, 100);
+  const echoed = JSON.parse(JSON.stringify(play));
+  echoed.scores = [100, 80, 40];
+  up.conn.emit("data", { t: "state", play: echoed, joined: [], counts: {}, rules: RULES, now: host.clock.t });
+  const box = host.document.querySelector('.scoreline[data-player="0"] input');
+  box.value = "0";
+  box.dispatchEvent(new host.window.Event("focusout"));
+  adj = up.conn.sent.filter((m) => m.t === "act").at(-1);
+  assert.equal(adj.a.score, 0);
+  box.value = "-40";
+  box.dispatchEvent(new host.window.Event("focusout"));
+  adj = up.conn.sent.filter((m) => m.t === "act").at(-1);
+  assert.equal(adj.a.score, -40);
+  echoed.scores = [-40, 80, 40];
+  up.conn.emit("data", { t: "state", play: echoed, joined: [], counts: {}, rules: RULES, now: host.clock.t });
+  assert.match(host.document.querySelector(".hscore b").textContent, /40/);
+
+  const kept = await boot({
+    "turks-quiz-show:game": tinyGame(),
+    "turks-quiz-show:play": { round: "first", scores: [-40, 0, 15], used: [], bonus: [], cur: null, final: null, lockedOut: [1], started: "earlier" },
+    "turks-quiz-show:settings": { count: 3, lockout: false, playMode: "one" },
+  });
+  const cont = [...kept.document.querySelectorAll("button")].find((b) => b.textContent === "Continue the game in progress");
+  cont.click();
+  assert.equal(JSON.stringify(kept.api.S.play.scores), "[-40,0,15]");
+  assert.equal(JSON.stringify(kept.api.S.play.lockedOut), "[]");
+  assert.match(kept.document.querySelector("#scores").textContent, /40/);
+  assert.match(kept.document.querySelector("#scores").textContent, /15/);
+});
+
+test("buzzer lockout defaults off, hides on the host, and clears every block", async () => {
+  const env = await boot({});
+  const sw = env.document.querySelector('[aria-label="Buzzer lockout"]');
+  assert.equal(sw.getAttribute("role"), "switch");
+  assert.equal(sw.getAttribute("aria-checked"), "false");
+  assert.equal(sw.textContent, "Off");
+  assert.equal(env.api.S.settings.lockout, false);
+  env.api.S.parsed = { errors: [], warnings: [], game: tinyGame() };
+  env.api.S.settings.count = 3;
+  env.api.startGame("one", true);
+  assert.equal(env.document.querySelector("#controls .locks"), null);
+  env.api.S.play.lockedOut = [0, 2];
+  env.api.apply({ type: "lockout", player: 1, on: true });
+  assert.equal(JSON.stringify(env.api.S.play.lockedOut), "[]");
+  env.api.apply({ type: "pick", id: "c1" });
+  env.api.apply({ type: "openBuzz" });
+  env.api.S.conns = [{ open: true, whatisRole: "player", whatisPlayer: 0, sent: [], send() {} }];
+  env.api.apply({ type: "buzz", player: 0, at: env.clock.t });
+  env.clock.advance(300);
+  assert.equal(env.api.S.play.cur.buzz.winner, 0);
+  env.api.leaveGame(false);
+  env.document.querySelector('[aria-label="Buzzer lockout"]').click();
+  assert.equal(env.api.S.settings.lockout, true);
+  assert.equal(env.document.querySelector('[aria-label="Buzzer lockout"]').textContent, "On");
+  env.api.S.parsed = { errors: [], warnings: [], game: tinyGame() };
+  env.api.startGame("one", true);
+  assert.ok(env.document.querySelector("#controls .locks"));
+  assert.equal(env.document.querySelectorAll("#controls .locks button").length, 3);
+  env.api.apply({ type: "lockout", player: 1, on: true });
+  assert.equal(JSON.stringify(env.api.S.play.lockedOut), "[1]");
+  env.api.leaveGame(false);
+  env.document.querySelector('[aria-label="Buzzer lockout"]').click();
+  assert.equal(env.api.S.settings.lockout, false);
+  assert.equal(JSON.stringify(env.api.S.play.lockedOut), "[]");
+  assert.equal(JSON.parse(env.window.localStorage.getItem("turks-quiz-show:play")).lockedOut.length, 0);
+});
+
+test("a blocked buzz is ignored with no lock shown on the TV or the buzzer", async () => {
+  const env = await boot({});
+  env.api.S.role = "tv";
+  env.api.S.code = "WXYZ";
+  env.api.S.sawBuzzer = true;
+  env.api.S.settings.lockout = true;
+  env.api.S.settings.buzzOpen = "host";
+  env.api.S.game = tinyGame();
+  env.api.buildIndex();
+  env.api.S.play = {
+    round: "first", scores: [0, 0, 0], used: [], bonus: [], lockedOut: [0], cur: null, final: null,
+  };
+  env.api.S.conns = [0, 1].map((i) => ({
+    open: true, whatisRole: "player", whatisPlayer: i, sent: [],
+    send(m) { this.sent.push(JSON.parse(JSON.stringify(m))); },
+  }));
+  env.api.apply({ type: "pick", id: "c1" });
+  env.api.apply({ type: "openBuzz" });
+  env.api.renderShow();
+  quietBoard(env.document);
+  assert.equal(env.document.querySelector("#controls").hidden, true);
+  assert.equal(env.document.querySelector("#controls .locks"), null);
+  const sent = env.api.S.conns[0].sent.length;
+  env.api.apply({ type: "buzz", player: 0, at: env.clock.t });
+  env.clock.advance(300);
+  assert.equal(env.api.S.play.cur.buzz.winner, null);
+  assert.equal(env.api.S.play.cur.buzz.open, true);
+  assert.equal(env.api.S.conns[0].sent.length, sent);
+  env.api.renderShow();
+  quietBoard(env.document);
+  assert.equal(env.document.querySelector("#buzzCue").textContent, "Buzz now!");
+  env.api.apply({ type: "buzz", player: 1, at: env.clock.t });
+  env.api.apply({ type: "lockout", player: 1, on: true });
+  env.clock.advance(300);
+  assert.equal(env.api.S.play.cur.buzz.winner, null);
+  assert.equal(JSON.stringify(env.api.S.play.scores), "[0,0,0]");
+  env.api.renderShow();
+  quietBoard(env.document);
+  env.api.apply({ type: "judge", player: 1, right: true });
+  assert.equal(env.api.S.play.scores[1], 200);
+  assert.equal(env.api.S.play.cur.stage, "question");
 });
