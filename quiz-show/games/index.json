@@ -69,6 +69,16 @@
       "file": "skips-house.json",
       "title": "Skip's House",
       "audience": "Adults"
+    },
+    {
+      "file": "jones-house-adults.json",
+      "title": "Jones House (Adults)",
+      "audience": "Adults"
+    },
+    {
+      "file": "jones-house-kids.json",
+      "title": "Jones House (Kids)",
+      "audience": "Kids"
     }
   ]
 }
