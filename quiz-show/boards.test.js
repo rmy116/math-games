@@ -277,3 +277,107 @@ test("Jones House boards do not repeat a question or answer", () => {
   }
   assert.equal(fresh.length, 122);
 });
+
+/* 12 28 26 Gigi and Bears. Same strict rules as Jones House:
+   bonus only in the bottom four rows, no response word in the clue,
+   no repeated question or answer against the other boards. */
+const GIGI = [
+  ["12-28-26-gigi-and-bears.json", "Mixed"],
+];
+
+test("Gigi and Bears matches the schema and is registered", () => {
+  const index = read("index.json");
+  const listed = new Map(index.games.map((g) => [g.file, g]));
+  for (const [file, audience] of GIGI) {
+    const g = read(file);
+    const line = listed.get(file);
+    assert.ok(line, file + " is missing from games/index.json");
+    assert.equal(line.title, g.title);
+    assert.equal(line.audience, audience);
+    assert.equal(g.audience, audience);
+    assert.equal(g.game.rounds.first.cats.length, 6);
+    assert.equal(g.game.rounds.second.cats.length, 6);
+    const ids = [];
+    let row = 2;
+    for (const rd of ["first", "second"]) {
+      const prefix = rd === "first" ? "f" : "s";
+      const top = POINTS[rd][0];
+      const bottom = new Set(POINTS[rd].slice(1));
+      const flat = [];
+      g.game.rounds[rd].cats.forEach((cat, col) => {
+        assert.equal(cat.clues.length, 5, cat.name);
+        cat.clues.forEach((c, i) => {
+          flat.push(c);
+          assert.equal(c.points, POINTS[rd][i], cat.name + " " + c.points);
+          assert.equal(c.row, row);
+          assert.equal(c.id, prefix + (col * 5 + i));
+          assert.equal(c.category, cat.name);
+          assert.ok(c.bonus === "" || c.bonus === "Y" || c.bonus === "N", c.id + " bonus");
+          assert.equal(c.media, "");
+          assert.match(c.question, /^(What|Who) /);
+          assert.ok(c.answer.length > 12, c.id);
+          if (c.points === top) assert.equal(c.bonus, "N", file + " " + c.id + " is the top clue and must never be a bonus");
+          if (c.bonus === "Y") assert.ok(bottom.has(c.points), file + " " + c.id + " bonus is not in the bottom four rows");
+          ids.push(c.id);
+          row += 1;
+        });
+      });
+      const marked = flat.filter((c) => c.bonus === "Y");
+      const eligible = marked.length ? marked : flat.filter((c) => c.bonus !== "N");
+      assert.ok(eligible.length >= 1, file + " " + rd + " has no bonus");
+      for (const c of eligible) {
+        assert.ok(bottom.has(c.points), file + " " + rd + " " + c.id + " worth " + c.points + " can become a bonus outside the bottom four rows");
+      }
+    }
+    assert.equal(new Set(ids).size, 60);
+    assert.equal(g.game.final.row, 62);
+    assert.equal(g.game.final.id, "final");
+    assert.equal(g.game.final.bonus, "");
+    assert.equal(g.game.final.media, "");
+    assert.ok(g.game.final.category);
+    assert.match(g.game.final.question, /^(What|Who) /);
+    assert.ok(g.game.final.answer.length > 12);
+  }
+});
+
+test("Gigi and Bears keeps response words out of the clue", () => {
+  for (const [file] of GIGI) {
+    for (const c of cluesOf(read(file), file)) {
+      const hits = leakedWords(c.q, c.a);
+      assert.deepEqual(hits, [], file + " leaks " + hits.join(", ") + " in: " + c.q);
+    }
+  }
+});
+
+test("Gigi and Bears does not repeat a question or answer", () => {
+  const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "index.json");
+  const names = GIGI.map(([file]) => file);
+  const prior = files.filter((f) => !names.includes(f)).flatMap((f) => cluesOf(read(f), f));
+  const fresh = names.flatMap((f) => cluesOf(read(f), f));
+  const oldQ = new Set(prior.map((c) => norm(c.q)));
+  const oldA = new Set(prior.map((c) => norm(c.a)));
+  const oldCore = new Set(prior.map((c) => core(c.q)));
+  const seenQ = new Set();
+  const seenA = new Set();
+  const seenCore = new Set();
+  for (const c of fresh) {
+    const q = norm(c.q);
+    const a = norm(c.a);
+    const k = core(c.q);
+    assert.equal(oldQ.has(q), false, "question already used: " + c.q);
+    assert.equal(oldA.has(a), false, "answer already used: " + c.a);
+    assert.equal(oldCore.has(k), false, "same response as an existing clue: " + c.q);
+    assert.equal(seenQ.has(q), false, "duplicate question: " + c.q);
+    assert.equal(seenA.has(a), false, "duplicate answer: " + c.a);
+    assert.equal(seenCore.has(k), false, "duplicate response: " + c.q);
+    for (const alt of altCores(c.q)) {
+      assert.equal(oldCore.has(alt), false, "accepted alternate already used: " + alt);
+      assert.equal(seenCore.has(alt), false, "duplicate accepted alternate: " + alt);
+      seenCore.add(alt);
+    }
+    seenQ.add(q);
+    seenA.add(a);
+    seenCore.add(k);
+  }
+  assert.equal(fresh.length, 61);
+});
