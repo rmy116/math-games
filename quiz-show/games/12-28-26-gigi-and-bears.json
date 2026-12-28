@@ -1,0 +1,685 @@
+{
+  "title": "12 28 26 Gigi and Bears",
+  "audience": "Mixed",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Philadelphia Sports Team Names",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Philadelphia Sports Team Names",
+                "question": "What are the Eagles?",
+                "answer": "This NFL club plays home games in South Philadelphia, wears midnight green, and won the championship decided in February 2025.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Philadelphia Sports Team Names",
+                "question": "What are the Phillies?",
+                "answer": "This National League baseball club won championships in 1980 and 2008, and a neon bell at its ballpark lights up after a home run.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Philadelphia Sports Team Names",
+                "question": "What are the Flyers?",
+                "answer": "Fans still call this hockey club the Broad Street Bullies, after the roster that won consecutive championships in 1974 and 1975.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Philadelphia Sports Team Names",
+                "question": "What are the 76ers?",
+                "answer": "This NBA club takes its name from the year the Declaration of Independence was signed, and its colors are blue and red.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Philadelphia Sports Team Names",
+                "question": "What is the Union?",
+                "answer": "This MLS club plays in Chester, Pennsylvania, and a coiled snake appears on its crest.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "76ers",
+            "clues": [
+              {
+                "row": 7,
+                "category": "76ers",
+                "question": "Who is Tyrese Maxey?",
+                "answer": "This Kentucky product wears number 0 and runs the offense as the club's point guard.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "76ers",
+                "question": "Who is Joel Embiid?",
+                "answer": "Born in Cameroon, this center played college basketball in Kansas and wears number 21.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "76ers",
+                "question": "Who is VJ Edgecombe?",
+                "answer": "This Bahamas-born shooting guard from Baylor wears number 77 and is in his second NBA season.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "76ers",
+                "question": "Who is Jaylen Brown?",
+                "answer": "This forward, who played college basketball at California, wears number 7 on the 2026-27 roster.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "76ers",
+                "question": "Who is LeBron (Raymone) James?",
+                "answer": "The NBA's all-time leading scorer wears number 23 and joined this club for the 2026-27 season.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Soccer Stars",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Soccer Stars",
+                "question": "Who is Lionel (Andres) Messi?",
+                "answer": "This Argentina captain wears number 10 for a club in South Florida, won the league's most valuable player award each year from 2024 through 2026, and lifted the 2025 league championship.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Soccer Stars",
+                "question": "Who is Cristiano Ronaldo (CR7)?",
+                "answer": "This Portugal great plays for Al-Nassr in the Saudi Pro League and celebrates goals with a loud \"sui.\"",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Soccer Stars",
+                "question": "Who is Neymar?",
+                "answer": "This Brazilian is his country's all-time leading scorer, with 80 international goals, and he wears number 10 for Santos.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Soccer Stars",
+                "question": "Who is Erling (Braut) Haaland?",
+                "answer": "This striker from Norway wears number 9 for Manchester City and, on December 26, 2026, reached 128 goals in the English top flight.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Soccer Stars",
+                "question": "Who is Rodrygo?",
+                "answer": "This Brazilian winger wears number 11 for the white-clad club in the Spanish capital and has been rehabbing a knee injury from March 2026.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Famous Bears",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Famous Bears",
+                "question": "Who is Winnie-the-Pooh?",
+                "answer": "This honey-loving resident of the Hundred Acre Wood was created by A. A. Milne.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Famous Bears",
+                "question": "Who is Yogi Bear?",
+                "answer": "This picnic-basket thief hangs out in Jellystone Park with a smaller buddy named Boo-Boo.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Famous Bears",
+                "question": "Who is Baloo?",
+                "answer": "This laid-back pal of Mowgli sings about needing only the simple things in The Jungle Book.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Famous Bears",
+                "question": "Who is Corduroy?",
+                "answer": "In Don Freeman's picture book, this department-store toy in green overalls hunts for a missing button.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Famous Bears",
+                "question": "Who is Smokey Bear?",
+                "answer": "This ranger-hatted mascot fronts a campaign whose slogan says only you can prevent wildfires.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Ice Cream & Desserts",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Ice Cream & Desserts",
+                "question": "What is a sundae?",
+                "answer": "Ice cream plus sauce, whipped cream, and a cherry on top makes this parlor treat.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Ice Cream & Desserts",
+                "question": "What is a banana split?",
+                "answer": "Scoops are lined up on a long piece of yellow fruit, then finished with sauce and whipped cream, in this dish.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Ice Cream & Desserts",
+                "question": "What is a milkshake?",
+                "answer": "Blending scoops with cold dairy until the drink is thick enough for a straw produces this treat.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Ice Cream & Desserts",
+                "question": "What is gelato?",
+                "answer": "Churned slowly and served a bit warmer and denser than a typical American scoop, this Italian frozen dessert is a staple in Rome.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Ice Cream & Desserts",
+                "question": "What is baked Alaska?",
+                "answer": "Frozen scoops hide under a dome of meringue that is browned with a torch, and this showy dessert shares its name with the largest U.S. state.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "YouTube Stars",
+            "clues": [
+              {
+                "row": 27,
+                "category": "YouTube Stars",
+                "question": "Who is MrBeast?",
+                "answer": "This North Carolina creator is known for enormous cash challenges and holds the top subscriber record on the video site.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "YouTube Stars",
+                "question": "Who are Dude Perfect?",
+                "answer": "These five college friends from Texas are known for sports trick shots and for series called Overtime and Stereotypes.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "YouTube Stars",
+                "question": "Who is Mark Rober?",
+                "answer": "This former NASA engineer worked on the Curiosity rover and is known for glitter bombs and squirrel obstacle courses.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "YouTube Stars",
+                "question": "Who is Ben Azelart?",
+                "answer": "This former competitive skateboarder grew up in Hawaii, has passed 50 million subscribers, founded the Stay Wild brand, and is known for extreme challenges and giant builds.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "YouTube Stars",
+                "question": "What is Feastables?",
+                "answer": "Jimmy Donaldson launched this chocolate and snack brand.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Grateful Dead",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Grateful Dead",
+                "question": "Who is Jerry Garcia?",
+                "answer": "This bearded guitarist and singer was the best-known member of the group, and fans gave him the nickname Captain Trips.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Grateful Dead",
+                "question": "What is tie-dye?",
+                "answer": "Fans of this group are famous for cotton shirts covered in bright spiral bursts of color.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Grateful Dead",
+                "question": "What is \"Truckin'\"?",
+                "answer": "A famous line about a long strange trip comes from this song, and its one-word title is about keeping on the move.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Grateful Dead",
+                "question": "Who is Robert Hunter?",
+                "answer": "This poet wrote the words to many of the group's best-known songs and usually stayed off the stage while they played.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Grateful Dead",
+                "question": "What is the Wall of Sound?",
+                "answer": "On the 1974 tour, hundreds of speakers were stacked behind the musicians so the crowd and the players heard the same mix, and the huge rig was retired after that run.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Concert Venues",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Concert Venues",
+                "question": "What is Madison Square Garden?",
+                "answer": "Nicknamed the World's Most Famous Arena, this Manhattan building sits atop a railroad station and hosts concerts and championship games.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Concert Venues",
+                "question": "What is the Hollywood Bowl?",
+                "answer": "White arches curve over the stage of this Los Angeles venue, which fills a canyon on summer nights.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Concert Venues",
+                "question": "What is Red Rocks Amphitheatre?",
+                "answer": "Near Morrison, Colorado, this venue sits between two giant sandstone fins, with seats climbing a natural slope.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Concert Venues",
+                "question": "What is the Ryman Auditorium?",
+                "answer": "This former church in Nashville is nicknamed the Mother Church of Country Music and long housed a Saturday-night radio broadcast.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Concert Venues",
+                "question": "What is the Sphere?",
+                "answer": "Opened in 2023, this Las Vegas building wraps the crowd in a giant curved LED display, and U2 played the first concert residency there.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Current Country Songs",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Current Country Songs",
+                "question": "What is \"Cowgirl\"?",
+                "answer": "Shaboozey took this one-word title, a term for a woman who works a ranch from horseback, to a top-20 spot on the country chart in 2026.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Current Country Songs",
+                "question": "What is \"Choosin' Texas\"?",
+                "answer": "Ella Langley spent most of 2026 at number 1 on the country songs chart with this title about deciding on the Lone Star State.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Current Country Songs",
+                "question": "What is \"Last Thing You Need\"?",
+                "answer": "On the country chart dated December 26, 2026, this Morgan Wallen song sat at number 3, and its title tells a person they should be spared one extra problem.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Current Country Songs",
+                "question": "What is \"Rethink Some Things\"?",
+                "answer": "Luke Combs reached the country top 10 in December 2026 with this song, whose title urges a second look at a handful of matters.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Current Country Songs",
+                "question": "What is \"Phone, Keys, Wallet\"?",
+                "answer": "Lainey Wilson and John Mayer paired on this 2026 country hit, and its title is the three items people check their pockets for on the way out the door.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Famous Left-Handers",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Famous Left-Handers",
+                "question": "Who is Lady Gaga?",
+                "answer": "This pop singer, born Stefani Germanotta, is known for outrageous stage costumes and the hit \"Bad Romance.\"",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Famous Left-Handers",
+                "question": "Who is Paul McCartney?",
+                "answer": "This Beatles bassist sang \"Hey Jude\" and \"Let It Be.\"",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Famous Left-Handers",
+                "question": "Who is Barack Obama?",
+                "answer": "This 44th president of the United States served from 2009 to 2017 and earlier represented Illinois in the Senate.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Famous Left-Handers",
+                "question": "Who is Babe Ruth?",
+                "answer": "This New York Yankees slugger, nicknamed the Sultan of Swat, set a career home-run mark that stood for decades.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Famous Left-Handers",
+                "question": "Who is Leonardo da Vinci?",
+                "answer": "This Renaissance artist wrote his notebooks in mirror script and painted a famously enigmatic portrait now in the Louvre.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Healthcare Companies",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Healthcare Companies",
+                "question": "What is Johnson & Johnson?",
+                "answer": "This New Jersey healthcare giant spun off its Band-Aid and Tylenol brands as Kenvue in 2023, and its name repeats a common surname.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Healthcare Companies",
+                "question": "What is CVS Health?",
+                "answer": "This drugstore chain, whose name is three letters, bought the insurer Aetna and runs thousands of pharmacies across the country.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Healthcare Companies",
+                "question": "What is Pfizer?",
+                "answer": "This drugmaker, partnered with BioNTech, produced a widely used mRNA vaccine against COVID-19.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Healthcare Companies",
+                "question": "What is UnitedHealth Group?",
+                "answer": "This Minnesota company is the biggest medical insurer in the country, and a division called Optum handles clinics and data.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Healthcare Companies",
+                "question": "What is Eli Lilly?",
+                "answer": "This Indianapolis drugmaker makes Mounjaro and Zepbound, medicines used for diabetes and weight loss.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Taylor Sheridan Shows",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Taylor Sheridan Shows",
+                "question": "What is Yellowstone?",
+                "answer": "This drama, which ended in 2024, followed the Dutton family's fight to hold a huge Montana ranch, with Kevin Costner as the patriarch.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Taylor Sheridan Shows",
+                "question": "What is Tulsa King?",
+                "answer": "Sylvester Stallone plays a New York crime boss exiled to Oklahoma on this series, whose fourth season ended on December 18, 2026.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Taylor Sheridan Shows",
+                "question": "What is Landman?",
+                "answer": "Billy Bob Thornton plays a crisis fixer for West Texas oil companies on this series, whose third season was filming in late 2026.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Taylor Sheridan Shows",
+                "question": "What is Lioness?",
+                "answer": "Zoe Saldaña and Nicole Kidman play CIA operatives on this thriller, whose third season finished in September 2026.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Taylor Sheridan Shows",
+                "question": "What is 1883?",
+                "answer": "This limited series, a prequel set in the nineteenth century, follows a Dutton family wagon journey headed for Oregon, though they end up settling in Montana, and stars Tim McGraw and Faith Hill.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Jiu-Jitsu",
+      "question": "What is an arm bar? (accept armbar)",
+      "answer": "In this classic grappling submission, a fighter traps an opponent's extended upper limb between the legs and raises the hips to hyperextend the elbow joint.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

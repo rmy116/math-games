@@ -79,6 +79,11 @@
       "file": "jones-house-kids.json",
       "title": "Jones House (Kids)",
       "audience": "Kids"
+    },
+    {
+      "file": "12-28-26-gigi-and-bears.json",
+      "title": "12 28 26 Gigi and Bears",
+      "audience": "Mixed"
     }
   ]
 }
