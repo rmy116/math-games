@@ -1,0 +1,685 @@
+{
+  "title": "Jones House (Kids)",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "NFL",
+            "clues": [
+              {
+                "row": 2,
+                "category": "NFL",
+                "question": "What is a touchdown?",
+                "answer": "This score is worth six points and happens when the ball is carried or caught in the opponent's end zone.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "NFL",
+                "question": "What is the Super Bowl?",
+                "answer": "This championship game decides the league title each winter, and the winner is handed the Lombardi Trophy.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "NFL",
+                "question": "What is a field goal?",
+                "answer": "This kick scores three points and is often tried on fourth down.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "NFL",
+                "question": "Who is Patrick Mahomes?",
+                "answer": "This Kansas City quarterback wears number 15 and was the championship-game MVP in February 2023 and again in February 2024.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "NFL",
+                "question": "What is 11? (accept eleven)",
+                "answer": "Each team sends this many players onto the field for a play.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "NBA",
+            "clues": [
+              {
+                "row": 7,
+                "category": "NBA",
+                "question": "What is a dunk?",
+                "answer": "On this shot, a player jumps high and slams the ball down through the rim.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "NBA",
+                "question": "What is a three-pointer?",
+                "answer": "This long-range basket counts for one more than a closer one and is launched from beyond the arc.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "NBA",
+                "question": "What is a free throw?",
+                "answer": "After a foul, a player takes this unguarded attempt from the line, and the score grows by one.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "NBA",
+                "question": "Who is Giannis Antetokounmpo?",
+                "answer": "This \"Greek Freak\" won back-to-back MVPs and led Milwaukee to the 2021 championship before joining Miami in 2026.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "NBA",
+                "question": "What is the shot clock?",
+                "answer": "In the pros, a team must try to score before this 24-second timer hits zero.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Popular Toys",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Popular Toys",
+                "question": "What is Barbie?",
+                "answer": "Mattel launched this fashion doll in 1959, and her boyfriend is named Ken.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Popular Toys",
+                "question": "What is Play-Doh?",
+                "answer": "Kids squish this soft colorful compound, which is sold in bright little cans.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Popular Toys",
+                "question": "What is a Rubik's Cube?",
+                "answer": "A Hungarian architecture professor invented this twisty puzzle, with six colored faces, in 1974.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Popular Toys",
+                "question": "What is a teddy bear?",
+                "answer": "This stuffed toy is named for President Theodore Roosevelt, after a 1902 cartoon of him sparing an animal on a hunt.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Popular Toys",
+                "question": "What is Silly Putty?",
+                "answer": "This stretchy bouncy goo was discovered by accident during World War II rubber experiments and is sold inside a plastic egg.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Movies",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Movies",
+                "question": "What is \"Frozen\"?",
+                "answer": "Sisters Elsa and Anna star in this animated musical, and a snowman sings about warm weather.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Movies",
+                "question": "What is \"Moana\"?",
+                "answer": "A young Polynesian wayfinder sails with the demigod Maui to return a stolen heart in this 2016 animated movie.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Movies",
+                "question": "What is \"Toy Story\"?",
+                "answer": "Woody and Buzz Lightyear become friends in this Pixar movie about playthings that come alive when people leave the room.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Movies",
+                "question": "What is \"Encanto\"?",
+                "answer": "In this 2021 animated musical, Mirabel is the only member of her Colombian family without a magical gift, and their home can move.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Movies",
+                "question": "What is \"How to Train Your Dragon\"?",
+                "answer": "Hiccup befriends a black Night Fury named Toothless in this animated tale of Vikings and flying beasts.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "TV Shows",
+            "clues": [
+              {
+                "row": 22,
+                "category": "TV Shows",
+                "question": "What is \"Bluey\"?",
+                "answer": "This Australian cartoon puppy lives with her sister Bingo, her dad Bandit, and her mum Chilli.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "TV Shows",
+                "question": "What is \"Peppa Pig\"?",
+                "answer": "This British cartoon kid has a little brother named George and loves to jump in muddy puddles.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "TV Shows",
+                "question": "What is \"Phineas and Ferb\"?",
+                "answer": "On this cartoon, stepbrothers build a wild new invention every day of summer vacation, their sister tries to get them in trouble, and a platypus is a secret agent.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "TV Shows",
+                "question": "What is \"The Loud House\"?",
+                "answer": "On this cartoon, Lincoln is the only boy among eleven kids in his family.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "TV Shows",
+                "question": "What is \"Gravity Falls\"?",
+                "answer": "Twins Dipper and Mabel spend a summer in a strange Oregon town with Great-Uncle Stan on this Disney cartoon.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Sports",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Sports",
+                "question": "What is soccer?",
+                "answer": "In this game, players other than the keeper may not use their hands, and a team scores by kicking the ball into a big net.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Sports",
+                "question": "What is baseball?",
+                "answer": "In this classic summer sport, a batter swings a bat and runners advance around a diamond.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Sports",
+                "question": "What is hockey?",
+                "answer": "On the ice, players use sticks to knock a hard rubber disk into a net in this game.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Sports",
+                "question": "What are the Olympics?",
+                "answer": "Athletes from countries all over the world meet for this festival, with a warm-weather version and a snow-and-ice version each held every four years.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Sports",
+                "question": "What is a hat trick?",
+                "answer": "Scoring three goals in a single game earns this nickname in hockey and in soccer.",
+                "media": "",
+                "bonus": "Y",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Foods",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Foods",
+                "question": "What is ice cream?",
+                "answer": "This frozen dessert, churned from milk and sugar, is often scooped into a cone.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Foods",
+                "question": "What is a taco?",
+                "answer": "This Mexican handheld is a tortilla folded around a filling such as meat, cheese, and salsa.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Foods",
+                "question": "What is a hamburger?",
+                "answer": "This sandwich puts a cooked beef patty inside a sliced bun.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Foods",
+                "question": "What is spaghetti?",
+                "answer": "These long, thin, round Italian noodles are often twirled with tomato sauce and meatballs.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Foods",
+                "question": "What is a calzone?",
+                "answer": "This Italian baked pocket seals cheese and other fillings inside a folded round of pizza dough.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Video Games",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Video Games",
+                "question": "Who is Mario?",
+                "answer": "This plumber in a red cap jumps on enemies and tries to save Princess Peach, while his brother wears green.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Video Games",
+                "question": "What is Roblox?",
+                "answer": "On this online platform, kids join worlds built by other users, and the characters look like blocky people.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Video Games",
+                "question": "What is Fortnite?",
+                "answer": "In this island battle, players drop from the sky, build walls and ramps, and fight until only one person or squad is left.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Video Games",
+                "question": "What is Animal Crossing?",
+                "answer": "In this cozy Nintendo series, you catch fish and bugs and pay a raccoon in order to own a home.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Video Games",
+                "question": "What is a speedrun?",
+                "answer": "Gamers who race to finish a whole game as fast as they can, often with a timer on the screen, are attempting this.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Superheroes",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Superheroes",
+                "question": "Who is Captain America?",
+                "answer": "This hero carries a red, white, and blue shield, and a super-soldier serum powered him during World War II.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Superheroes",
+                "question": "Who is Wolverine?",
+                "answer": "This Marvel mutant extends three metal claws from each hand and can heal from terrible injuries.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Superheroes",
+                "question": "Who is Miles Morales?",
+                "answer": "A Brooklyn teenager becomes another wall-crawling hero in the movie \"Into the Spider-Verse.\"",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Superheroes",
+                "question": "Who is Kamala Khan? (accept Ms. Marvel)",
+                "answer": "This Jersey City teen stretches her limbs and shouts \"Embiggen!\" when she grows a giant fist.",
+                "media": "",
+                "bonus": "Y",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Superheroes",
+                "question": "Who is Storm?",
+                "answer": "This X-Men hero can call down lightning, wind, and rain, and she is known for her white hair.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Animals",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Animals",
+                "question": "What is a giraffe?",
+                "answer": "This spotted African animal is the tallest on land thanks to an extra-long neck.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Animals",
+                "question": "What is a koala?",
+                "answer": "This Australian animal sleeps most of the day, eats eucalyptus, and carries its baby in a pouch.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Animals",
+                "question": "What is a panda?",
+                "answer": "This black-and-white bear from China spends most of its day munching bamboo.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Animals",
+                "question": "What is a kangaroo?",
+                "answer": "This Australian hopper carries a joey in a pouch and uses a thick tail for balance.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Animals",
+                "question": "What is an echidna?",
+                "answer": "This spiny Australian mammal lays eggs and uses a long snout to eat ants.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Books & Comics",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Books & Comics",
+                "question": "Who is Harry Potter?",
+                "answer": "This boy wizard has a lightning-shaped scar and studies at a castle school of witchcraft and wizardry.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Books & Comics",
+                "question": "What is \"The Cat in the Hat\"?",
+                "answer": "In a Dr. Seuss book, this visitor in a tall red-and-white striped topper turns a quiet house upside down while the mother is away.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Books & Comics",
+                "question": "What is \"Diary of a Wimpy Kid\"?",
+                "answer": "Jeff Kinney tells Greg Heffley's middle-school life in stick-figure cartoons in this book series.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Books & Comics",
+                "question": "Who is Percy Jackson?",
+                "answer": "This modern demigod, a son of the sea god Poseidon, goes on quests with Annabeth and Grover in Rick Riordan's books.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Books & Comics",
+                "question": "What is a graphic novel?",
+                "answer": "This kind of book tells a complete tale using drawn panels and speech balloons, longer than a typical comic.",
+                "media": "",
+                "bonus": "Y",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Music & Pop Stars",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Music & Pop Stars",
+                "question": "What is \"Let It Go\"?",
+                "answer": "Elsa sings this big Frozen number while building a palace made of ice.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Music & Pop Stars",
+                "question": "Who is Beyoncé?",
+                "answer": "This Houston singer led the group Destiny's Child and named a 2016 album Lemonade.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Music & Pop Stars",
+                "question": "Who is Billie Eilish?",
+                "answer": "This singer records with her brother Finneas, scored a giant hit with \"Bad Guy,\" and favors baggy clothes.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Music & Pop Stars",
+                "question": "What is karaoke?",
+                "answer": "At this kind of party, people sing popular songs as the lyrics scroll on a screen and the original lead vocal is turned off.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Music & Pop Stars",
+                "question": "What is \"Hamilton\"?",
+                "answer": "Lin-Manuel Miranda wrote this Broadway musical, telling a Founding-era treasury secretary's life in hip-hop songs.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "New Year's & Holidays",
+      "question": "What is the Times Square Ball? (accept the ball drop)",
+      "answer": "In New York City, a giant glowing sphere slides down a pole as the crowd counts to the first moment of January 1.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

@@ -1,0 +1,685 @@
+{
+  "title": "Jones House (Adults)",
+  "audience": "Adults",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Penn State",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Penn State",
+                "question": "What is the Nittany Lion?",
+                "answer": "The school's mascot is this big cat, named for a nearby mountain ridge.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Penn State",
+                "question": "What is Happy Valley?",
+                "answer": "Fans use this cheerful two-word nickname for the campus and the community around it.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Penn State",
+                "question": "What is the White Out?",
+                "answer": "For this football tradition, everyone in the crowd is asked to dress in the same pale color.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Penn State",
+                "question": "What is University Park?",
+                "answer": "The main campus uses this Centre County mailing address, a separate postal designation created in 1955 rather than State College.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Penn State",
+                "question": "What is the Farmers' High School?",
+                "answer": "Chartered in 1855, the college first went by this agricultural name.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Navy",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Navy",
+                "question": "What is a goat?",
+                "answer": "The academy's live mascot is an animal of this kind, and each one is given the name Bill.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Navy",
+                "question": "What is \"Anchors Aweigh\"?",
+                "answer": "This march is the academy's fight song, and its title is a sailor's order meaning the weights are clear of the sea bottom.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Navy",
+                "question": "What is \"Beat Army\"?",
+                "answer": "These two words, an order to defeat the rival academy, get painted on banners before the big game.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Navy",
+                "question": "Who is Tecumseh?",
+                "answer": "Students have long tossed pennies at this figurehead for luck, and it is traditionally painted before the game against the Hudson rival.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Navy",
+                "question": "What is the Herndon Climb?",
+                "answer": "At the end of their first year, students build a human pyramid to scale a greased obelisk and switch the hat at the top.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Famous Jones",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Famous Jones",
+                "question": "Who is Indiana Jones?",
+                "answer": "Harrison Ford plays this fedora-wearing archaeologist who carries a whip.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Famous Jones",
+                "question": "Who is James Earl Jones?",
+                "answer": "This actor's deep voice belongs to a masked Sith lord, to the ruler of Pride Rock, and to the network tagline \"This is CNN.\"",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Famous Jones",
+                "question": "Who is Tom Jones?",
+                "answer": "This Welsh singer's 1960s hits include \"It's Not Unusual\" and \"What's New Pussycat?\"",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Famous Jones",
+                "question": "Who is Norah Jones?",
+                "answer": "\"Don't Know Why\" made this singer a star, and her father was sitar master Ravi Shankar.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Famous Jones",
+                "question": "Who is John Paul Jones?",
+                "answer": "Born in Scotland, this Revolutionary War captain of the Bonhomme Richard is credited with answering that he had not yet begun to fight.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Ireland",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Ireland",
+                "question": "What is Dublin?",
+                "answer": "The River Liffey runs through this capital city.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Ireland",
+                "question": "What is a shamrock?",
+                "answer": "Legend says Saint Patrick held up this small three-leaf sprig to explain the Trinity.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Ireland",
+                "question": "What is the Blarney Stone?",
+                "answer": "Visitors to a County Cork castle lean backward to kiss this block, hoping for the gift of eloquence.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Ireland",
+                "question": "What are the Cliffs of Moher?",
+                "answer": "These sheer rock faces in County Clare stand hundreds of feet above the Atlantic.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Ireland",
+                "question": "What is the Book of Kells?",
+                "answer": "This illuminated manuscript of the four Gospels, famous for its ornate pages, is displayed at Trinity College in the capital.",
+                "media": "",
+                "bonus": "Y",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Lacrosse",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Lacrosse",
+                "question": "What is a goalie? (accept a goalkeeper)",
+                "answer": "This heavily padded player is the last defender standing in front of the net.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Lacrosse",
+                "question": "What is a face-off?",
+                "answer": "In the men's game, two players crouch and battle for the ball between their sticks to begin with this restart.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Lacrosse",
+                "question": "What is the crease?",
+                "answer": "Attackers must stay outside this painted circle that surrounds the net.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Lacrosse",
+                "question": "What is a clear?",
+                "answer": "Once the defense has the ball, bringing it from their own end up to the attacking end is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Lacrosse",
+                "question": "Who are the Haudenosaunee? (accept the Iroquois)",
+                "answer": "This confederacy of Indigenous nations, whose name means people of the longhouse, honors this game as a sacred gift from the Creator, and today's sport grew from their version.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Bravo TV",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Bravo TV",
+                "question": "What is \"The Real Housewives\"?",
+                "answer": "This franchise began in Orange County in 2006 and follows well-off women, with a different place featured on each spin-off.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Bravo TV",
+                "question": "What is \"Top Chef\"?",
+                "answer": "Cooks face elimination challenges on this series. Padma Lakshmi hosted it for many years alongside head judge Tom Colicchio.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Bravo TV",
+                "question": "Who is Kyle Richards?",
+                "answer": "This Beverly Hills cast member is a sister of Kathy Hilton, and Paris Hilton is her niece.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Bravo TV",
+                "question": "What is \"Below Deck\"?",
+                "answer": "A captain and the crew who cook, serve, and handle the lines work luxury charters on this yacht series.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Bravo TV",
+                "question": "Who is Ariana Madix?",
+                "answer": "After her longtime partner's 2023 affair upended their restaurant series, this bartender became a breakout favorite.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Survivor",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Survivor",
+                "question": "Who is Jeff Probst?",
+                "answer": "This host has led the island competition on camera since the premiere in 2000, including its 50th season.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Survivor",
+                "question": "What is Tribal Council?",
+                "answer": "At this nighttime meeting, the group writes ballots and the host extinguishes a torch when someone must leave.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Survivor",
+                "question": "What is a hidden immunity idol? (accept an immunity idol or an idol)",
+                "answer": "This secret carved charm can be played after the votes are cast to cancel ballots against the holder.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Survivor",
+                "question": "What is \"Outwit, Outplay, Outlast\"?",
+                "answer": "The logo gives three commands: be more clever than the others, triumph in the challenges, and stay when everyone else is gone.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Survivor",
+                "question": "Who is Richard Hatch?",
+                "answer": "This Rhode Island corporate trainer won the first season by forming the earliest voting alliance and took home a million-dollar prize.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "San Diego",
+            "clues": [
+              {
+                "row": 37,
+                "category": "San Diego",
+                "question": "What is the San Diego Zoo?",
+                "answer": "This world-famous animal collection opened in 1916 and is the city's best-known place to visit.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "San Diego",
+                "question": "What is Balboa Park?",
+                "answer": "Museums, gardens, and the Spreckels organ fill this cultural green space of about 1,200 acres.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "San Diego",
+                "question": "What is the Gaslamp Quarter?",
+                "answer": "This downtown historic district, named for the old streetlights that once lined it, is packed with restaurants and nightlife.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "San Diego",
+                "question": "What is the Hotel del Coronado?",
+                "answer": "This red-roofed Victorian resort stands on a peninsula across the bay and stood in for a Florida beach property in \"Some Like It Hot.\"",
+                "media": "",
+                "bonus": "Y",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "San Diego",
+                "question": "What is the USS Midway?",
+                "answer": "Commissioned in September 1945, this aircraft carrier is now a floating museum on the downtown waterfront.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Coaching 6th Grade Girls Basketball",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Coaching 6th Grade Girls Basketball",
+                "question": "What is a bounce pass?",
+                "answer": "This delivery hits the floor once on its way to a teammate, and a leaping defender has a harder time knocking it aside.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Coaching 6th Grade Girls Basketball",
+                "question": "What is boxing out? (accept a box out)",
+                "answer": "When a shot goes up, a defender seals her body against the player she is guarding so she can grab the missed shot.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Coaching 6th Grade Girls Basketball",
+                "question": "What is a give-and-go?",
+                "answer": "A player delivers the ball to a teammate, cuts hard toward the basket, and gets it right back for a layup.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Coaching 6th Grade Girls Basketball",
+                "question": "What is man-to-man? (accept person-to-person)",
+                "answer": "In this defense, each girl guards one opponent wherever she goes, rather than a patch of the floor.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Coaching 6th Grade Girls Basketball",
+                "question": "What is three seconds?",
+                "answer": "A coach's voice gets loud when an offensive player camps in the painted lane longer than this quick count.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Main Line, PA",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Main Line, PA",
+                "question": "What is Villanova?",
+                "answer": "This community shares its name with a Catholic university whose wildcats won the college basketball national championship in 2016 and again in 2018.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Main Line, PA",
+                "question": "What is Bryn Mawr?",
+                "answer": "This community has a Welsh name and is home to one of the historic Seven Sisters colleges.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Main Line, PA",
+                "question": "What is Lower Merion?",
+                "answer": "This Montgomery County township includes several of its best-known communities, Ardmore and Gladwyne among them.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Main Line, PA",
+                "question": "What is the Paoli Local?",
+                "answer": "Commuters gave this nickname to trains running from the city out to a Chester County stop, on the railroad route these suburbs are named for.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Main Line, PA",
+                "question": "What is \"The Philadelphia Story\"?",
+                "answer": "Katharine Hepburn, Cary Grant, and James Stewart star in this 1940 comedy, from a Philip Barry play, about a society wedding on one of these grand estates.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "'90s Movies",
+            "clues": [
+              {
+                "row": 52,
+                "category": "'90s Movies",
+                "question": "What is \"The Lion King\"?",
+                "answer": "In this 1994 animated hit, a cub named Simba flees after his uncle Scar takes the throne.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "'90s Movies",
+                "question": "What is \"Home Alone\"?",
+                "answer": "In this 1990 comedy, Kevin McCallister is accidentally left behind at Christmas and rigs traps for two burglars.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "'90s Movies",
+                "question": "What is \"Jurassic Park\"?",
+                "answer": "Cloned dinosaurs break loose at a tropical island resort in this 1993 Steven Spielberg blockbuster.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "'90s Movies",
+                "question": "What is \"Clueless\"?",
+                "answer": "Alicia Silverstone plays Beverly Hills teenager Cher Horowitz in this 1995 comedy, loosely based on Jane Austen's Emma.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "'90s Movies",
+                "question": "What is \"The Sixth Sense\"?",
+                "answer": "Haley Joel Osment tells Bruce Willis that he sees dead people in this 1999 M. Night Shyamalan thriller.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "'90s Music",
+            "clues": [
+              {
+                "row": 57,
+                "category": "'90s Music",
+                "question": "Who are the Spice Girls?",
+                "answer": "This British quintet's debut single, \"Wannabe\" in 1996, announced what they really, really wanted.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "'90s Music",
+                "question": "What is \"MMMBop\"?",
+                "answer": "Three brothers from Tulsa, the Hansons, took this nonsense-titled song to number one in 1997.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "'90s Music",
+                "question": "What is \"I Will Always Love You\"?",
+                "answer": "Whitney Houston sang this Dolly Parton ballad for the film \"The Bodyguard,\" and her recording spent 14 weeks at number one.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "'90s Music",
+                "question": "What is \"Smells Like Teen Spirit\"?",
+                "answer": "This 1991 Nirvana track opens quiet and then crashes in, and it became an anthem for the decade.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "'90s Music",
+                "question": "What is \"Waterfalls\"?",
+                "answer": "TLC's 1995 hit told listeners to stick to the rivers and the lakes that they were used to.",
+                "media": "",
+                "bonus": "Y",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "New Year's Day",
+      "question": "What is the Rose Parade? (accept the Tournament of Roses Parade)",
+      "answer": "Flower-covered floats traditionally roll through Pasadena on the morning of January 1 in this procession, which began in 1890 and now comes just before a famous college football bowl.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
