@@ -102,6 +102,8 @@ details summary { cursor: pointer; font-weight: 600; }
 .player .pts { font-size: 4.2vh; font-weight: 900; color: var(--points); line-height: 1.05; max-width: 100%; overflow: hidden; }
 .player .pts.neg { color: #ff8a8a; }
 .player.hot { border-color: var(--gold); }
+.player .picknext { font-size: 1.85vh; line-height: 1.05; font-weight: 800; color: var(--gold-ink); white-space: nowrap; }
+#scores:has(.picknext) { height: auto; min-height: 15vh; }
 .player.right { border-color: var(--go); }
 .player.wrong { border-color: var(--bad); }
 .player.out { opacity: .45; }
@@ -111,6 +113,7 @@ details summary { cursor: pointer; font-weight: 600; }
 #scores.many .player .face { width: min(6.2vh, 28%); font-size: 3.6vh; }
 #scores.many .player .nm { font-size: 2.7vh; max-width: none; }
 #scores.many .player .pts { font-size: 3.4vh; }
+#scores.many .player .picknext { font-size: 1.55vh; }
 #controls.many { gap: .5vw; }
 #controls.many .c { font-size: 3vh; padding: 0 1.1vw; }
 #controls.many .judge { padding: 0 .4vw; gap: .3em; font-size: 3vh; }
@@ -284,6 +287,7 @@ details summary { cursor: pointer; font-weight: 600; }
 #host .hscore .hn span { font-size: 17px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #host .hscore b { color: var(--points); font-size: 27px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
 #host .hscore.hot { border-color: var(--gold); }
+#host .hscore .picknext { font-size: 12px; font-weight: 800; color: var(--gold-ink); line-height: 1.1; }
 #host .hscore.locked { border-color: #b4232f; }
 #host .locktag { font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: #b4232f; }
 #host .locks { width: 100%; }
@@ -382,17 +386,18 @@ details summary { cursor: pointer; font-weight: 600; }
 #host .me .pts { font-size: 26px; font-weight: 800; color: var(--gold); }
 #host .me .pts.neg { color: #ff8a8a; }
 .pickme { display: flex !important; align-items: center; gap: 12px; width: 100%; font-size: 20px; }
-.buzz { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; min-height: 58vh;
+.buzz { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; min-height: calc(58 * var(--vh, 1vh));
         border: 0; border-radius: 28px; font-size: 44px; font-weight: 900; margin-top: 12px; padding: 16px;
         touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .buzz.wait { background: #2c3140; color: var(--muted); font-size: 30px; }
+.buzz.wait.picknext { color: var(--gold); }
 .buzz.ready { background: #3a3f52; color: #cfd6df; font-size: 34px; }
 .buzz.open { background: #e53935; color: #fff; font-size: 64px; box-shadow: 0 10px 0 #8e1f1c; }
 .buzz.open:active, .buzz.open.sent { transform: translateY(6px); box-shadow: 0 4px 0 #8e1f1c; }
 .buzz.first { background: var(--gold); color: #1b1b1b; }
 .buzz.locked { background: #5a2a2a; color: #ffb4b4; font-size: 34px; }
 .buzz.right { background: var(--go); color: #fff; }
-.buzz.wrong { background: #5a2a2a; color: #fff; }
+.buzz.wrong { background: #b3261e; color: #fff; }
 /* the buzzer comes alive: glow and ripple when live, breathing when getting ready, shine when first, shake when too early or wrong */
 .buzz { position: relative; overflow: hidden; transition: transform .08s; }
 .buzz.open { animation: buzzGlow 1.2s ease-in-out infinite; }
@@ -412,11 +417,13 @@ details summary { cursor: pointer; font-weight: 600; }
 .buzz.locked, .buzz.wrong { animation: buzzShake .45s; }
 @keyframes buzzShake { 20%, 60% { transform: translateX(-12px); } 40%, 80% { transform: translateX(12px); } }
 /* a game-show buzzer, seen a little from above: a dark round base, and a lit cap that presses down when tapped */
-.buzzbase { position: relative; width: min(86vw, 54vh); aspect-ratio: 1.18; border-radius: 50%; margin: 4vh auto 5vh;
+.buzzbase { position: relative; width: min(calc(86 * var(--vw, 1vw)), calc(54 * var(--vh, 1vh))); aspect-ratio: 1.18; border-radius: 50%;
+  margin: calc(4 * var(--vh, 1vh)) auto calc(5 * var(--vh, 1vh));
   background: radial-gradient(ellipse at 50% 40%, #3b404c, #23262e 60%, #17191f 100%);
-  box-shadow: 0 2px 0 #4a4f5c inset, 0 min(4.5vw, 2.8vh) 0 #0b0c10, 0 min(6vw, 3.8vh) 30px rgba(0, 0, 0, .6);
+  box-shadow: 0 2px 0 #4a4f5c inset, 0 min(calc(4.5 * var(--vw, 1vw)), calc(2.8 * var(--vh, 1vh))) 0 #0b0c10,
+    0 min(calc(6 * var(--vw, 1vw)), calc(3.8 * var(--vh, 1vh))) 30px rgba(0, 0, 0, .6);
   display: flex; align-items: center; justify-content: center; }
-.buzzbase .buzz { --side: min(4.2vw, 2.6vh); width: 76%; min-height: 0; height: auto; aspect-ratio: 1.18; border-radius: 50%; margin: 0;
+.buzzbase .buzz { --side: min(calc(4.2 * var(--vw, 1vw)), calc(2.6 * var(--vh, 1vh))); width: 76%; min-height: 0; height: auto; aspect-ratio: 1.18; border-radius: 50%; margin: 0;
   border: 0; padding: 8%; line-height: 1.05; overflow: hidden; position: relative; transform: translateY(calc(var(--side) * -1));
   transition: transform .06s, box-shadow .06s; }
 .buzzbase .buzz::before { content: ""; position: absolute; left: 18%; top: 6%; width: 64%; height: 34%; border-radius: 50%;
@@ -438,16 +445,57 @@ details summary { cursor: pointer; font-weight: 600; }
 .buzzbase.first { animation: buzzBounce .6s ease-out; }
 .buzzbase .buzz.open::after { width: 100%; margin: -50% 0 0 -50%; aspect-ratio: 1.18; border-color: rgba(255, 90, 80, .55); }
 @keyframes buzzLive { 50% { filter: brightness(1.15); } }
-@media (orientation: landscape) and (max-height: 500px) {   /* the whole buzzer stays on a phone turned sideways */
+@media (orientation: landscape) and (max-height: 500px) {   /* a wide window that did not report a phone rotation */
   body[data-view="host"]:has(#host.buzzer) .stripes,
   body[data-view="host"]:has(#host.buzzer) #appHead { display: none; }
   body[data-view="host"]:has(#host.buzzer) .hhome { width: 44px; height: 44px; padding: 0; top: max(6px, env(safe-area-inset-top)); }
   body[data-view="host"]:has(#host.buzzer) .hhome .hl { display: none; }
-  body[data-view="host"]:has(#host.buzzer) #host.buzzer { padding-right: max(58px, env(safe-area-inset-right)); }
-  .buzzbase { width: min(42vw, calc((100dvh - 268px) * 1.18)); min-width: 128px; margin: 0 auto 8px; }
-  .buzzbase .buzz { --side: 8px; }
-  .buzzbase .buzz.open { font-size: min(44px, calc((100dvh - 268px) / 3.2)); }
-  .buzzbase .buzz.ready, .buzzbase .buzz.first, .buzzbase .buzz.locked { font-size: min(16px, calc((100dvh - 268px) / 6.5)); } }
+  body[data-view="host"]:has(#host.buzzer:not(.turned)) #host.buzzer { padding-right: max(58px, env(safe-area-inset-right)); }
+  #host:not(.turned) .buzzbase { width: min(42vw, calc((100dvh - 268px) * 1.18)); min-width: 128px; margin: 0 auto 8px; }
+  #host:not(.turned) .buzzbase .buzz { --side: 8px; }
+  #host:not(.turned) .buzzbase .buzz.open { font-size: min(44px, calc((100dvh - 268px) / 3.2)); }
+  #host:not(.turned) .buzzbase .buzz.ready, #host:not(.turned) .buzzbase .buzz.first,
+  #host:not(.turned) .buzzbase .buzz.locked { font-size: min(16px, calc((100dvh - 268px) / 6.5)); } }
+/* the clue (and later the response) on the buzzer. fitBuzz() sets the size of .bw */
+.buzz.has .bt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%;
+                height: calc(54 * var(--vh, 1vh)); overflow: hidden; pointer-events: none; }
+.buzzbase .buzz.has { padding: 0; }
+.buzz.has .bt { position: relative; z-index: 1; }
+.buzzbase .buzz.has .bt { width: 78%; height: 66%; }
+.buzz .bl { font-size: 17px; font-weight: 800; line-height: 1.1; flex: none; }
+.buzz.open .bl { font-size: 26px; font-weight: 900; letter-spacing: 1px; }
+.buzz.right .bl, .buzz.wrong .bl { font-size: 24px; margin-bottom: 6px; }
+.buzz .bw { font-weight: 800; line-height: 1.12; max-width: 100%; }
+.buzz .bw.break { overflow-wrap: anywhere; }
+.buzz.wait .bw { color: #e4e8ef; }
+.buzz.shown .bw { color: var(--gold); }
+.buzz.wrong .bw, .buzz.right .bw { color: #fff; }
+/* a player's phone turned sideways: the buzzer screen turns with it, so the button stays upright */
+#host.turned { --vw: calc(var(--short) / 100); --vh: calc(var(--long) / 100); position: fixed; left: 50%; top: 50%; margin: 0;
+               max-width: none; width: var(--short); height: var(--long); min-height: 0; overflow: auto;
+               transform: translate(-50%, -50%) rotate(-90deg); z-index: 4;
+               padding: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-top))
+                        max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)); }
+#host.turned.cw { transform: translate(-50%, -50%) rotate(90deg);
+               padding: max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom))
+                        max(14px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-top)); }
+body[data-view="host"]:has(#host.turned) .stripes,
+body[data-view="host"]:has(#host.turned) #appHead { display: none; }
+.voicenote { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink); background: var(--field);
+             border: 2px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
+#controls .voicenote { flex: 1 1 100%; }
+#heard { position: fixed; z-index: 30; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 12px calc(14px + env(safe-area-inset-left));
+  color: #fff; font-size: 20px; font-weight: 800; }
+#heard.ok { background: var(--go); } #heard.no { background: #b3261e; }
+#heard span { flex: 1; min-width: 0; line-height: 1.2; }
+#heard button { flex: none; border: 0; border-radius: 12px; padding: 14px 18px; font: inherit; font-weight: 900; background: #fff; color: #1b1b1b; }
+#heard i { position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: rgba(255,255,255,.85); transform-origin: left; animation: heardLeft 2s linear forwards; }
+@keyframes heardLeft { to { transform: scaleX(0); } }
+#modal .voice .vp { border-top: 1px solid var(--line); padding: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#modal .voice .vp b { flex: 1 0 100%; }
+#modal .voice .vp input { flex: 1 1 160px; font-size: 17px; padding: 8px 10px; }
+#modal .voice .btn.small { width: auto; }
 @media (prefers-reduced-motion: reduce) { .buzz, .buzz::after, .buzzbase { animation: none !important; } }
 #awake { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: .01; pointer-events: none; }
 .fbox { background: var(--panel); border-radius: 16px; padding: 16px; margin-top: 12px; display: flex; flex-direction: column;

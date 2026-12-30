@@ -143,11 +143,11 @@ function linkUp(env) {
   return { peer, conn };
 }
 
-test("cache bust is 20261227a", () => {
+test("cache bust is 20261230a", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert.match(html, /quiz-show\.css\?v=20261227a/);
-  assert.match(html, /quiz-show\.js\?v=20261227a/);
-  assert.equal(html.includes("20261226b"), false);
+  assert.match(html, /quiz-show\.css\?v=20261230a/);
+  assert.match(html, /quiz-show\.js\?v=20261230a/);
+  assert.equal(html.includes("20261227a"), false);
 });
 
 test("fresh host and buzzer sessions rejoin on load; a stale one does not", async () => {
@@ -846,14 +846,15 @@ test("a linked host and a locked buzzer phone follow the lock", async () => {
   assert.equal(player.document.querySelector(".locktag"), null);
   const buzz = player.document.querySelector("button.buzz");
   assert.equal(buzz.disabled, false);
-  assert.equal(buzz.textContent, "BUZZ!");
+  assert.equal(buzz.querySelector(".bl").textContent, "BUZZ!");
+  assert.match(buzz.querySelector(".bw").textContent, /A pet/);
   assert.equal(/locked|blocked|sitting out/i.test(player.document.getElementById("host").textContent), false);
   assert.equal(player.api.sendBuzz(), true);
   assert.equal(p.conn.sent.some((m) => m.t === "buzz"), true);
   const unlocked = JSON.parse(JSON.stringify(openPlay));
   unlocked.lockedOut = [];
   p.conn.emit("data", { t: "state", play: unlocked, joined: [0], counts: { 0: 1 }, rules: RULES, now: player.clock.t });
-  assert.equal(player.document.querySelector("button.buzz").textContent, "BUZZ!");
+  assert.equal(player.document.querySelector("button.buzz .bl").textContent, "BUZZ!");
   assert.equal(player.document.querySelector("button.buzz").disabled, false);
 
   const finalPlay = {
@@ -1096,4 +1097,225 @@ test("a blocked buzz is ignored with no lock shown on the TV or the buzzer", asy
   env.api.apply({ type: "judge", player: 1, right: true });
   assert.equal(env.api.S.play.scores[1], 200);
   assert.equal(env.api.S.play.cur.stage, "question");
+  assert.equal(env.api.S.play.picker, 1);
+});
+
+function twoClueGame() {
+  const clue = (id, points) => ({
+    id, category: "Animals", question: "What is a " + id + "?",
+    answer: "Clue text for " + id + " that stays readable on a phone",
+    points, bonus: "", media: "",
+  });
+  return {
+    rounds: { first: { cats: [{ name: "Animals", clues: [clue("c1", 200), clue("c2", 400)] }] } },
+    final: { category: "End", question: "What is done?", answer: "Finished", points: 0, bonus: "", media: "" },
+  };
+}
+
+test("a right answer names who picks next, and a new game clears it", async () => {
+  const env = await boot({});
+  const game = twoClueGame();
+  env.api.S.role = "one";
+  env.api.S.game = game;
+  env.api.buildIndex();
+  env.api.S.settings.count = 2;
+  env.api.S.play = { round: "first", scores: [0, 0], used: [], bonus: [], cur: null, final: null, lockedOut: [], picker: null };
+  const conn = { open: true, sent: [], send(m) { this.sent.push(JSON.parse(JSON.stringify(m))); } };
+  env.api.S.conns = [conn];
+  env.api.apply({ type: "pick", id: "c1" });
+  env.api.apply({ type: "judge", player: 0, right: false });
+  assert.equal(env.api.S.play.picker == null, true);
+  assert.equal(env.api.S.play.scores[0], -200);
+  env.api.apply({ type: "judge", player: 1, right: true });
+  assert.equal(env.api.S.play.picker, 1);
+  assert.equal(env.api.pickPlayer(), null);
+  env.api.apply({ type: "close" });
+  assert.equal(env.api.pickPlayer(), 1);
+  env.api.renderShow();
+  assert.match(env.document.querySelector("#scores").textContent, /Picks next/);
+  assert.match(env.document.querySelector("#controls").textContent, /Player 2 picks: tap a square/);
+  const state = conn.sent.filter((m) => m.t === "state").at(-1);
+  assert.equal(state.play.picker, 1);
+  env.api.sendFull(conn);
+  assert.equal(conn.sent.at(-1).play.picker, 1);
+
+  env.api.apply({ type: "undo" });
+  assert.equal(env.api.S.play.cur && env.api.S.play.cur.id, "c1");
+  env.api.apply({ type: "undo" });
+  assert.equal(env.api.pickPlayer(), null);
+
+  env.api.S.parsed = { errors: [], warnings: [], game };
+  env.api.S.play.picker = 1;
+  env.api.startGame("one", true);
+  assert.equal(env.api.S.play.picker, null);
+  assert.equal(JSON.stringify(env.api.S.play.lockedOut), "[]");
+});
+
+test("player phones show who picks, the clue, then the response", async () => {
+  const css = fs.readFileSync(path.join(ROOT, "quiz-show.css"), "utf8");
+  assert.match(css, /\.buzz\.wrong \{ background: #b3261e; color: #fff; \}/);
+  const phone = await boot({});
+  const game = twoClueGame();
+  const players = [{ name: "Ada", icon: "🐶" }, { name: "Bea", icon: "🦖" }];
+  phone.api.startRemote("ABCD", "player");
+  const up = linkUp(phone);
+  phone.api.S.myPlayer = 1;
+  const board = {
+    round: "first", scores: [0, 200], used: ["c1"], bonus: [], lockedOut: [], picker: 1, cur: null, final: null,
+  };
+  up.conn.emit("data", {
+    t: "full", game, players, play: board, joined: [1], counts: { 1: 1 }, rules: Object.assign({ lockout: false }, RULES), now: phone.clock.t,
+  });
+  assert.match(phone.document.querySelector(".buzz").textContent, /You pick the next square/);
+  phone.api.S.rules.mode = "teams";
+  phone.api.S.playerKey = null;
+  phone.api.renderAll();
+  assert.match(phone.document.querySelector(".buzz").textContent, /Your team picks the next square/);
+  phone.api.S.rules.mode = "players";
+  phone.api.S.myPlayer = 0;
+  phone.api.S.playerKey = null;
+  phone.api.renderAll();
+  assert.match(phone.document.querySelector(".buzz").textContent, /Bea picks the next square/);
+
+  const clue = {
+    round: "first", scores: [0, 200], used: ["c1"], bonus: [], lockedOut: [], picker: 1,
+    cur: { id: "c2", stage: "clue", judged: {}, player: null, buzz: { open: false, winner: null, locked: {} } },
+    final: null,
+  };
+  up.conn.emit("data", { t: "state", play: clue, joined: [0, 1], counts: { 0: 1, 1: 1 }, rules: RULES, now: phone.clock.t });
+  const buzz = phone.document.querySelector(".buzz");
+  assert.match(buzz.querySelector(".bw").textContent, /Clue text for c2/);
+  assert.equal(/Get ready/.test(buzz.textContent), false);
+  clue.cur.stage = "question";
+  up.conn.emit("data", { t: "state", play: clue, joined: [0, 1], counts: {}, rules: RULES, now: phone.clock.t });
+  assert.match(phone.document.querySelector(".bw").textContent, /What is a c2\?/);
+  clue.cur.stage = "clue";
+  clue.cur.judged = { 0: "wrong" };
+  up.conn.emit("data", { t: "state", play: clue, joined: [0, 1], counts: {}, rules: RULES, now: phone.clock.t });
+  const wrong = phone.document.querySelector(".buzz.wrong");
+  assert.ok(wrong);
+  assert.match(wrong.textContent, /Wrong/);
+  assert.match(wrong.textContent, /Clue text for c2/);
+
+  Object.defineProperty(phone.window, "innerWidth", { configurable: true, value: 800 });
+  Object.defineProperty(phone.window, "innerHeight", { configurable: true, value: 360 });
+  Object.defineProperty(phone.window, "orientation", { configurable: true, value: 90 });
+  phone.api.S.playerKey = null;
+  phone.api.renderAll();
+  assert.equal(phone.document.querySelector("#host").classList.contains("turned"), true);
+  assert.ok(phone.document.querySelector(".bw"));
+  phone.window.dispatchEvent(new phone.window.Event("orientationchange"));
+  assert.equal(phone.document.querySelector("#host").classList.contains("turned"), true);
+});
+
+test("voice judging is off until set, then confirms after 2 seconds unless cancelled", async () => {
+  const env = await boot({});
+  assert.equal(env.api.vData().on, false);
+  assert.equal(env.api.voiceSetupLabel(), "Off · set up");
+  assert.equal(env.document.querySelector("#voiceSetup").textContent, "Off · set up");
+  const errors = [];
+  const orig = env.window.console.error;
+  env.window.console.error = (...args) => { errors.push(args.map(String).join(" ")); orig.apply(env.window.console, args); };
+
+  env.document.querySelector("#voiceSetup").click();
+  assert.equal(env.document.getElementById("modal").hidden, false);
+  assert.match(env.document.querySelector("#modal").textContent, /Answers by voice/);
+  env.document.querySelector("#voiceToggle").click();
+  assert.equal(env.api.vData().on, false);
+  assert.match(env.api.voiceStatusText(), /cannot listen for speech/);
+  assert.equal(errors.length, 0);
+  env.document.querySelector("#modal .btn.go").click();
+  assert.equal(env.document.getElementById("modal").hidden, true);
+
+  class Rec {
+    start() { Rec.current = this; this.started = true; }
+    stop() { this.started = false; }
+    abort() { this.stop(); }
+  }
+  env.window.SpeechRecognition = Rec;
+  env.api.vData().right = "That is correct";
+  env.api.vData().wrong = "Sorry anyone else";
+  env.api.vData().on = true;
+  const game = twoClueGame();
+  env.api.S.role = "one";
+  env.api.S.game = game;
+  env.api.buildIndex();
+  env.api.S.play = {
+    round: "first", scores: [0, 0], used: [], bonus: [], lockedOut: [], picker: null, final: null,
+    cur: { id: "c1", stage: "clue", judged: {}, player: null, buzz: { open: false, winner: 0, locked: {} } },
+  };
+  env.api.voiceArm();
+  assert.equal(Rec.current.started, true);
+  const say = (transcript) => {
+    const result = [{ transcript }];
+    result.isFinal = true;
+    Rec.current.onresult({ results: [result] });
+  };
+  say("well that is correct thanks");
+  const heard = env.document.getElementById("heard");
+  assert.ok(heard);
+  assert.match(heard.textContent, /Cancel · 2/);
+  assert.equal(env.api.S.play.scores[0], 0);
+  env.clock.advance(1000);
+  assert.match(env.document.getElementById("heard").textContent, /Cancel · 1/);
+  env.clock.advance(999);
+  assert.equal(env.api.S.play.scores[0], 0);
+  env.clock.advance(1);
+  assert.equal(env.api.S.play.scores[0], 200);
+  assert.equal(env.api.S.play.picker, 0);
+  assert.equal(env.api.S.play.cur.judged[0], "right");
+  assert.equal(env.document.getElementById("heard"), null);
+
+  env.api.S.play.cur = { id: "c2", stage: "clue", judged: {}, player: null, buzz: { open: false, winner: 1, locked: {} } };
+  env.api.S.play.picker = 0;
+  env.api.renderAll();
+  say("sorry anyone else");
+  assert.match(env.document.getElementById("heard").textContent, /Cancel/);
+  env.document.querySelector("#heard button").click();
+  assert.equal(env.document.getElementById("heard"), null);
+  env.clock.advance(5000);
+  assert.equal(env.api.S.play.scores[1], 0);
+  assert.equal(env.api.S.play.cur.judged[1], undefined);
+  assert.equal(env.api.S.play.picker, 0);
+
+  Rec.current.onerror({ error: "not-allowed" });
+  assert.match(env.api.voiceStatusText(), /microphone is not allowed/);
+  env.api.renderAll();
+  assert.match(env.document.querySelector(".voicenote").textContent, /microphone is not allowed/);
+  env.api.apply({ type: "judge", player: 1, right: false });
+  assert.equal(env.api.S.play.scores[1], -400);
+  assert.equal(errors.length, 0);
+
+  const host = await boot({});
+  host.window.SpeechRecognition = Rec;
+  host.api.vData().on = true;
+  host.api.vData().right = "That is correct";
+  host.api.vData().wrong = "Sorry anyone else";
+  host.api.S.role = "host";
+  host.api.S.game = game;
+  host.api.buildIndex();
+  host.api.S.hostPlayers = [{ name: "Ada", icon: "🐶" }, { name: "Bea", icon: "🦖" }];
+  host.api.S.play = {
+    round: "first", scores: [0, 0], used: [], bonus: [], lockedOut: [], picker: null, final: null,
+    cur: null,
+  };
+  host.api.view("host");
+  host.api.renderAll();
+  assert.match(host.document.querySelector(".hleft").textContent, /Picks next|tap the square/);
+  host.api.S.play.picker = 0;
+  host.api.renderAll();
+  assert.match(host.document.querySelector(".picknext").textContent, /Picks next/);
+  assert.match(host.document.querySelector(".hleft").textContent, /Ada picks: tap the square/);
+  const sent = [];
+  host.api.S.hostConn = { open: true, send(m) { sent.push(m); } };
+  host.api.S.play.cur = { id: "c1", stage: "clue", judged: {}, player: null, buzz: { open: false, winner: 0, locked: {} } };
+  host.api.voiceArm();
+  const heardHost = [{ transcript: "That is correct" }];
+  heardHost.isFinal = true;
+  Rec.current.onresult({ results: [heardHost] });
+  host.clock.advance(2000);
+  assert.equal(sent.at(-1).t, "act");
+  assert.equal(sent.at(-1).a.type, "judge");
+  assert.equal(sent.at(-1).a.player, 0);
+  assert.equal(sent.at(-1).a.right, true);
 });
