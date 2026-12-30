@@ -1323,6 +1323,7 @@ test("voice judging is off until set, then confirms after 2 seconds unless cance
 test("a fresh game and an undo past the first right answer do not mark a picker", async () => {
   const env = await boot({});
   const game = twoClueGame();
+  game.rounds.first.cats[0].clues.forEach((c) => { c.bonus = "N"; });
   env.api.S.parsed = { errors: [], warnings: [], game };
   env.api.S.settings.count = 2;
   env.api.startGame("one", true);
