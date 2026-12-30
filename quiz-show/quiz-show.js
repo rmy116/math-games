@@ -11,7 +11,7 @@
  */
 "use strict";
 
-const VERSION = "2026-12-27";
+const VERSION = "2026-12-30";
 const SHEET_EXT = /\.(xlsx|xlsm|xls|numbers|csv|ods)$/i;
 const IMG_EXT = /\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i;
 const VID_EXT = /\.(mp4|m4v|mov|webm)$/i;
@@ -568,7 +568,11 @@ function apply(a) {
       const val = c.bet != null ? c.bet : S.index[c.id].points;
       c.judged[a.player] = a.right ? "right" : "wrong";
       p.scores[a.player] += a.right ? val : -val;
-      if (a.right) { c.stage = "question"; c.timerEnd = null; if (c.buzz) c.buzz.open = false; }
+      if (a.right) {
+        const who = Number(a.player);
+        if (Number.isInteger(who) && who >= 0 && who < p.scores.length) p.picker = who;   // they choose the next square
+        c.stage = "question"; c.timerEnd = null; if (c.buzz) c.buzz.open = false;
+      }
       else if (c.buzz && c.player == null) {                 // wrong: the buzzers open again for the others
         c.buzz.winner = null;
         c.buzz.open = buzzers().some((i) => !c.judged[i] && !isLockedOut(i));
@@ -820,11 +824,13 @@ function view(name) {
   if (sub) sub.textContent = name === "host" ? (S.role === "player" ? "Buzzer" : S.role === "hostview" ? "Host view" : "Host") : "Setup";
 }
 function renderAll() {
+  voiceArm();
   if (S.role === "one" || S.role === "tv") renderShow();
   else if (S.role === "host") renderHost();
   else if (S.role === "hostview") renderHostView();
   else if (S.role === "player") renderPlayer();
   if (S.role === "host" || S.role === "hostview") fitLabels($("#host"));
+  if (S.role !== "player") { const host = $("#host"); if (host) host.classList.remove("turned", "cw"); }
 }
 function face(i, list) {
   const pl = (list || players())[i] || {};
@@ -837,15 +843,16 @@ function face(i, list) {
 function renderShow() {
   const p = S.play, g = S.game;
   const n = p.scores.length;
-  const hot = hotPlayer();
+  const hot = hotPlayer(), pick = pickPlayer();
   const judged = p.round === "final" && p.final ? p.final.judged : p.cur ? p.cur.judged : {};
   const bz = buzzers();
   $("#scores").classList.toggle("many", n >= 5);
   $("#scores").replaceChildren(...range(n).map((i) => {
     const out = p.round === "final" && p.final && !p.final.players.includes(i);
-    return h("div", { class: `player${hot === i ? " hot" : ""}${judged[i] ? " " + judged[i] : ""}${out ? " out" : ""}` },
+    return h("div", { class: `player${hot === i || pick === i ? " hot" : ""}${judged[i] ? " " + judged[i] : ""}${out ? " out" : ""}` },
       face(i), h("div", { class: "who" }, h("div", { class: "nm" }, pname(i), phones(i) ? h("span", { class: "phone", text: phones(i) }) : null),
-        h("div", { class: "pts" + (p.scores[i] < 0 ? " neg" : ""), text: fmt(p.scores[i]) })));
+        h("div", { class: "pts" + (p.scores[i] < 0 ? " neg" : ""), text: fmt(p.scores[i]) }),
+        pick === i ? h("div", { class: "picknext", text: "👉 Picks next" }) : null));
   }));
   const cue = $("#buzzCue"), fres = $("#finalRes");
   cue.hidden = fres.hidden = true;
@@ -915,6 +922,7 @@ function renderShow() {
   ctl.classList.toggle("many", n >= 5);
   ctl.classList.toggle("scoreopen", S.role === "one" && !!S.ui.scoreEdit);
   if (S.role === "one") ctl.replaceChildren(...controlItems());
+  renderVoiceBar();
   renderCode();
   fitShowText();
   fitScoreRow();
@@ -1191,6 +1199,12 @@ function hotPlayer() {          // the player answering now: the bonus player, o
   if (!c) return null;
   if (c.player != null) return c.player;
   return c.buzz && c.buzz.winner != null ? c.buzz.winner : null;
+}
+function pickPlayer() {         // the last player with a right answer picks the next square, while the board is up
+  const p = S.play;
+  if (!p || p.picker == null || p.cur || (p.round !== "first" && p.round !== "second") || roundDone()) return null;
+  const i = Number(p.picker);
+  return Number.isInteger(i) && i >= 0 && i < p.scores.length ? i : null;
 }
 /* A QR code drawn on this page (no image server). Byte mode, the smallest version
    that fits, error correction Q when it can, so a phone across the room can scan it. */
@@ -1685,7 +1699,10 @@ function controlItems() {
     items.push(B(nx === "second" ? "Start the second round" : nx === "final" ? "Go to the final" : "Final scores", { type: "next" }, "go"));
     return pack(items);
   }
-  if (S.role === "one") items.push(h("span", { class: "note", text: "Tap a square" }));
+  if (S.role === "one") {
+    const pick = pickPlayer();
+    items.push(h("span", { class: "note", text: pick != null ? `${pname(pick)} picks: tap a square` : "Tap a square" }));
+  }
   return pack(items);
 }
 function judgeItem(i, c) {
@@ -1740,6 +1757,7 @@ function openMenu() {
     item("Undo the last step", () => act({ type: "undo" })),
     item("Change scores ...", adjustScores),
     item("Settings (skin, timer, buzzers) ...", gameSettings),
+    (S.role === "host" || S.role === "one") ? item("Answers by voice ...", voiceSheet) : null,
     canSkip ? item(p.round === "final" ? "Skip to the final scores" : `Skip to the ${ROUND_NAME[nextRound(p.round)] || "end"}`,
       () => { if (confirm("Skip the rest of this round?")) act(p.round === "final" ? { type: "end" } : { type: "next" }); }) : null,
     item(S.role === "host" ? "Disconnect (back to setup)" : "Back to setup (the game is kept)", () => leaveGame(false)),
@@ -1753,7 +1771,11 @@ function openMenu() {
   $("#modal").hidden = false;
 }
 $("#menuBtn").addEventListener("click", openMenu);
-$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("#modal").hidden = true; });
+$("#modal").addEventListener("click", (e) => {
+  if (e.target.id !== "modal") return;
+  $("#modal").hidden = true;
+  if (typeof VOICE !== "undefined" && VOICE.sheet) { VOICE.sheet = false; voiceArm(); }
+});
 
 /* Settings that can change during a game.  The TV phone keeps them; the host's phone sends its changes there. */
 function gameSettings() {
@@ -1822,10 +1844,13 @@ function renderHost() {
     el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
     return;
   }
-  const hot = hotPlayer(), bz = buzzers(), left = [];
+  const hot = hotPlayer(), pick = pickPlayer(), bz = buzzers(), left = [];
+  const vnote = voiceBanner();
+  if (vnote) left.push(vnote);
   left.push(h("div", { class: "hscores" }, range(p.scores.length).map((i) =>
-    h("div", { class: "hscore" + (hot === i ? " hot" : "") + (isLockedOut(i) ? " locked" : ""), style: `--pc:${COLORS[i]}` },
-      h("span", { class: "hn" }, face(i), h("span", { text: pname(i) + phones(i) })),
+    h("div", { class: "hscore" + (hot === i || pick === i ? " hot" : "") + (isLockedOut(i) ? " locked" : ""), style: `--pc:${COLORS[i]}` },
+      h("span", { class: "hn" }, face(i), h("span", { text: (pick === i ? "👉 " : "") + pname(i) + phones(i) })),
+      pick === i ? h("span", { class: "picknext", text: "Picks next" }) : null,
       isLockedOut(i) ? h("span", { class: "locktag", text: "locked out" }) : null,
       h("b", { text: fmt(p.scores[i]) })))),
     scoreEditor());
@@ -1869,7 +1894,8 @@ function renderHost() {
       grid.append(h("button", { class: "htile" + (used ? " used" : ""), disabled: used, onclick: () => act({ type: "pick", id: c.id }) },
         c.points, p.bonus.includes(c.id) && !used ? h("span", { class: "star", text: "★" }) : null));
     });
-    left.push(h("div", { class: "muted", text: `${ROUND_NAME[p.round][0].toUpperCase()}${ROUND_NAME[p.round].slice(1)} · tap the square the player picks (★ = bonus)` }), grid);
+    const who = pickPlayer();
+    left.push(h("div", { class: "muted", text: `${ROUND_NAME[p.round][0].toUpperCase()}${ROUND_NAME[p.round].slice(1)} · ${who != null ? `👉 ${pname(who)} picks: tap the square` : "tap the square the player picks"} (★ = bonus)` }), grid);
   }
   left.push(h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
   const ctl = controlItems();
@@ -1885,10 +1911,10 @@ function renderPlayer() {
   const c = p && p.cur, f = p && p.final;
   const lockedFor = c && c.buzz && me != null ? (c.buzz.locked[me] || 0) - tvNow : 0;
   // redraw only when something this screen shows has changed (so typing is not wiped out)
-  const key = JSON.stringify([S.hostStatus, S.linkHint, !!(S.hostConn && S.hostConn.open), me, !!S.game, p && p.round, p && p.scores,
+  const key = JSON.stringify([S.hostStatus, S.linkHint, !!(S.hostConn && S.hostConn.open), me, !!S.game, p && p.round, p && p.scores, p && p.picker,
     c && [c.id, c.stage, c.player, c.judged[me], c.buzz && [c.buzz.open, c.buzz.winner]], lockedFor > 0,
     f && [f.stage, f.players, (f.sub || {})[me], f.judged[me]], me == null ? S.counts : null, S.rules, players().map((x) => x && [x.name, x.icon])]);
-  if (key === S.playerKey) return;
+  if (key === S.playerKey) { fitBuzz(); return; }
   S.playerKey = key;
   const el = $("#host");
   el.classList.remove("remote");
@@ -1901,7 +1927,7 @@ function renderPlayer() {
       onclick: () => manualReconnect() }, "Reconnect")));
   const hint = linkHintNode();
   if (hint) kids.push(hint);
-  if (!p || !S.game) { kids.push(h("p", { class: "muted", text: "Waiting for the TV phone ..." })); el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles")); return; }
+  if (!p || !S.game) { kids.push(h("p", { class: "muted", text: "Waiting for the TV phone ..." })); el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles")); fitBuzz(); return; }
   if (me == null) {
     kids.push(h("h2", { text: T("Who are you?", "Which team are you on?") }), ...range(p.scores.length).map((i) => {
       const n = buzzerCounts()[i] || 0, taken = S.rules.oneBuzzer && n > 0;
@@ -1910,16 +1936,21 @@ function renderPlayer() {
         face(i), h("span", { text: pname(i) + (taken ? "   (has its buzzer)" : n ? `   (${n} phone${n > 1 ? "s" : ""})` : "") }));
     }));
     el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+    fitBuzz();
     return;
   }
   kids.push(h("div", { class: "me" }, face(me), h("div", {}, h("div", { class: "nm", text: pname(me) }),
     h("div", { class: "pts" + (p.scores[me] < 0 ? " neg" : ""), text: fmt(p.scores[me]) }))));
-  const box = (cls, text, onTap) => {
-    const b = h("button", { type: "button", class: `buzz ${cls}`, disabled: cls === "locked" && !onTap,
-      onpointerdown: onTap ? (e) => { e.preventDefault(); onTap(e); } : null }, text);
-    return ["ready", "open", "first", "locked"].includes(cls) ? h("div", { class: `buzzbase ${cls}` }, b) : b;
+  const box = (cls, text, onTap, words) => {               // words: the clue, or the response once it is revealed
+    const faceClass = String(cls).split(" ")[0];
+    const b = h("button", { type: "button", class: `buzz ${cls}${words ? " has" : ""}`, disabled: faceClass === "locked" && !onTap,
+      onpointerdown: onTap ? (e) => { e.preventDefault(); onTap(e); } : null },
+      words ? h("div", { class: "bt" }, text ? h("div", { class: "bl", text }) : null, h("div", { class: "bw", text: words })) : text);
+    return ["ready", "open", "first", "locked"].includes(faceClass) ? h("div", { class: `buzzbase ${faceClass}` }, b) : b;
   };
   const buzz = (e) => { if (sendBuzz()) { e.currentTarget.classList.add("sent"); } };
+  const sq = c && S.index[c.id];
+  const clueWords = c && c.stage === "clue" ? (sq && sq.answer) || "Look at the TV" : null;
   let big;
   if (p.round === "end") {
     const best = Math.max(...p.scores);
@@ -1927,28 +1958,77 @@ function renderPlayer() {
   } else if (p.round === "final") {
     big = playerFinal(me);
   } else if (!c) {
-    big = box("wait", "Wait for the clue");
+    const pick = pickPlayer();
+    big = pick === me ? box("wait picknext", T("👉 You pick the next square", "👉 Your team picks the next square"))
+      : box("wait", pick != null ? `${pname(pick)} picks the next square` : "Wait for the clue");
+  } else if (c.stage === "question") {                      // the response, where the clue was
+    const res = c.judged[me];
+    big = box(res || "wait shown", res ? (res === "right" ? "✓ Right!" : "✗ Wrong") : null, null, (sq && sq.question) || "Look at the TV");
   } else if (c.stage === "bonus" || c.player != null) {
-    big = c.player === me ? box("first", T("Your bonus: answer now!", "Your team's bonus: answer now!")) : box("wait", c.player != null ? `${pname(c.player)}'s bonus square` : "Bonus square!");
+    big = c.player === me ? box("first", T("Your bonus: answer now!", "Your team's bonus: answer now!"), null, clueWords)
+      : box("wait", c.player != null ? `${pname(c.player)}'s bonus square` : "Bonus square!", null, clueWords);
   } else if (c.judged[me]) {
-    big = box(c.judged[me], c.judged[me] === "right" ? "✓ Right!" : "✗ Wrong");
-  } else if (c.stage === "question") {
-    big = box("wait", "The question is on the TV");
+    big = box(c.judged[me], c.judged[me] === "right" ? "✓ Right!" : "✗ Wrong", null, clueWords);
   } else if (c.buzz && c.buzz.winner === me) {
-    big = box("first", T("You're first! Answer now", "Your team is first! Answer now"));
+    big = box("first", T("You're first! Answer now", "Your team is first! Answer now"), null, clueWords);
   } else if (c.buzz && c.buzz.winner != null) {
-    big = box("wait", `${pname(c.buzz.winner)} was first`);
+    big = box("wait", `${pname(c.buzz.winner)} was first`, null, clueWords);
   } else if (lockedFor > 0) {
-    big = box("locked", "Too early! Wait ...");
+    big = box("locked", "Too early! Wait ...", null, clueWords);
     setTimeout(() => { S.playerKey = null; renderPlayer(); }, lockedFor + 60);
   } else if (c.buzz && c.buzz.open) {
-    big = box("open", "BUZZ!", buzz);
+    big = box("open", "BUZZ!", buzz, clueWords);
   } else {
-    big = box("ready", "Get ready ...", buzz);             // tapping now locks you out for a moment
+    big = box("ready", null, buzz, clueWords);            // the clue replaces "Get ready"; tapping early still locks you out
   }
   kids.push(big);
   el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+  fitBuzz();
 }
+/* The words on the buzzer: as large as fits, down to 10px. On a phone turned sideways the buzzer
+   turns with it, so the round button stays upright (not during the final, where players type). */
+function screenAngle() {
+  try {
+    if (typeof window.orientation === "number") return window.orientation;
+    const o = screen.orientation;
+    if (o && typeof o.angle === "number") return o.angle;
+  } catch (e) { /* no orientation: the buzzer just uses the wide layout */ }
+  return null;
+}
+function fitBuzz() {
+  const el = $("#host");
+  if (!el) return;
+  if (S.role !== "player") { el.classList.remove("turned", "cw"); return; }
+  const p = S.play;
+  const a = screenAngle();
+  const wide = window.innerWidth > window.innerHeight;
+  const angled = a === 90 || a === -90 || a === 270;
+  const side = wide && angled && S.myPlayer != null && !!p && p.round !== "final" && p.round !== "end";
+  el.classList.toggle("turned", side);
+  el.classList.toggle("cw", side && a !== 90);
+  if (side) {
+    el.style.setProperty("--long", window.innerWidth + "px");
+    el.style.setProperty("--short", window.innerHeight + "px");
+  } else {
+    el.style.removeProperty("--long");
+    el.style.removeProperty("--short");
+  }
+  const t = el.querySelector(".bt"), w = t && t.querySelector(".bw");
+  if (!w) return;
+  w.classList.remove("break");
+  const fits = () => t.scrollHeight <= t.clientHeight + 1 && t.scrollWidth <= t.clientWidth + 1;
+  let lo = 10, hi = 46;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    w.style.fontSize = mid + "px";
+    if (fits()) lo = mid; else hi = mid - 1;
+  }
+  w.style.fontSize = lo + "px";
+  if (!fits()) w.classList.add("break");
+}
+function buzzTurned() { fitBuzz(); setTimeout(fitBuzz, 350); }
+window.addEventListener("resize", buzzTurned);
+window.addEventListener("orientationchange", buzzTurned);
 function playerFinal(me) {
   const p = S.play, f = p.final, sub = (f.sub || {})[me] || {}, fc = S.game.final;
   const boxEl = (...k) => h("div", { class: "fbox" }, h("div", { class: "lbl", text: `Final · ${fc.category}` }), ...k);
@@ -2023,6 +2103,277 @@ function renderHostView() {
     kids.push(grid);
   }
   el.replaceChildren(...kids, h("a", { class: "dash", href: "../" }, "All Turk's Puzzles"));
+}
+
+// ------------------------------------------------------------------------------------------------ answers by voice (host phone, off until set)
+/* Optional. The host sets two phrases (typed, or recorded with speech recognition). After a player
+   buzzes in, this phone listens and marks the answer, with 2 seconds to cancel. No Web Speech API,
+   or a denied microphone, leaves a note and does not throw. The ✓ and ✗ buttons always work. */
+const VOICE_KEY = "turks-quiz-show:voice";
+const V_WAIT = 2000;
+const VOICE = { data: null, rec: null, key: null, pend: null, err: "", sheet: false, restarts: 0 };
+function vFresh() { return { on: false, right: "That is correct", wrong: "Sorry, anyone else" }; }
+function vPhrase(s) { return vNorm(s).length >= 2; }
+function vNorm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim(); }
+function speechCtor() {
+  try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+  catch (e) { return null; }
+}
+function vData() {
+  if (VOICE.data) return VOICE.data;
+  const saved = LS.get(VOICE_KEY, null);
+  const base = vFresh();
+  const src = saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+  const phrase = (v, d) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 40) : d);
+  VOICE.data = { on: !!src.on, right: phrase(src.right, base.right), wrong: phrase(src.wrong, base.wrong) };
+  return VOICE.data;
+}
+function vSave() {
+  const d = vData();
+  if (!vPhrase(d.right) || !vPhrase(d.wrong)) d.on = false;
+  if (LS.set(VOICE_KEY, { on: !!d.on, right: d.right, wrong: d.wrong }) === false) toast("This phone could not save the voice phrases.");
+}
+function voiceOn() {
+  const d = vData();
+  return !!(d.on && vPhrase(d.right) && vPhrase(d.wrong) && speechCtor() && (S.role === "host" || S.role === "one"));
+}
+function voiceSetupLabel() { return (vData().on ? "On" : "Off") + " · set up"; }
+const VOICE_PRIVACY = "Speech is turned into text by your browser, which may send the audio to Google or Apple to do that. Your phrases stay on this phone, and nothing is sent to the other phones.";
+function voiceStatusText() {
+  const d = vData();
+  if (d.on && !speechCtor()) return "This browser cannot listen for speech. The ✓ and ✗ buttons still work.";
+  if (VOICE.err === "service") return "This iPhone or iPad is not allowing speech recognition. Check Settings, Siri & Dictation, then try again. The ✓ and ✗ buttons still work.";
+  if (VOICE.err === "denied") return "The microphone is not allowed. Allow it, then try again. The ✓ and ✗ buttons still work.";
+  if (VOICE.err === "unsupported") return "This browser cannot listen for speech. The ✓ and ✗ buttons still work.";
+  if (VOICE.err === "listen") return "Voice judging could not start. The ✓ and ✗ buttons still work.";
+  if (!d.on) return "";
+  if (!vPhrase(d.right) || !vPhrase(d.wrong)) return "Set both phrases to turn voice judging on. The ✓ and ✗ buttons still work.";
+  if (voiceKey()) return `Listening for “${d.right}” or “${d.wrong}”. Cancel stays on screen for 2 seconds.`;
+  return "Voice judging is on. It listens after a player buzzes in. The ✓ and ✗ buttons still work.";
+}
+function voiceBanner() {
+  if (S.role !== "host" && S.role !== "one") return null;
+  const d = vData();
+  if (!d.on && VOICE.err !== "denied" && VOICE.err !== "service" && VOICE.err !== "unsupported" && VOICE.err !== "listen") return null;
+  const text = voiceStatusText();
+  return text ? h("div", { class: "voicenote", text }) : null;
+}
+/* One-phone games judge on the TV, so the note sits in its own row. The control bar is a single
+   non-wrapping row and would squash this text into a clipped column. */
+function renderVoiceBar() {
+  const bar = $("#voicebar");
+  if (!bar) return;
+  const note = S.role === "one" ? voiceBanner() : null;
+  bar.hidden = !note;
+  bar.replaceChildren(...(note ? [note] : []));
+}
+function voiceKey() {                             // who is answering this clue; else nothing to judge
+  if (!voiceOn()) return null;
+  const p = S.play, c = p && p.cur, i = hotPlayer();
+  if (!c || c.stage !== "clue" || p.round === "final" || p.round === "end" || i == null || c.judged[i]) return null;
+  const buzzed = c.buzz && c.buzz.winner === i;
+  const bonus = c.player === i;
+  if (!buzzed && !bonus) return null;
+  return c.id + "/" + i;
+}
+function vDrop() {
+  if (!VOICE.pend) return;
+  clearTimeout(VOICE.pend.timer);
+  clearTimeout(VOICE.pend.tick);
+  try { if (VOICE.pend.bar && VOICE.pend.bar.parentNode) VOICE.pend.bar.remove(); } catch (e) { /* fine */ }
+  VOICE.pend = null;
+}
+function voiceStop() {
+  const rec = VOICE.rec;
+  VOICE.rec = null;
+  if (!rec) return;
+  try { rec.onend = null; rec.onresult = null; rec.onerror = null; } catch (e) { /* fine */ }
+  try { rec.stop(); } catch (e) { try { rec.abort(); } catch (e2) { /* fine */ } }
+}
+function voiceHalt() { VOICE.sheet = false; VOICE.key = null; VOICE.restarts = 0; vDrop(); voiceStop(); }
+function vTranscripts(result) {
+  const out = [];
+  if (!result) return out;
+  const n = result.length || 0;
+  for (let i = 0; i < n; i++) if (result[i] && result[i].transcript) out.push(result[i].transcript);
+  return out;
+}
+function vMatch(transcript) {
+  const heard = vNorm(transcript);
+  if (heard.length < 2) return null;
+  const d = vData();
+  const opts = [["right", vNorm(d.right)], ["wrong", vNorm(d.wrong)]].filter((x) => x[1].length >= 2);
+  const hits = opts.filter((x) => heard === x[1] || (" " + heard + " ").includes(" " + x[1] + " "));
+  if (!hits.length) return null;
+  hits.sort((a, b) => b[1].length - a[1].length);
+  return hits[0][0];
+}
+function voiceOnError(ev) {
+  const code = ev && ev.error;
+  if (code === "service-not-allowed") VOICE.err = "service";
+  else if (code === "not-allowed" || code === "audio-capture") VOICE.err = "denied";
+  else if (code === "language-not-supported" || code === "network") VOICE.err = "listen";
+  else return;                                    // no-speech, aborted: keep listening
+  voiceStop();
+  voiceRefreshNote();
+}
+function voiceRefreshNote() {
+  document.querySelectorAll(".voicenote").forEach((el) => { el.textContent = voiceStatusText(); });
+  const live = $("#voiceStatus");
+  if (live) live.textContent = voiceStatusText() || "The ✓ and ✗ buttons always work.";
+}
+function vHeard(kind) {
+  const key = VOICE.key, i = hotPlayer(), c = S.play && S.play.cur;
+  if (!key || !c || key !== voiceKey() || i == null || VOICE.pend) return;
+  const right = kind === "right";
+  const phrase = right ? vData().right : vData().wrong;
+  const btn = h("button", { type: "button", onclick: () => vDrop() }, "Cancel · 2");
+  const bar = h("div", { id: "heard", class: right ? "ok" : "no", role: "status", "aria-live": "polite" },
+    h("span", { text: `${right ? "✓" : "✗"} ${pname(i)}: “${phrase}”` }), btn, h("i"));
+  const tick = setTimeout(() => { if (VOICE.pend && VOICE.pend.bar === bar) btn.textContent = "Cancel · 1"; }, 1000);
+  const timer = setTimeout(() => {
+    const still = voiceKey();
+    vDrop();
+    if (still === key) act({ type: "judge", player: i, right });
+  }, V_WAIT);
+  VOICE.pend = { bar, timer, tick };
+  try { document.body.append(bar); } catch (e) { vDrop(); }
+}
+function voiceListen() {
+  if (VOICE.rec || VOICE.sheet || !voiceKey()) return;
+  const Ctor = speechCtor();
+  if (!Ctor) { VOICE.err = "unsupported"; return; }
+  let rec;
+  try {
+    rec = new Ctor();
+    rec.continuous = true;
+    rec.interimResults = false;
+    if ("lang" in rec) rec.lang = "en-US";
+    if ("maxAlternatives" in rec) rec.maxAlternatives = 3;
+    rec.onresult = (ev) => {
+      try {
+        VOICE.restarts = 0;
+        if (VOICE.pend || !voiceKey()) return;
+        const results = ev && ev.results;
+        if (!results || !results.length) return;
+        const last = results[results.length - 1];
+        if (!last || last.isFinal === false) return;
+        let kind = null;
+        for (const text of vTranscripts(last)) { kind = vMatch(text); if (kind) break; }
+        if (kind) vHeard(kind);
+      } catch (e) { VOICE.err = "listen"; }
+    };
+    rec.onerror = (ev) => { try { voiceOnError(ev); } catch (e) { VOICE.err = "listen"; } };
+    rec.onend = () => {
+      if (VOICE.rec !== rec) return;
+      VOICE.rec = null;
+      if (!voiceKey() || VOICE.err === "denied" || VOICE.err === "service" || VOICE.err === "unsupported" || VOICE.err === "listen" || VOICE.sheet) return;
+      if (VOICE.restarts >= 6) { VOICE.err = "listen"; voiceRefreshNote(); return; }
+      VOICE.restarts += 1;
+      try { voiceListen(); } catch (e) { VOICE.err = "listen"; }
+    };
+    VOICE.rec = rec;
+    rec.start();
+    if (VOICE.err === "unsupported" || VOICE.err === "denied" || VOICE.err === "service") VOICE.err = "";
+  } catch (e) {
+    VOICE.err = speechCtor() ? "listen" : "unsupported";
+    VOICE.rec = null;
+  }
+}
+function voiceArm() {
+  if (VOICE.sheet) return;
+  if (S.role !== "host" && S.role !== "one") { voiceStop(); VOICE.key = null; return; }
+  if (vData().on && !speechCtor()) { VOICE.err = "unsupported"; voiceStop(); VOICE.key = null; return; }
+  const key = voiceKey();
+  if (key === VOICE.key) {
+    if (key && !VOICE.rec && !VOICE.pend && VOICE.err !== "denied" && VOICE.err !== "service" && VOICE.err !== "unsupported" && VOICE.err !== "listen") voiceListen();
+    return;
+  }
+  VOICE.key = key;
+  if (VOICE.err === "listen") VOICE.err = "";   // a new answer is a new listen; a redraw of this one is not
+  VOICE.restarts = 0;
+  vDrop();
+  if (!key) { voiceStop(); return; }
+  voiceListen();
+}
+function vRecordInto(input, which) {
+  const Ctor = speechCtor();
+  if (!Ctor) { VOICE.err = "unsupported"; voiceRefreshNote(); return; }
+  voiceStop();
+  let rec;
+  try {
+    rec = new Ctor();
+    rec.continuous = false;
+    rec.interimResults = false;
+    if ("lang" in rec) rec.lang = "en-US";
+    rec.onresult = (ev) => {
+      try {
+        const results = ev && ev.results;
+        const last = results && results.length ? results[results.length - 1] : null;
+        const text = (vTranscripts(last)[0] || "").replace(/\s+/g, " ").trim().slice(0, 40);
+        if (!text) return;
+        input.value = text;
+        vData()[which] = text;
+        vSave();
+        voiceRefreshNote();
+      } catch (e) { /* the typed phrase stays */ }
+    };
+    rec.onerror = (ev) => { try { voiceOnError(ev); } catch (e) { VOICE.err = "listen"; voiceRefreshNote(); } };
+    rec.onend = () => { if (VOICE.rec === rec) VOICE.rec = null; };
+    rec.start();
+    VOICE.rec = rec;
+    VOICE.err = "";
+    const live = $("#voiceStatus");
+    if (live) live.textContent = "Say the phrase now.";
+  } catch (e) {
+    VOICE.err = "unsupported";
+    VOICE.rec = null;
+    voiceRefreshNote();
+  }
+}
+function voiceSheet() {
+  voiceStop();
+  vDrop();
+  VOICE.sheet = true;
+  VOICE.key = null;
+  const d = vData();
+  const right = h("input", { type: "text", maxlength: 40, autocomplete: "off", "aria-label": "Phrase for a right answer", value: d.right });
+  const wrong = h("input", { type: "text", maxlength: 40, autocomplete: "off", "aria-label": "Phrase for a wrong answer", value: d.wrong });
+  const savePhrases = () => {
+    d.right = right.value.trim().slice(0, 40) || vFresh().right;
+    d.wrong = wrong.value.trim().slice(0, 40) || vFresh().wrong;
+    right.value = d.right; wrong.value = d.wrong;
+    vSave();
+  };
+  right.addEventListener("change", savePhrases);
+  wrong.addEventListener("change", savePhrases);
+  const toggle = h("button", { type: "button", class: "btn small", role: "switch", id: "voiceToggle",
+    "aria-checked": d.on ? "true" : "false",
+    onclick: () => {
+      savePhrases();
+      if (!d.on && !speechCtor()) { VOICE.err = "unsupported"; d.on = false; vSave(); voiceSheet(); return; }
+      d.on = !d.on;
+      if (d.on) VOICE.err = "";
+      vSave();
+      voiceSheet();
+    } }, d.on ? "On" : "Off");
+  const recBtn = (input, which) => speechCtor() ? h("button", { type: "button", class: "btn small", onclick: () => { savePhrases(); vRecordInto(input, which); } }, "Record") : null;
+  $("#modal").replaceChildren(h("div", { class: "sheet voice" },
+    h("h3", { text: "Answers by voice" }),
+    h("p", { class: "muted", text: "Off to start. Set what you will say for a right answer and for a wrong one, or tap Record and say it. After a player buzzes in, this phone listens. You get 2 seconds to cancel before it marks the answer. " + VOICE_PRIVACY }),
+    h("div", { class: "srow" }, h("span", { text: "Answers by voice" }), toggle),
+    h("div", { class: "vp" }, h("b", { text: "Right answer" }), right, recBtn(right, "right")),
+    h("div", { class: "vp" }, h("b", { text: "Wrong answer" }), wrong, recBtn(wrong, "wrong")),
+    h("p", { class: "voicenote", id: "voiceStatus", text: voiceStatusText() || "The ✓ and ✗ buttons always work." }),
+    h("button", { type: "button", class: "btn go", onclick: () => {
+      savePhrases();
+      VOICE.sheet = false;
+      $("#modal").hidden = true;
+      voiceStop();
+      if (S.role === "host" || S.role === "one" || S.role === "tv") renderAll();
+      else { voiceArm(); if (!S.role) renderSetup(); }
+    } }, "Close")));
+  $("#modal").hidden = false;
 }
 
 // ------------------------------------------------------------------------------------------------ linking (PeerJS)
@@ -2530,7 +2881,7 @@ function startGame(role, fresh) {
     S.game = JSON.parse(JSON.stringify(S.parsed.game));
     LS.set("turks-quiz-show:game", S.game);
     S.play = { round: "first", scores: Array(S.settings.count).fill(0), used: [], bonus: chooseBonus(S.game),
-               cur: null, final: null, lockedOut: [], started: new Date().toLocaleString() };
+               cur: null, final: null, lockedOut: [], picker: null, started: new Date().toLocaleString() };
     S.history = [];
   }
   if (!fresh && S.play && !S.settings.lockout) S.play.lockedOut = [];
@@ -2548,6 +2899,9 @@ function startGame(role, fresh) {
 }
 function leaveGame(finished) {          // finished: the game is over, so it is not offered as "Continue"
   clearBuzzRace();                               // don't award a buzz after this phone has left the game
+  voiceHalt();                                   // a phrase still in its cancel window must not judge after we leave
+  const hostEl = $("#host");
+  if (hostEl) hostEl.classList.remove("turned", "cw");
   forgetSession();                               // an explicit leave must not auto-rejoin on the next load
   if (finished && S.role !== "host") LS.del("turks-quiz-show:play");
   stopPeer();
@@ -2686,7 +3040,10 @@ function renderSetup() {
     h("div", { class: "muted", text: S.settings.lockout
       ? "On: the host can block a buzzer. Only the host sees who is blocked. The TV and that player's phone look normal, and their buzz is ignored."
       : "Off: no one is blocked, and the block buttons stay hidden. Turn this on only when you need it." }),
-    h("div", { class: "muted", text: "Optional: if no player joins with a phone, the game plays without buzzers." }));
+    h("div", { class: "muted", text: "Optional: if no player joins with a phone, the game plays without buzzers." }),
+    h("div", { class: "row" }, h("span", { text: "Answers by voice:" }),
+      h("button", { type: "button", class: "btn small", id: "voiceSetup", onclick: voiceSheet }, voiceSetupLabel())),
+    h("div", { class: "muted", text: "Off to start, and only on the phone that judges. Set a phrase for right and one for wrong (or tap Record and say it). After a player buzzes in, that phrase marks the answer, with 2 seconds to cancel. The ✓ and ✗ buttons still work." }));
   kids.push(h("div", { class: "card" }, h("h2", { text: "3. Timer" }),
     h("div", { class: "row" }, h("span", { text: "Clue timer:" }),
       tsel(S.settings.timer, [[0, "Off"], [10, "10 seconds"], [15, "15 seconds"], [20, "20 seconds"], [30, "30 seconds"], [45, "45 seconds"], [60, "60 seconds"]],
@@ -2745,7 +3102,7 @@ function helpCard() {
       h("p", {}, "A sample spreadsheet to copy, with pictures and a video: ", h("a", { href: "sample/quiz-show-sample.zip", text: "quiz-show-sample.zip" }),
         ". On the iPhone: tap it, Download, then open it in Files to unzip it.")),
     h("details", {}, h("summary", { text: "Playing" }),
-      h("p", { text: "Tap a square: the clue fills the screen. The players answer out loud with a question. Tap ✓ or ✗ for a player: right adds the points, wrong takes them away, and others can still try. Show question shows it on the TV. Board goes back to the board." }),
+      h("p", { text: "Tap a square: the clue fills the screen. The players answer out loud with a question. Tap ✓ or ✗ for a player: right adds the points, wrong takes them away, and others can still try. Show question shows it on the TV. Board goes back to the board, where Picks next marks the last player with a right answer: they pick the next square." }),
       h("p", { text: "Bonus square: tap who found it and type the bet (up to their score, or up to the round's top value if that is more). Right adds the bet, wrong takes it away." }),
       h("p", { text: "Final: players with more than 0 points write their bet on paper after seeing the category. After the question is shown, type each bet and tap ✓ or ✗." }),
       h("p", { text: "Home (during a game) asks before going back to this screen, and it keeps the saved game. ☰ (top right) has Undo, Change scores, Settings (skin, timers, buzzers - they can change during a game), Skip, Back to setup and All Turk's Puzzles. The game is saved as you play: closing the page does not lose it, and Back to setup > Continue picks it up again. Starting a new game asks before it replaces the saved one." })),
@@ -2759,7 +3116,8 @@ function helpCard() {
       h("p", { text: "TV phone: 4. Play > TV phone, linked > Go!. A 4-letter code shows at the top of the TV, next to a QR code. Tap the QR code (Enlarge) to make it big enough to scan from across the room. A phone that scans it opens this page with the code filled in and joins as a buzzer. Host's phone: open Turk's Quiz Show, tap “Joining a game shown on another phone?”, type the code, tap Host's phone. The host's phone shows the board, the question of each clue (privately), and all the buttons. Both phones need the internet (best: the same Wi-Fi). If the host's phone cannot find the TV, it keeps trying, and tells you to check the Wi-Fi and the code." }),
       h("p", { text: "If linking does not work: run the game on the TV phone as one phone, and on the host's phone load the same game and use Host view: tap the same square to see its question." })),
     h("details", {}, h("summary", { text: "Buzzers (players' phones)" }),
-      h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button. On a TV-phone game, and on a one-phone game once a buzzer has joined, the score row lists each player: green “phone on” when their buzzer phone is connected, red “no phone” when it is not. A phone that drops stays “no phone”. A team with two phones shows “2 phones”. A one-phone game with no buzzers does not show that row." }),
+      h("p", { text: "Each player opens Turk's Quiz Show on their own phone, taps “Joining a game shown on another phone?”, types the code from the top of the TV, taps Buzzer (player or team), then taps their own name. Their phone becomes a big button with the clue on it, and shows the response once the TV does. The buzzer stays upright when the phone is turned sideways. A wrong answer turns that phone a deep red. On a TV-phone game, and on a one-phone game once a buzzer has joined, the score row lists each player: green “phone on” when their buzzer phone is connected, red “no phone” when it is not. A phone that drops stays “no phone”. A team with two phones shows “2 phones”. A one-phone game with no buzzers does not show that row." }),
+      h("p", { text: "Answers by voice is off to start (Buzzers on this screen, or ☰ Menu during a game, on the phone that judges). Set two phrases, or tap Record and say each one. After a player buzzes in, saying the phrase marks the answer right or wrong. A bar counts down 2 seconds, and Cancel stops it. If this browser cannot listen, or the microphone is not allowed, a note says so and the ✓ and ✗ buttons still work." }),
       h("p", { text: "Teams: set Playing as to teams and name the teams (tap the icon to pick a picture). Each team member picks the team on their own phone. All of a team's phones are one buzzer: the first of them to buzz counts for the team, and they all show \"Your team is first!\". In the final, any team member can send the team's bet and answer; every phone of the team shows what was sent, and the latest one counts. The setting Buzzer phones per player / team can allow only one phone each, so a team with more phones has no edge." }),
       h("p", { text: "After the clue is read, the host taps Open buzzers (or, in the Buzzers setting, they open by themselves when the clue appears). The TV shows \"Buzz now!\", the buttons turn red, and the first to press wins: the TV phone waits a quarter of a second for presses still on the way, then beeps and shows who was first. Buzzing before they open locks that player out for a moment (a setting; it can be off). Buzzer lockout starts off. Turn it on under Buzzers when you need it. The host's phone (or the buttons on a one-phone game) then shows a compact Block row. Tap a name to block that buzzer, and tap it again to allow it. The TV and that player's phone look the same as always, and their buzz is ignored. Scores, whose turn it is, and the final are unchanged. A new game clears every block. Edit scores, on the host phone and on a one-phone game, corrects a score by 100 or to any whole number, including 0 or a negative." }),
       h("p", { text: "A buzzer phone that loses the TV phone (a lock, another app, a Wi-Fi hiccup) joins again by itself, as the same player. Coming back to the phone pings the link it already has, and only joins again if that link is dead. Reloading the page joins the same game again until you tap Leave. If the first try cannot find the TV, it keeps trying (the code may be wrong) and says to check the Wi-Fi and the code. Reconnect tries at once without leaving this screen. If the introduction service itself is not answering, the phone waits longer between tries (2 seconds, then 4, 8, 16, 32 and 60) so the service does not block this network. A phone that is already linked to the TV stays linked without it. The top of the TV shows each buzzer's signal (the round trip, for example \"Mike 40 ms\")." }),
@@ -2767,7 +3125,7 @@ function helpCard() {
       h("p", { text: "Tap ✓ or ✗ as usual. After a wrong answer the buzzers open again for the players who have not answered. Players without a phone still play: the host taps their name." }),
       h("p", { text: "Final: players with a buzzer type their bet on their phone after seeing the category, and their answer after seeing the clue - both secret. The TV shows only who is in. After Show question, the host sees each answer and bet and taps ✓ or ✗. Everyone should be on the home Wi-Fi. The first press wins, and the TV phone waits briefly so a slower link can still be first." })),
     h("details", {}, h("summary", { text: "Privacy" }),
-      h("p", { text: "The spreadsheet, photos and videos are read on the phone and kept there. Nothing is uploaded. When two phones link, the game goes directly from one phone to the other; a free introduction service (PeerJS) only passes the 4-letter code." })));
+      h("p", { text: "The spreadsheet, photos and videos are read on the phone and kept there. Nothing is uploaded. Answers by voice, if you turn it on, uses the microphone on the judging phone only. " + VOICE_PRIVACY + " When two phones link, the game goes directly from one phone to the other; a free introduction service (PeerJS) only passes the 4-letter code." })));
 }
 
 $("#files").addEventListener("change", (e) => { const f = e.target.files; loadFiles(f).finally(() => { e.target.value = ""; }); });
@@ -2851,4 +3209,5 @@ if (window.__WHATIS_TEST__) window.__WHATIS_TEST__({
   S, parseSheet, chooseBonus, apply, startGame, renderShow, controlItems, buildIndex, gameInProgress, goHome,
   startRemote, startHost, startPeerTV, leaveGame, onPageWake, manualReconnect, safeSend, linkBroken, LS, CID,
   qrMatrix, joinUrl, urlRoomCode, sendBuzz, isLockedOut, sendFull, playerIcon, applySkin, openIconPicker, renderAll,
+  view, pickPlayer, fitBuzz, vData, vMatch, voiceArm, voiceSheet, voiceStatusText, voiceSetupLabel,
 });
