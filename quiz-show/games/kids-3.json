@@ -1,0 +1,685 @@
+{
+  "title": "Kids 3",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Snack Time",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Snack Time",
+                "question": "What is a pancake?",
+                "answer": "Batter spread on a heated griddle cooks into this flat breakfast food, often served in a stack.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Snack Time",
+                "question": "What is a hot dog?",
+                "answer": "This ballpark food is a cooked sausage tucked into a long bun.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Snack Time",
+                "question": "What is a doughnut? (accept donut)",
+                "answer": "This sweet fried ring often has a hole in the middle and a sugary coating on top.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Snack Time",
+                "question": "What are nachos?",
+                "answer": "This snack is tortilla chips covered with melted cheese.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Snack Time",
+                "question": "What is granola?",
+                "answer": "Oats and nuts are baked until crisp, often with a little honey, to make this cereal.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "In the Fridge",
+            "clues": [
+              {
+                "row": 7,
+                "category": "In the Fridge",
+                "question": "What is cheese?",
+                "answer": "This food is made from milk and may be sold in slices, blocks, or shreds.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "In the Fridge",
+                "question": "What is yogurt?",
+                "answer": "Helpful microbes thicken milk into this tangy food, which people often eat with fruit.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "In the Fridge",
+                "question": "What is butter?",
+                "answer": "Churning cream until the fat clumps together makes this spread.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "In the Fridge",
+                "question": "What is juice?",
+                "answer": "This drink is pressed from fruit, such as oranges.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "In the Fridge",
+                "question": "What is a pickle?",
+                "answer": "A cucumber soaked in salty brine or vinegar becomes this sour snack.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Sports Gear",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Sports Gear",
+                "question": "What are cleats?",
+                "answer": "These shoes have studs on the sole so an athlete is less likely to slip on grass.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Sports Gear",
+                "question": "What are shin guards?",
+                "answer": "Soccer players strap these hard pads to the front of the lower leg.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Sports Gear",
+                "question": "What is a shuttlecock? (accept birdie)",
+                "answer": "In badminton, players hit this feathered or plastic cone back and forth over a net.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Sports Gear",
+                "question": "What is a mitt? (accept a baseball glove)",
+                "answer": "A catcher wears this padded leather covering on one hand.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Sports Gear",
+                "question": "What is a hurdle?",
+                "answer": "In some footraces, runners must leap over these barriers placed along the track.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Playground",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Playground",
+                "question": "What is a slide?",
+                "answer": "Kids climb the ladder and whoosh down this sloping playground piece.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Playground",
+                "question": "What is a swing?",
+                "answer": "This playground seat hangs from chains, and pumping your legs sends it higher.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Playground",
+                "question": "What is a seesaw?",
+                "answer": "Two riders sit at opposite ends of this playground plank and take turns rising.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Playground",
+                "question": "What is a sandbox?",
+                "answer": "Small children dig and build shapes in this low box filled with tiny grains from a beach.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Playground",
+                "question": "What are monkey bars?",
+                "answer": "Kids cross this playground ladder by moving hand over hand from rung to rung.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Board & Card Fun",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Board & Card Fun",
+                "question": "What is checkers?",
+                "answer": "In this board game, round pieces move on a diagonal and jump an opponent to capture.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Board & Card Fun",
+                "question": "What is Uno?",
+                "answer": "This card game uses red, yellow, green, and blue cards, and you match the color or the number.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Board & Card Fun",
+                "question": "What is chess?",
+                "answer": "Each player in this strategy game starts with sixteen pieces, including a king and a queen, on sixty-four squares.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Board & Card Fun",
+                "question": "What is Jenga?",
+                "answer": "Players pull one wooden block out of a tower and set it on top, hoping the tower stays standing.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Board & Card Fun",
+                "question": "What is Go Fish?",
+                "answer": "In this card game you ask someone for a rank, and if they have none you draw from the pile instead.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Musical Words",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Musical Words",
+                "question": "What is a beat?",
+                "answer": "A listener can tap a foot to this steady pulse that keeps a song moving.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Musical Words",
+                "question": "What are lyrics?",
+                "answer": "These are the words a singer performs in a song.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Musical Words",
+                "question": "What is a melody?",
+                "answer": "This is the tune you might hum: the line of notes that makes a song recognizable.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Musical Words",
+                "question": "What is an orchestra?",
+                "answer": "Dozens of musicians play strings, winds, brass, and drums together in this large group, following a leader with a baton.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Musical Words",
+                "question": "What is an encore?",
+                "answer": "After the program ends, loud applause can bring musicians back for this extra piece.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "World Foods",
+            "clues": [
+              {
+                "row": 32,
+                "category": "World Foods",
+                "question": "What is a bagel?",
+                "answer": "This chewy round bread is boiled before it is baked, and it usually has a hole in the center.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "World Foods",
+                "question": "What is ramen?",
+                "answer": "This Japanese dish is noodles served in a hot, savory broth.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "World Foods",
+                "question": "What is a croissant?",
+                "answer": "This flaky French pastry is shaped like a crescent and built from many thin layers.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "World Foods",
+                "question": "What is hummus?",
+                "answer": "Mashed chickpeas, lemon, and sesame paste blend into this creamy dip.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "World Foods",
+                "question": "What is paella?",
+                "answer": "This Spanish rice dish is cooked in a wide shallow pan and is often colored with saffron.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "How You Score",
+            "clues": [
+              {
+                "row": 37,
+                "category": "How You Score",
+                "question": "What is a strike?",
+                "answer": "In bowling, knocking down all ten pins with the first ball of a frame has this name.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "How You Score",
+                "question": "What is a spare?",
+                "answer": "In bowling, clearing the pins that are left with a second ball in the same frame has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "How You Score",
+                "question": "What is checkmate?",
+                "answer": "In the game played with kings and queens on alternating dark and light squares, this word means a king is attacked and has no escape.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "How You Score",
+                "question": "What is an ace?",
+                "answer": "In tennis, a serve that the receiver cannot touch has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "How You Score",
+                "question": "What is offside? (accept offsides)",
+                "answer": "In soccer, a player is usually punished with this call when they are nearer the other goal than both the ball and the second-to-last opponent as a teammate plays the ball, and they join the play.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Video Game Words",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Video Game Words",
+                "question": "What is a pixel?",
+                "answer": "A digital picture is made of a huge number of these tiny squares of color.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Video Game Words",
+                "question": "What is a joystick?",
+                "answer": "This control handle tilts in any direction and steered many arcade games and early home games.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Video Game Words",
+                "question": "What is a console?",
+                "answer": "This machine is built for video games and usually plugs into a television.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Video Game Words",
+                "question": "What is a power-up? (accept powerup)",
+                "answer": "In many video games, grabbing this item briefly makes a character faster, stronger, or harder to defeat.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Video Game Words",
+                "question": "What is a respawn?",
+                "answer": "Gamers use this word when a character comes back after being knocked out of the match.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Storybook Jobs",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Storybook Jobs",
+                "question": "What is a princess?",
+                "answer": "In old stories, this daughter of a king and queen often lives in a grand fortified home.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Storybook Jobs",
+                "question": "What is a wizard?",
+                "answer": "This story character studies magic and often carries a staff and wears a pointed hat.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Storybook Jobs",
+                "question": "What is a giant?",
+                "answer": "Folktales describe this enormous person, who may live above the clouds or guard a treasure.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Storybook Jobs",
+                "question": "What is a fairy?",
+                "answer": "This tiny magical being in stories often has wings and may grant a wish.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Storybook Jobs",
+                "question": "What is a knight?",
+                "answer": "In medieval tales, this warrior in metal armor serves a lord and follows a code of honor.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Art Studio",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Art Studio",
+                "question": "What is clay?",
+                "answer": "Artists shape this soft earth, then dry it or bake it into pots and figures.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Art Studio",
+                "question": "What is an easel?",
+                "answer": "A painter rests a board or a stretched cloth on this stand while working.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Art Studio",
+                "question": "What is a canvas?",
+                "answer": "Oil painters usually paint on this strong cloth stretched over a wooden frame.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Art Studio",
+                "question": "What is a mural?",
+                "answer": "This artwork is painted directly on a wall and may cover the whole side of a building.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Art Studio",
+                "question": "What is a kiln?",
+                "answer": "Potters bake their finished pieces in this very hot oven until the material turns hard.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Holiday Calendar",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Holiday Calendar",
+                "question": "What is Halloween?",
+                "answer": "On this October 31 holiday, people wear costumes and carve pumpkins.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Holiday Calendar",
+                "question": "What is Groundhog Day?",
+                "answer": "On this February 2 holiday, a burrowing animal at Punxsutawney is said to forecast how much winter is left if it sees its shadow.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Holiday Calendar",
+                "question": "What is Independence Day? (accept the Fourth of July)",
+                "answer": "In the United States, this holiday marks the 1776 adoption of the Declaration, and fireworks light the sky.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Holiday Calendar",
+                "question": "What is Diwali?",
+                "answer": "During this Hindu festival of lights, families light lamps and share sweets. The date changes each year and often falls in autumn.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Holiday Calendar",
+                "question": "What is Kwanzaa?",
+                "answer": "This cultural celebration, first held in 1966, runs from December 26 through January 1 and honors African heritage with seven principles.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Street Celebration",
+      "question": "What is a parade?",
+      "answer": "Marching bands and decorated rolling displays travel down a street while crowds cheer.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

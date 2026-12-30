@@ -1,0 +1,685 @@
+{
+  "title": "Kids 6",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "American Places",
+            "clues": [
+              {
+                "row": 2,
+                "category": "American Places",
+                "question": "What is the White House?",
+                "answer": "The president of the United States lives and works in this famous residence in Washington, D.C.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "American Places",
+                "question": "What is the Grand Canyon?",
+                "answer": "The Colorado River carved this enormous gorge in Arizona, and in places it is more than a mile deep.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "American Places",
+                "question": "What is Niagara Falls?",
+                "answer": "A huge curtain of river water plunges here, on the border of New York State and Ontario.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "American Places",
+                "question": "What are the Everglades?",
+                "answer": "This vast wetland in southern Florida is often called a river of grass.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "American Places",
+                "question": "What is Death Valley?",
+                "answer": "This place in California holds the lowest point in North America and some of the hottest air temperatures on record.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Countries",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Countries",
+                "question": "What is China?",
+                "answer": "Wild giant pandas live only in this large country in East Asia.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Countries",
+                "question": "What is India?",
+                "answer": "This South Asian country has more people than any other and is home to the Taj Mahal.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Countries",
+                "question": "What is Peru?",
+                "answer": "The old mountain city of Machu Picchu stands in this South American country.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Countries",
+                "question": "What is Iceland?",
+                "answer": "This North Atlantic island country has many volcanoes and hot springs, and its winters are milder than the chilly name suggests.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Countries",
+                "question": "What is Madagascar?",
+                "answer": "Lemurs live in the wild only in this large island country off the southeast coast of Africa.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Capital Cities",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Capital Cities",
+                "question": "What is London?",
+                "answer": "This city on the River Thames is the capital of the United Kingdom.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Capital Cities",
+                "question": "What is Rome?",
+                "answer": "This capital of Italy was the center of a famous ancient empire.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Capital Cities",
+                "question": "What is Beijing?",
+                "answer": "This capital city in East Asia hosted the Summer Olympics in 2008 and is home to the Forbidden City.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Capital Cities",
+                "question": "What is Ottawa?",
+                "answer": "This capital of Canada sits beside a river, across from Gatineau, Quebec.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Capital Cities",
+                "question": "What is Seoul?",
+                "answer": "This city is the capital of South Korea.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Rivers & Ranges",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Rivers & Ranges",
+                "question": "What is the Mississippi?",
+                "answer": "This major river of the central United States flows south into the Gulf of Mexico.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Rivers & Ranges",
+                "question": "What is the Nile?",
+                "answer": "This African river flows north through Egypt and empties into the Mediterranean Sea.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Rivers & Ranges",
+                "question": "What is the Amazon?",
+                "answer": "This South American river carries more water than any other, and the world's largest rainforest grows around it.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Rivers & Ranges",
+                "question": "What are the Rockies? (accept the Rocky Mountains)",
+                "answer": "This chain of high peaks runs through western North America from Canada into New Mexico.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Rivers & Ranges",
+                "question": "What is Denali?",
+                "answer": "This is the highest peak in North America, and it rises in Alaska.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Hello Around the World",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Hello Around the World",
+                "question": "What is Spanish?",
+                "answer": "Spain and most countries of Latin America share this language.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Hello Around the World",
+                "question": "What is hola?",
+                "answer": "In the language of Spain and most of Latin America, this word means hello.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Hello Around the World",
+                "question": "What is bonjour?",
+                "answer": "In French, this greeting means hello, or good day.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Hello Around the World",
+                "question": "What is Mandarin?",
+                "answer": "More people grow up speaking this language than any other, and it is the main language of China.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Hello Around the World",
+                "question": "What is konnichiwa?",
+                "answer": "In Japanese, this daytime greeting means hello.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "U.S. States",
+            "clues": [
+              {
+                "row": 27,
+                "category": "U.S. States",
+                "question": "What is Texas?",
+                "answer": "This is the second-largest U.S. state by area, and its flag shows a single star.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "U.S. States",
+                "question": "What is California?",
+                "answer": "This is the most populous U.S. state, and it has a long coast facing west.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "U.S. States",
+                "question": "What is New York?",
+                "answer": "Albany is the capital of this northeastern state, which shares its name with a huge city.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "U.S. States",
+                "question": "What is Colorado?",
+                "answer": "Denver is the capital and largest city of this state, and high peaks fill much of its west.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "U.S. States",
+                "question": "What is Maine?",
+                "answer": "This state in the far northeast is the only one that shares a border with exactly one other state.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "American History",
+            "clues": [
+              {
+                "row": 32,
+                "category": "American History",
+                "question": "Who is Thomas Jefferson?",
+                "answer": "This founding leader wrote the Declaration of Independence and became the third president.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "American History",
+                "question": "Who is Amelia Earhart?",
+                "answer": "In 1932 this pilot became the first woman to fly alone across the Atlantic, and she disappeared in 1937 while attempting a flight around the world.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "American History",
+                "question": "Who is Rosa Parks?",
+                "answer": "In 1955 in Montgomery, Alabama, this woman refused to give up her seat on a bus, helping spark a boycott.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "American History",
+                "question": "Who is Harriet Tubman?",
+                "answer": "After escaping slavery, this woman guided many others to freedom on the Underground Railroad and later scouted for the Union Army.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "American History",
+                "question": "Who is Sacagawea? (accept Sacajawea or Sakakawea)",
+                "answer": "This Shoshone woman traveled with Lewis and Clark from 1804 to 1806, interpreting and helping the group find routes.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Bright Ideas",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Bright Ideas",
+                "question": "What is the telephone?",
+                "answer": "In 1876 Alexander Graham Bell received a United States patent for this device that carries voices along a wire.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Bright Ideas",
+                "question": "What is a light bulb?",
+                "answer": "In 1879 Thomas Edison's team built a long-lasting glass globe that glows when electricity heats a thin thread inside.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Bright Ideas",
+                "question": "What is an airplane?",
+                "answer": "In 1903, at Kitty Hawk, North Carolina, the Wright brothers made the first successful powered and controlled flight in one of these.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Bright Ideas",
+                "question": "What is braille?",
+                "answer": "A French teenager who could not see developed this system of raised dots in the 1820s so readers could feel the writing.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Bright Ideas",
+                "question": "What is a telegraph?",
+                "answer": "In the 1800s, Samuel Morse's dots and dashes traveled along a wire as this way of sending messages.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Ancient Times",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Ancient Times",
+                "question": "What is a pyramid?",
+                "answer": "Ancient Egyptians raised these giant tombs with four triangular faces for their rulers.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Ancient Times",
+                "question": "What is a mummy?",
+                "answer": "Ancient Egyptians dried a body and wrapped it in cloth so it would last, creating this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Ancient Times",
+                "question": "What is a Viking?",
+                "answer": "These seafarers from Scandinavia traveled in longships and reached North America around the year 1000.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Ancient Times",
+                "question": "What is a toga?",
+                "answer": "A citizen of ancient Rome draped this large wool cloth around the body.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Ancient Times",
+                "question": "What is an aqueduct?",
+                "answer": "Ancient Romans built these channels, sometimes carried on rows of arches, to bring fresh water into cities.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "World Money",
+            "clues": [
+              {
+                "row": 47,
+                "category": "World Money",
+                "question": "What is the yen?",
+                "answer": "People in Japan pay with this money.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "World Money",
+                "question": "What is the euro?",
+                "answer": "Germany, France, and Italy are among the countries that share this money.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "World Money",
+                "question": "What is the peso?",
+                "answer": "People in Mexico pay with this money.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "World Money",
+                "question": "What is the pound?",
+                "answer": "People in the United Kingdom pay with this money.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "World Money",
+                "question": "What is the rupee?",
+                "answer": "People in India pay with this money.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Natural Wonders",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Natural Wonders",
+                "question": "What is the Sahara?",
+                "answer": "This is the largest hot desert on Earth, and it covers much of Africa above the equator.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Natural Wonders",
+                "question": "What is an aurora? (accept the northern lights or the southern lights)",
+                "answer": "These colorful glows appear in the night sky near both poles when particles from the sun hit gases high in the air.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Natural Wonders",
+                "question": "What is Kilimanjaro?",
+                "answer": "This is the highest mountain in Africa, and the peak stands in Tanzania.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Natural Wonders",
+                "question": "What is the Great Barrier Reef?",
+                "answer": "This is the world's largest system of coral, and it lies off Australia's eastern coast.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Natural Wonders",
+                "question": "What is Victoria Falls?",
+                "answer": "On the Zambezi, between Zambia and Zimbabwe, a huge sheet of water plunges over a cliff at this famous place.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Oceans & Seas",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Oceans & Seas",
+                "question": "What is the Pacific Ocean?",
+                "answer": "This is the largest body of salt water on Earth, lying between Asia and the Americas.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Oceans & Seas",
+                "question": "What is the Indian Ocean?",
+                "answer": "Africa, Asia, and Australia all border this body of salt water.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Oceans & Seas",
+                "question": "What is the Arctic Ocean?",
+                "answer": "This smallest body of salt water covers the far northern part of the planet and is largely capped with ice.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Oceans & Seas",
+                "question": "What is the Southern Ocean?",
+                "answer": "NOAA treats the salt water that circles the frozen continent at the bottom of world maps as this basin of its own.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Oceans & Seas",
+                "question": "What is the Mediterranean Sea?",
+                "answer": "Europe, Africa, and western Asia nearly surround this body of salt water, which meets the Atlantic through the narrow opening at Gibraltar.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "A Line on the Map",
+      "question": "What is the International Date Line?",
+      "answer": "Crossing this imaginary boundary in the Pacific, mostly along 180 degrees, moves the calendar forward or back by one day.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

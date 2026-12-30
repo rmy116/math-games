@@ -1,0 +1,685 @@
+{
+  "title": "Kids 9",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "What to Wear",
+            "clues": [
+              {
+                "row": 2,
+                "category": "What to Wear",
+                "question": "What are pajamas?",
+                "answer": "These soft clothes are what you change into before going to sleep.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "What to Wear",
+                "question": "What are sneakers?",
+                "answer": "These sporty shoes have rubber soles and are made for running and play.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "What to Wear",
+                "question": "What is a jacket?",
+                "answer": "You pull on this outer layer over a shirt when the air turns cool.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "What to Wear",
+                "question": "What is an apron?",
+                "answer": "A cook ties this cloth over other clothes so spills stay off them.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "What to Wear",
+                "question": "What are sandals?",
+                "answer": "These open shoes leave most of the foot bare and are worn in warm weather.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Rooms at Home",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Rooms at Home",
+                "question": "What is a kitchen?",
+                "answer": "Meals are cooked here, and a stove and a sink are usually here.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Rooms at Home",
+                "question": "What is a bedroom?",
+                "answer": "This is where a person sleeps.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Rooms at Home",
+                "question": "What is a bathroom?",
+                "answer": "This is where you wash your hands and take a shower.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Rooms at Home",
+                "question": "What is a basement?",
+                "answer": "This level of a house sits underground, or partly underground.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Rooms at Home",
+                "question": "What is a garage?",
+                "answer": "A family parks the car in this covered space, often attached to the house.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Chores",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Chores",
+                "question": "What are dishes?",
+                "answer": "After a meal, someone washes the plates, cups, and utensils. Together they are called this.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Chores",
+                "question": "What is laundry?",
+                "answer": "This chore means washing clothes, drying them, and folding them.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Chores",
+                "question": "What is sweeping?",
+                "answer": "You do this chore with a broom, gathering dirt off the floor.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Chores",
+                "question": "What is mopping?",
+                "answer": "You do this chore by sliding a wet pad across the floor to pick up dirt.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Chores",
+                "question": "What is dusting?",
+                "answer": "This chore wipes the fine gray powder off shelves and tables.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Feelings",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Feelings",
+                "question": "What is happy?",
+                "answer": "This is the feeling of being glad, often with a smile.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Feelings",
+                "question": "What is angry?",
+                "answer": "This feeling shows up when something seems unfair and you want to stomp or shout.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Feelings",
+                "question": "What is proud?",
+                "answer": "This feeling comes after you work hard and are pleased with what you did.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Feelings",
+                "question": "What is curious?",
+                "answer": "This feeling makes you ask questions because you want to understand more.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Feelings",
+                "question": "What is jealous?",
+                "answer": "This feeling shows up when you are upset that someone else has attention or a thing you want.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Pet Care",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Pet Care",
+                "question": "What is a leash?",
+                "answer": "You clip this strap to a pet so it stays beside you on a walk.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Pet Care",
+                "question": "What is a collar?",
+                "answer": "This band goes around a dog's or a cat's neck and may hold a name tag.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Pet Care",
+                "question": "What is a goldfish?",
+                "answer": "People keep this small orange swimmer in a tank of water.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Pet Care",
+                "question": "What is a parakeet? (accept budgie)",
+                "answer": "This small pet bird has a long tail and can learn to copy sounds.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Pet Care",
+                "question": "What is a kennel?",
+                "answer": "A dog may sleep in this crate, or stay at this kind of boarding place, while the family is away.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Garden Time",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Garden Time",
+                "question": "What is a hose?",
+                "answer": "A gardener uncoils this long flexible tube to spray the plants.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Garden Time",
+                "question": "What are weeds?",
+                "answer": "These are plants growing in a spot where the gardener does not want them.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Garden Time",
+                "question": "What is a seedling?",
+                "answer": "This very young plant has just sprouted and may have only its first leaves.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Garden Time",
+                "question": "What is a harvest?",
+                "answer": "This is the gathering of ripe crops from the fields.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Garden Time",
+                "question": "What is a watering can?",
+                "answer": "This container has a handle and a sprinkling spout for soaking potted plants.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Rainy Day Gear",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Rainy Day Gear",
+                "question": "What is an umbrella?",
+                "answer": "You open this canopy over your head so a storm does not soak you.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Rainy Day Gear",
+                "question": "What are boots?",
+                "answer": "These sturdy shoes cover the ankle and keep feet dry in storms or snow.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Rainy Day Gear",
+                "question": "What is a raincoat?",
+                "answer": "This outer layer is waterproof, so a storm does not soak the clothes under it.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Rainy Day Gear",
+                "question": "What are sunglasses?",
+                "answer": "These dark lenses protect your eyes from bright glare.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Rainy Day Gear",
+                "question": "What is a puddle?",
+                "answer": "After a storm, this small pool of water can sit on the sidewalk.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Body Actions",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Body Actions",
+                "question": "What is a yawn?",
+                "answer": "When you are tired or bored, you may open your mouth wide and take a long breath. Scientists still debate why. That action has a name.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Body Actions",
+                "question": "What is a sneeze?",
+                "answer": "Dust or a cold can make you blast air out through your nose and mouth in this sudden action.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Body Actions",
+                "question": "What is a blink?",
+                "answer": "Your eyelids do this many times each minute, spreading moisture across your eyes.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Body Actions",
+                "question": "What is a shiver?",
+                "answer": "When you are cold, muscles may shake on their own to make heat. That shaking has a name.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Body Actions",
+                "question": "What is a hiccup?",
+                "answer": "This is a sudden jerk of the muscle under the lungs, and it makes a small hic sound.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Opposites",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Opposites",
+                "question": "What is empty?",
+                "answer": "A box with nothing inside is described by this word.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Opposites",
+                "question": "What is heavy?",
+                "answer": "An object that weighs a lot and is hard to lift is described by this word.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Opposites",
+                "question": "What is quiet?",
+                "answer": "A room where almost nobody is talking is described by this word.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Opposites",
+                "question": "What is narrow?",
+                "answer": "A path that is not wide is described by this word.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Opposites",
+                "question": "What is shallow?",
+                "answer": "Water you can stand in easily, because it is not deep, is described by this word.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Around Town",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Around Town",
+                "question": "What is a park?",
+                "answer": "This public green space has grass and paths, and often a playground.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Around Town",
+                "question": "What is a zoo?",
+                "answer": "Visitors come here to see animals from many places, living in enclosures.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Around Town",
+                "question": "What is a grocery store?",
+                "answer": "Families buy food to cook at home from the shelves of this shop.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Around Town",
+                "question": "What is a post office?",
+                "answer": "People buy stamps and mail packages at this place.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Around Town",
+                "question": "What is an aquarium?",
+                "answer": "Visitors come to this building to see fish and other water animals in large tanks.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Nature's Patterns",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Nature's Patterns",
+                "question": "What is a honeycomb?",
+                "answer": "Bees build this wax structure of six-sided cells to store a sweet food and raise young.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Nature's Patterns",
+                "question": "What is a spiral?",
+                "answer": "This curve winds around and around, like a snail's shell or a cinnamon roll.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Nature's Patterns",
+                "question": "What is a crystal?",
+                "answer": "Salt can grow into one of these solids, with flat faces and a repeating pattern inside.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Nature's Patterns",
+                "question": "What is dew?",
+                "answer": "On a cool morning, tiny drops of water form on grass as vapor turns to liquid. Those drops have a name.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Nature's Patterns",
+                "question": "What is frost?",
+                "answer": "When a surface is below freezing, vapor can turn directly into this icy coating on the grass.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Days & Years",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Days & Years",
+                "question": "What is sunrise?",
+                "answer": "This is the moment the sun first appears on the eastern horizon.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Days & Years",
+                "question": "What is sunset?",
+                "answer": "This is the moment the sun slips below the western horizon.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Days & Years",
+                "question": "What is midnight?",
+                "answer": "This is twelve o'clock, when one date ends and the next begins, in the middle of the dark hours.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Days & Years",
+                "question": "What is a calendar?",
+                "answer": "This chart lays out days, weeks, and months so people can keep track of dates.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Days & Years",
+                "question": "What is a leap year?",
+                "answer": "February 29 is added on this special date. It usually comes every four trips around the sun, but when the number divides evenly by 100 it is skipped unless it also divides evenly by 400.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Over and Over",
+      "question": "What is a habit?",
+      "answer": "This is something a person does again and again, often without stopping to think, such as brushing teeth every night.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

@@ -1,0 +1,685 @@
+{
+  "title": "Kids 10",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "On the Farm",
+            "clues": [
+              {
+                "row": 2,
+                "category": "On the Farm",
+                "question": "What is a rooster?",
+                "answer": "This male bird on a farm is famous for a loud crow, often around dawn.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "On the Farm",
+                "question": "What is hay?",
+                "answer": "Farmers dry grass into this food for horses and cows to eat in winter.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "On the Farm",
+                "question": "What is a silo?",
+                "answer": "This tall farm tower stores grain or chopped feed.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "On the Farm",
+                "question": "What is a pasture?",
+                "answer": "Farm animals graze on the grass inside this fenced field.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "On the Farm",
+                "question": "What is a crop?",
+                "answer": "Corn and wheat are each this: a plant a farmer grows to eat or to sell.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Pond & Stream",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Pond & Stream",
+                "question": "What is a lily pad?",
+                "answer": "A frog may rest on this round floating leaf.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Pond & Stream",
+                "question": "What is a minnow?",
+                "answer": "This very small swimmer is often used as bait.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Pond & Stream",
+                "question": "What is a cattail?",
+                "answer": "This wetland plant has long leaves and a brown, sausage-shaped flower head.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Pond & Stream",
+                "question": "What is a heron?",
+                "answer": "This tall wading bird stands still in shallow water and grabs small swimmers with a long beak.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Pond & Stream",
+                "question": "What is a crayfish? (accept crawdad or crawfish)",
+                "answer": "This small freshwater animal looks a bit like a tiny lobster and hides under rocks in creeks.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Animal Moves",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Animal Moves",
+                "question": "What is a hop?",
+                "answer": "Rabbits and kangaroos travel this way, pushing off the ground in bounds.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Animal Moves",
+                "question": "What is a gallop?",
+                "answer": "This is a horse's fastest gait, and during it all four feet can leave the ground.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Animal Moves",
+                "question": "What is a waddle?",
+                "answer": "A penguin walks with this side-to-side sway.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Animal Moves",
+                "question": "What is slithering?",
+                "answer": "A snake uses this smooth, close-to-the-ground way of moving.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Animal Moves",
+                "question": "What is hovering?",
+                "answer": "A hummingbird can do this: stay in one spot in the air by beating its wings very fast.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Night Sky Pictures",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Night Sky Pictures",
+                "question": "What is Orion?",
+                "answer": "This constellation shows a hunter, and three bright stars in a row form his belt. Northern viewers see it on winter evenings.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Night Sky Pictures",
+                "question": "What is the Big Dipper? (accept the Plough)",
+                "answer": "Seven bright stars make this ladle shape. It is a pattern inside a larger constellation, not a constellation by itself.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Night Sky Pictures",
+                "question": "What is Cassiopeia?",
+                "answer": "This constellation looks like a W or an M, and it is named for a queen in a Greek myth.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Night Sky Pictures",
+                "question": "What is Ursa Major?",
+                "answer": "This constellation's Latin name means Great Bear, and a famous ladle of seven stars sits inside it.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Night Sky Pictures",
+                "question": "What is the Southern Cross? (accept Crux)",
+                "answer": "This small constellation looks like a plus sign and appears on the flags of Australia and New Zealand.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Fraction Lab",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Fraction Lab",
+                "question": "What is one half?",
+                "answer": "When something is split into two equal pieces, a single piece is this amount, written 1/2.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Fraction Lab",
+                "question": "What is one third?",
+                "answer": "When something is split into three equal pieces, a single piece is this amount, written 1/3.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Fraction Lab",
+                "question": "What is a numerator?",
+                "answer": "In a stacked pair of numbers such as 3/4, this is the top number. It tells how many parts you have.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Fraction Lab",
+                "question": "What is a denominator?",
+                "answer": "In a stacked pair of numbers such as 3/4, this is the bottom number. It tells how many equal parts make a whole.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Fraction Lab",
+                "question": "What are equivalent fractions?",
+                "answer": "Because 1/2 and 2/4 name the same amount, the two are described by this phrase.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "First Aid",
+            "clues": [
+              {
+                "row": 27,
+                "category": "First Aid",
+                "question": "What is a bandage?",
+                "answer": "You cover a small cut with this so the cut stays clean.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "First Aid",
+                "question": "What is a cast?",
+                "answer": "A doctor surrounds a broken bone with this hard shell so the bone can heal in the right shape.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "First Aid",
+                "question": "What is a sling?",
+                "answer": "This cloth loop holds an injured arm close to the body.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "First Aid",
+                "question": "What are stitches?",
+                "answer": "A doctor may close a deep cut with these loops of special thread.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "First Aid",
+                "question": "What is an ice pack?",
+                "answer": "You hold this cold bundle on a bump to help the swelling go down.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Dance Floor",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Dance Floor",
+                "question": "What is ballet?",
+                "answer": "In this classical style, performers train for years and often rise onto the tips of stiffened shoes.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Dance Floor",
+                "question": "What is tap dance?",
+                "answer": "Performers in this style wear shoes with metal pieces that click against the floor.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Dance Floor",
+                "question": "What is a tutu?",
+                "answer": "This short, stiff skirt flares outward and is worn for classical performances.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Dance Floor",
+                "question": "What is a waltz?",
+                "answer": "This ballroom style is counted in threes: step, step, close.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Dance Floor",
+                "question": "What is choreography?",
+                "answer": "This is the planned order of steps that performers follow to music.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Picture Words",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Picture Words",
+                "question": "What is a sketch?",
+                "answer": "An artist makes this quick, rough drawing while planning a finished piece.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Picture Words",
+                "question": "What is a portrait?",
+                "answer": "This artwork shows a person, usually the face and the shoulders.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Picture Words",
+                "question": "What is a landscape?",
+                "answer": "In art, this kind of picture shows an outdoor view, such as peaks, fields, or a coast.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Picture Words",
+                "question": "What is a mosaic?",
+                "answer": "This picture is made by fitting many small pieces of tile, glass, or stone together.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Picture Words",
+                "question": "What is a still life?",
+                "answer": "This kind of picture shows arranged objects that do not move, such as a bowl of fruit.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Camp Gear",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Camp Gear",
+                "question": "What is a lantern?",
+                "answer": "Hikers carry this portable lamp after dark. Older ones held a flame, and many newer ones use batteries.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Camp Gear",
+                "question": "What is a campfire?",
+                "answer": "People sit around this outdoor blaze at a site in the woods to stay warm and roast food.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Camp Gear",
+                "question": "What is a canteen?",
+                "answer": "Hikers carry drinking water in this portable container.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Camp Gear",
+                "question": "What is a trail?",
+                "answer": "Hikers follow this narrow path through the woods or over the hills.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Camp Gear",
+                "question": "What is kindling?",
+                "answer": "These small dry twigs catch quickly and help a larger blaze get started.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Coasts & Channels",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Coasts & Channels",
+                "question": "What is a lagoon?",
+                "answer": "This shallow pool of salt water sits apart from the open sea, often behind a strip of sand or coral.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Coasts & Channels",
+                "question": "What is a gulf?",
+                "answer": "This large area of sea is partly wrapped by land and is bigger than a bay. Mexico borders a famous one.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Coasts & Channels",
+                "question": "What is a strait?",
+                "answer": "This narrow channel of water connects two larger bodies of water. A famous one is at Gibraltar.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Coasts & Channels",
+                "question": "What is a delta?",
+                "answer": "Where a river slows and drops its mud as it meets the sea, this fan-shaped patch of new land can form.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Coasts & Channels",
+                "question": "What is a fjord?",
+                "answer": "A glacier carved this long, narrow arm of the sea between steep cliffs. Norway is famous for them.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Town Rules",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Town Rules",
+                "question": "What is a vote?",
+                "answer": "In an election, each person marks a choice for a leader. That choice has this name.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Town Rules",
+                "question": "What is a law?",
+                "answer": "A government writes this kind of rule, and people are expected to follow it.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Town Rules",
+                "question": "What is a mayor?",
+                "answer": "People in a city or town elect this person to lead the local government.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Town Rules",
+                "question": "What is a judge?",
+                "answer": "This person is in charge of a courtroom and sees that a trial follows the rules.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Town Rules",
+                "question": "What is a citizen?",
+                "answer": "This is a person who belongs to a country and has rights and duties there.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "From the Nest",
+            "clues": [
+              {
+                "row": 57,
+                "category": "From the Nest",
+                "question": "What is a yolk?",
+                "answer": "This yellow center inside an egg helps feed a developing bird.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "From the Nest",
+                "question": "What is a nest?",
+                "answer": "Birds weave twigs into this cup, and their young stay in it until they are ready to leave.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "From the Nest",
+                "question": "What is hatching?",
+                "answer": "A baby bird breaks out of its shell at this moment.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "From the Nest",
+                "question": "What is incubation?",
+                "answer": "A parent bird sits on eggs to keep them warm so the young can develop. That warming has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "From the Nest",
+                "question": "What is albumen?",
+                "answer": "This clear goo inside an egg, around the center, turns firm and white when the egg is cooked. Scientists use this name for it.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "A Living Home",
+      "question": "What is a habitat?",
+      "answer": "This is the natural home of a plant or an animal, with the food, water, and shelter it needs.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
