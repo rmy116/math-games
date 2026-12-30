@@ -143,11 +143,11 @@ function linkUp(env) {
   return { peer, conn };
 }
 
-test("cache bust is 20261230a", () => {
+test("cache bust is 20261230b", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert.match(html, /quiz-show\.css\?v=20261230a/);
-  assert.match(html, /quiz-show\.js\?v=20261230a/);
-  assert.equal(html.includes("20261227a"), false);
+  assert.match(html, /quiz-show\.css\?v=20261230b/);
+  assert.match(html, /quiz-show\.js\?v=20261230b/);
+  assert.equal(html.includes("20261230a"), false);
 });
 
 test("fresh host and buzzer sessions rejoin on load; a stale one does not", async () => {
@@ -1318,4 +1318,84 @@ test("voice judging is off until set, then confirms after 2 seconds unless cance
   assert.equal(sent.at(-1).a.type, "judge");
   assert.equal(sent.at(-1).a.player, 0);
   assert.equal(sent.at(-1).a.right, true);
+});
+
+test("a fresh game and an undo past the first right answer do not mark a picker", async () => {
+  const env = await boot({});
+  const game = twoClueGame();
+  env.api.S.parsed = { errors: [], warnings: [], game };
+  env.api.S.settings.count = 2;
+  env.api.startGame("one", true);
+  assert.equal(env.api.S.play.picker, null);
+  assert.equal(env.api.pickPlayer(), null);
+  assert.equal(/Picks next/.test(env.document.querySelector("#scores").textContent), false);
+
+  env.api.apply({ type: "pick", id: "c1" });
+  env.api.apply({ type: "judge", player: 0, right: true });
+  env.api.apply({ type: "close" });
+  assert.equal(env.api.pickPlayer(), 0);
+  env.api.apply({ type: "undo" });
+  env.api.apply({ type: "undo" });
+  env.api.apply({ type: "undo" });
+  assert.equal(env.api.S.play.cur, null);
+  assert.equal(env.api.S.play.picker == null, true);
+  assert.equal(env.api.pickPlayer(), null);
+  env.api.renderShow();
+  assert.equal(/Picks next/.test(env.document.querySelector("#scores").textContent), false);
+});
+
+test("voice notes say where speech goes, stay outside the TV controls, and a give-up sticks", async () => {
+  const env = await boot({});
+  assert.match(env.document.body.textContent, /may send the audio to Google or Apple/);
+  assert.equal(/no sound is sent/.test(env.document.body.textContent), false);
+  env.document.querySelector("#voiceSetup").click();
+  const sheet = env.document.querySelector("#modal").textContent;
+  assert.match(sheet, /may send the audio to Google or Apple/);
+  assert.equal(/Nothing is sent anywhere/.test(sheet), false);
+  env.document.querySelector("#modal .btn.go").click();
+
+  class Rec {
+    static starts = 0;
+    start() { Rec.starts += 1; Rec.current = this; }
+    stop() {}
+    abort() {}
+  }
+  env.window.SpeechRecognition = Rec;
+  env.api.vData().on = true;
+  env.api.vData().right = "That is correct";
+  env.api.vData().wrong = "Sorry anyone else";
+  const game = twoClueGame();
+  env.api.S.role = "one";
+  env.api.S.game = game;
+  env.api.buildIndex();
+  env.api.S.play = {
+    round: "first", scores: [0, 0], used: [], bonus: [], lockedOut: [], picker: null, final: null,
+    cur: { id: "c1", stage: "clue", judged: {}, player: null, buzz: { open: false, winner: 0, locked: {} } },
+  };
+  env.api.view("show");
+  env.api.renderAll();
+  const bar = env.document.querySelector("#voicebar");
+  assert.equal(bar.hidden, false);
+  assert.ok(bar.querySelector(".voicenote"));
+  assert.equal(env.document.querySelector("#controls .voicenote"), null);
+
+  Rec.current.onerror({ error: "service-not-allowed" });
+  assert.match(env.api.voiceStatusText(), /Siri & Dictation/);
+  env.api.renderAll();
+  assert.match(env.document.querySelector("#voicebar").textContent, /Siri & Dictation/);
+  assert.equal(env.document.querySelector("#controls .voicenote"), null);
+  const afterService = Rec.starts;
+  env.api.renderAll();
+  assert.equal(Rec.starts, afterService);
+
+  env.api.S.play.cur = { id: "c2", stage: "clue", judged: {}, player: null, buzz: { open: false, winner: 1, locked: {} } };
+  env.api.renderAll();
+  let guard = 0;
+  while (!/could not start/.test(env.api.voiceStatusText()) && guard++ < 12) Rec.current.onend();
+  assert.match(env.api.voiceStatusText(), /could not start/);
+  const stuck = Rec.starts;
+  env.api.renderAll();
+  env.api.renderAll();
+  assert.equal(Rec.starts, stuck);
+  assert.match(env.document.querySelector("#voicebar").textContent, /could not start/);
 });

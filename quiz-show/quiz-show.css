@@ -193,6 +193,9 @@ details summary { cursor: pointer; font-weight: 600; }
 #controls .judge .c { height: 8vh; font-size: 3.6vh; padding: 0 1.2vw; }
 #controls .judge input { width: 9vw; font-size: max(16px, 3.2vh); padding: .6vh .5vw; }
 #controls .note { font-size: 3vh; }
+#voicebar { flex: none; width: 100%; min-width: 0; }
+#voicebar .voicenote { margin: .4vh 0 0; white-space: normal; overflow: visible;
+  font-size: clamp(12px, 1.7vh, 15px); line-height: 1.3; padding: 4px 10px; }
 .c { border: 0; background: #fff; color: var(--blue); font-weight: 900; white-space: nowrap; flex: none;
     border-radius: 999px; box-shadow: 0 .45vh 0 var(--line); }
 .c.go { background: var(--red); color: #fff; box-shadow: 0 .45vh 0 var(--red2); }
@@ -483,7 +486,6 @@ body[data-view="host"]:has(#host.turned) .stripes,
 body[data-view="host"]:has(#host.turned) #appHead { display: none; }
 .voicenote { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--ink); background: var(--field);
              border: 2px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
-#controls .voicenote { flex: 1 1 100%; }
 #heard { position: fixed; z-index: 30; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px;
   padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 12px calc(14px + env(safe-area-inset-left));
   color: #fff; font-size: 20px; font-weight: 800; }

@@ -922,6 +922,7 @@ function renderShow() {
   ctl.classList.toggle("many", n >= 5);
   ctl.classList.toggle("scoreopen", S.role === "one" && !!S.ui.scoreEdit);
   if (S.role === "one") ctl.replaceChildren(...controlItems());
+  renderVoiceBar();
   renderCode();
   fitShowText();
   fitScoreRow();
@@ -1201,7 +1202,7 @@ function hotPlayer() {          // the player answering now: the bonus player, o
 }
 function pickPlayer() {         // the last player with a right answer picks the next square, while the board is up
   const p = S.play;
-  if (!p || p.cur || (p.round !== "first" && p.round !== "second") || roundDone()) return null;
+  if (!p || p.picker == null || p.cur || (p.round !== "first" && p.round !== "second") || roundDone()) return null;
   const i = Number(p.picker);
   return Number.isInteger(i) && i >= 0 && i < p.scores.length ? i : null;
 }
@@ -1648,8 +1649,6 @@ function controlItems() {
   const p = S.play, items = [];
   const pack = (list) => {
     if (S.role === "one") list.unshift(scoreEditor());
-    const note = S.role === "one" ? voiceBanner() : null;
-    if (note) list.push(note);
     const bar = lockoutBar();
     if (!bar) return list;
     if (S.role === "host") list.unshift(bar);
@@ -2139,9 +2138,11 @@ function voiceOn() {
   return !!(d.on && vPhrase(d.right) && vPhrase(d.wrong) && speechCtor() && (S.role === "host" || S.role === "one"));
 }
 function voiceSetupLabel() { return (vData().on ? "On" : "Off") + " · set up"; }
+const VOICE_PRIVACY = "Speech is turned into text by your browser, which may send the audio to Google or Apple to do that. Your phrases stay on this phone, and nothing is sent to the other phones.";
 function voiceStatusText() {
   const d = vData();
   if (d.on && !speechCtor()) return "This browser cannot listen for speech. The ✓ and ✗ buttons still work.";
+  if (VOICE.err === "service") return "This iPhone or iPad is not allowing speech recognition. Check Settings, Siri & Dictation, then try again. The ✓ and ✗ buttons still work.";
   if (VOICE.err === "denied") return "The microphone is not allowed. Allow it, then try again. The ✓ and ✗ buttons still work.";
   if (VOICE.err === "unsupported") return "This browser cannot listen for speech. The ✓ and ✗ buttons still work.";
   if (VOICE.err === "listen") return "Voice judging could not start. The ✓ and ✗ buttons still work.";
@@ -2153,9 +2154,18 @@ function voiceStatusText() {
 function voiceBanner() {
   if (S.role !== "host" && S.role !== "one") return null;
   const d = vData();
-  if (!d.on && VOICE.err !== "denied" && VOICE.err !== "unsupported" && VOICE.err !== "listen") return null;
+  if (!d.on && VOICE.err !== "denied" && VOICE.err !== "service" && VOICE.err !== "unsupported" && VOICE.err !== "listen") return null;
   const text = voiceStatusText();
   return text ? h("div", { class: "voicenote", text }) : null;
+}
+/* One-phone games judge on the TV, so the note sits in its own row. The control bar is a single
+   non-wrapping row and would squash this text into a clipped column. */
+function renderVoiceBar() {
+  const bar = $("#voicebar");
+  if (!bar) return;
+  const note = S.role === "one" ? voiceBanner() : null;
+  bar.hidden = !note;
+  bar.replaceChildren(...(note ? [note] : []));
 }
 function voiceKey() {                             // who is answering this clue; else nothing to judge
   if (!voiceOn()) return null;
@@ -2200,7 +2210,8 @@ function vMatch(transcript) {
 }
 function voiceOnError(ev) {
   const code = ev && ev.error;
-  if (code === "not-allowed" || code === "service-not-allowed" || code === "audio-capture") VOICE.err = "denied";
+  if (code === "service-not-allowed") VOICE.err = "service";
+  else if (code === "not-allowed" || code === "audio-capture") VOICE.err = "denied";
   else if (code === "language-not-supported" || code === "network") VOICE.err = "listen";
   else return;                                    // no-speech, aborted: keep listening
   voiceStop();
@@ -2256,14 +2267,14 @@ function voiceListen() {
     rec.onend = () => {
       if (VOICE.rec !== rec) return;
       VOICE.rec = null;
-      if (!voiceKey() || VOICE.err === "denied" || VOICE.err === "unsupported" || VOICE.sheet) return;
+      if (!voiceKey() || VOICE.err === "denied" || VOICE.err === "service" || VOICE.err === "unsupported" || VOICE.err === "listen" || VOICE.sheet) return;
       if (VOICE.restarts >= 6) { VOICE.err = "listen"; voiceRefreshNote(); return; }
       VOICE.restarts += 1;
       try { voiceListen(); } catch (e) { VOICE.err = "listen"; }
     };
     VOICE.rec = rec;
     rec.start();
-    if (VOICE.err === "listen" || VOICE.err === "unsupported" || VOICE.err === "denied") VOICE.err = "";
+    if (VOICE.err === "unsupported" || VOICE.err === "denied" || VOICE.err === "service") VOICE.err = "";
   } catch (e) {
     VOICE.err = speechCtor() ? "listen" : "unsupported";
     VOICE.rec = null;
@@ -2275,10 +2286,11 @@ function voiceArm() {
   if (vData().on && !speechCtor()) { VOICE.err = "unsupported"; voiceStop(); VOICE.key = null; return; }
   const key = voiceKey();
   if (key === VOICE.key) {
-    if (key && !VOICE.rec && !VOICE.pend && VOICE.err !== "denied" && VOICE.err !== "unsupported") voiceListen();
+    if (key && !VOICE.rec && !VOICE.pend && VOICE.err !== "denied" && VOICE.err !== "service" && VOICE.err !== "unsupported" && VOICE.err !== "listen") voiceListen();
     return;
   }
   VOICE.key = key;
+  if (VOICE.err === "listen") VOICE.err = "";   // a new answer is a new listen; a redraw of this one is not
   VOICE.restarts = 0;
   vDrop();
   if (!key) { voiceStop(); return; }
@@ -2348,7 +2360,7 @@ function voiceSheet() {
   const recBtn = (input, which) => speechCtor() ? h("button", { type: "button", class: "btn small", onclick: () => { savePhrases(); vRecordInto(input, which); } }, "Record") : null;
   $("#modal").replaceChildren(h("div", { class: "sheet voice" },
     h("h3", { text: "Answers by voice" }),
-    h("p", { class: "muted", text: "Off to start. Set what you will say for a right answer and for a wrong one, or tap Record and say it. After a player buzzes in, this phone listens. You get 2 seconds to cancel before it marks the answer. Nothing is sent anywhere." }),
+    h("p", { class: "muted", text: "Off to start. Set what you will say for a right answer and for a wrong one, or tap Record and say it. After a player buzzes in, this phone listens. You get 2 seconds to cancel before it marks the answer. " + VOICE_PRIVACY }),
     h("div", { class: "srow" }, h("span", { text: "Answers by voice" }), toggle),
     h("div", { class: "vp" }, h("b", { text: "Right answer" }), right, recBtn(right, "right")),
     h("div", { class: "vp" }, h("b", { text: "Wrong answer" }), wrong, recBtn(wrong, "wrong")),
@@ -3113,7 +3125,7 @@ function helpCard() {
       h("p", { text: "Tap ✓ or ✗ as usual. After a wrong answer the buzzers open again for the players who have not answered. Players without a phone still play: the host taps their name." }),
       h("p", { text: "Final: players with a buzzer type their bet on their phone after seeing the category, and their answer after seeing the clue - both secret. The TV shows only who is in. After Show question, the host sees each answer and bet and taps ✓ or ✗. Everyone should be on the home Wi-Fi. The first press wins, and the TV phone waits briefly so a slower link can still be first." })),
     h("details", {}, h("summary", { text: "Privacy" }),
-      h("p", { text: "The spreadsheet, photos and videos are read on the phone and kept there. Nothing is uploaded. Answers by voice, if you turn it on, uses the microphone on the judging phone only: the phrases stay on that phone and no sound is sent. When two phones link, the game goes directly from one phone to the other; a free introduction service (PeerJS) only passes the 4-letter code." })));
+      h("p", { text: "The spreadsheet, photos and videos are read on the phone and kept there. Nothing is uploaded. Answers by voice, if you turn it on, uses the microphone on the judging phone only. " + VOICE_PRIVACY + " When two phones link, the game goes directly from one phone to the other; a free introduction service (PeerJS) only passes the 4-letter code." })));
 }
 
 $("#files").addEventListener("change", (e) => { const f = e.target.files; loadFiles(f).finally(() => { e.target.value = ""; }); });
