@@ -1,0 +1,685 @@
+{
+  "title": "Kids 4",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Fairy Tales",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Fairy Tales",
+                "question": "Who is Cinderella?",
+                "answer": "A fairy godmother helps this character reach a royal dance, but she must leave before midnight, and a glass slipper is left behind.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Fairy Tales",
+                "question": "What is \"Jack and the Beanstalk\"?",
+                "answer": "In this tale a boy trades the family cow for magic seeds, and a huge plant grows up to a giant's home in the clouds.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Fairy Tales",
+                "question": "Who is Rapunzel?",
+                "answer": "A witch shuts this girl inside a tall narrow building, and the girl's very long hair is used as a climbing rope.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Fairy Tales",
+                "question": "Who is Snow White?",
+                "answer": "A talking mirror names this princess the fairest in the land, and a bite of poisoned fruit leaves her in an enchanted sleep.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Fairy Tales",
+                "question": "Who is Rumpelstiltskin?",
+                "answer": "This tiny man spins straw into gold for a miller's daughter, then demands her child unless she can guess his unusual name.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Nursery Rhymes",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Nursery Rhymes",
+                "question": "Who is Humpty Dumpty?",
+                "answer": "Picture books show this character from an old children's verse as an egg who sat on a wall, fell, and could not be repaired.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Nursery Rhymes",
+                "question": "What is \"Twinkle, Twinkle, Little Star\"?",
+                "answer": "This lullaby compares someone far away to a diamond in the sky, and it shares its tune with the alphabet song.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Nursery Rhymes",
+                "question": "What is \"The Itsy Bitsy Spider\"?",
+                "answer": "In this children's verse a tiny creature climbs a waterspout until the rain washes it out, then tries again.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Nursery Rhymes",
+                "question": "What is \"Hey Diddle Diddle\"?",
+                "answer": "In this children's verse a cat plays a fiddle and a cow jumps over the moon.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Nursery Rhymes",
+                "question": "What is \"Jack Be Nimble\"?",
+                "answer": "This short children's verse tells a boy to leap over a candlestick.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Story Settings",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Story Settings",
+                "question": "What is a castle?",
+                "answer": "In old stories, royals live in this large home protected by thick walls.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Story Settings",
+                "question": "What is a forest?",
+                "answer": "This wide area is crowded with trees, and fairy-tale travelers often lose their way in one.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Story Settings",
+                "question": "What is a tower?",
+                "answer": "This building is much taller than it is wide, and some stories shut a character in at the top.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Story Settings",
+                "question": "What is a cottage?",
+                "answer": "Old stories set a small country home like this one under a roof of straw.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Story Settings",
+                "question": "What is a gingerbread house?",
+                "answer": "In a famous tale, two children find a sweet building made of baked dough and candy.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Word Play",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Word Play",
+                "question": "What is a rhyme?",
+                "answer": "Cat and hat do this, because the two words end with the same sound.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Word Play",
+                "question": "What is a vowel?",
+                "answer": "In English the letters a, e, i, o, and u are always this kind of letter.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Word Play",
+                "question": "What is a synonym?",
+                "answer": "Happy and glad are this kind of pair: different words with nearly the same meaning.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Word Play",
+                "question": "What is a syllable?",
+                "answer": "The word apple breaks into two of these sound beats: ap and ple.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Word Play",
+                "question": "What is a palindrome?",
+                "answer": "Kayak is one of these words, because it reads the same forward and backward.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Math Words",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Math Words",
+                "question": "What is a dozen?",
+                "answer": "Bakers often sell eggs and doughnuts by this group of twelve.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Math Words",
+                "question": "What is subtraction?",
+                "answer": "This operation finds what is left when one number is taken away from another.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Math Words",
+                "question": "What is a digit?",
+                "answer": "Any single numeral from 0 through 9 has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Math Words",
+                "question": "What is a remainder?",
+                "answer": "When 10 is divided by 3, the leftover 1 has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Math Words",
+                "question": "What is a product?",
+                "answer": "When 4 is multiplied by 5, the result 20 has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "School Tools",
+            "clues": [
+              {
+                "row": 27,
+                "category": "School Tools",
+                "question": "What is a pencil?",
+                "answer": "You write with this tool. The dark center is graphite, not the metal called lead.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "School Tools",
+                "question": "What is an eraser?",
+                "answer": "This piece rubs graphite marks off paper.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "School Tools",
+                "question": "What is a ruler?",
+                "answer": "This straight strip measures length and shows inches, centimeters, or both.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "School Tools",
+                "question": "What is a calculator?",
+                "answer": "Pressing buttons on this electronic helper adds, takes away, multiplies, or divides.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "School Tools",
+                "question": "What is a locker?",
+                "answer": "At many schools a student keeps books and a coat in this tall metal cabinet and opens it with a combination.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Mythical Beasts",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Mythical Beasts",
+                "question": "What is a cyclops?",
+                "answer": "Greek myths describe this giant with a single eye in the middle of the forehead.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Mythical Beasts",
+                "question": "What is a centaur?",
+                "answer": "In Greek myths, this creature joins a human upper body to the body of a horse.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Mythical Beasts",
+                "question": "What is the kraken?",
+                "answer": "Northern sailors told of this enormous many-armed monster that could drag ships under.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Mythical Beasts",
+                "question": "What is the Minotaur?",
+                "answer": "In a Greek myth, this bull-headed man lived in a maze on Crete until Theseus defeated him.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Mythical Beasts",
+                "question": "What is the Hydra?",
+                "answer": "In a Greek myth, this serpent grew two heads back each time one was cut off, until Hercules stopped it.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Book Characters",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Book Characters",
+                "question": "Who is Pinocchio?",
+                "answer": "This wooden puppet's nose stretches when he tells a lie.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Book Characters",
+                "question": "Who is Peter Pan?",
+                "answer": "This boy refuses to grow up, lives in Neverland, and can fly.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Book Characters",
+                "question": "Who is Dorothy? (accept Dorothy Gale)",
+                "answer": "A storm carries this Kansas girl and her dog to the land of Oz.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Book Characters",
+                "question": "Who is Pippi Longstocking?",
+                "answer": "This Swedish story girl has red hair in braids, lives in a villa with a horse and a monkey, and is famously strong.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Book Characters",
+                "question": "Who is Matilda?",
+                "answer": "In a Roald Dahl novel, this girl loves reading and can move objects with her mind.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Money Matters",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Money Matters",
+                "question": "What is a dollar?",
+                "answer": "This United States bill is worth one hundred pennies.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Money Matters",
+                "question": "What is a piggy bank?",
+                "answer": "People drop coins into this container, often shaped like a farm animal, to save them.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Money Matters",
+                "question": "What is a receipt?",
+                "answer": "A store prints this slip to show what you bought and what you paid.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Money Matters",
+                "question": "What is change?",
+                "answer": "If you pay with more money than an item costs, the cashier returns this difference.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Money Matters",
+                "question": "What is a budget?",
+                "answer": "This plan lists money coming in and the ways it will be spent.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Days on the Calendar",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Days on the Calendar",
+                "question": "What is a week?",
+                "answer": "Seven days in a row make this stretch of time.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Days on the Calendar",
+                "question": "What is Monday?",
+                "answer": "This morning follows Sunday, and it is when students usually return to class.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Days on the Calendar",
+                "question": "What is noon?",
+                "answer": "This moment is twelve o'clock, in the middle of the daytime.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Days on the Calendar",
+                "question": "What is a decade?",
+                "answer": "This length of time equals ten years.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Days on the Calendar",
+                "question": "What is a century?",
+                "answer": "This length of time equals one hundred years.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Kind Words",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Kind Words",
+                "question": "What is bless you?",
+                "answer": "People say these two words right after someone sneezes.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Kind Words",
+                "question": "What is I'm sorry?",
+                "answer": "People say this short sentence to admit a mistake and show regret.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Kind Words",
+                "question": "What is an apology?",
+                "answer": "You offer this after hurting someone, to show regret and a wish to make it right.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Kind Words",
+                "question": "What is a handshake?",
+                "answer": "Two people clasp right palms briefly as a greeting or to settle an agreement.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Kind Words",
+                "question": "What is sharing?",
+                "answer": "This means letting someone else use part of what you have, such as splitting a snack.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "How Long",
+            "clues": [
+              {
+                "row": 57,
+                "category": "How Long",
+                "question": "What is an inch?",
+                "answer": "This small unit of length is about the width of an adult thumb, and twelve of them make a foot.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "How Long",
+                "question": "What is a mile?",
+                "answer": "This distance equals 5,280 feet. Road trips in the United States are measured in it.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "How Long",
+                "question": "What is a liter?",
+                "answer": "This metric unit measures liquid. A large bottle of soda often holds two of them.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "How Long",
+                "question": "What is a centimeter?",
+                "answer": "A fingernail is about one of these wide, and one hundred of them make the base unit of the metric system.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "How Long",
+                "question": "What is a gallon?",
+                "answer": "In the United States a large jug of milk often holds one of these, equal to four quarts.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Story Lessons",
+      "question": "What is a fable?",
+      "answer": "This short story teaches a lesson, and its characters are often talking animals. Aesop is famous for writing them.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

@@ -1,0 +1,685 @@
+{
+  "title": "Kids 7",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Bug Patrol",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Bug Patrol",
+                "question": "What is an ant?",
+                "answer": "This small insect lives in a colony, has six legs, and can carry many times its own weight.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Bug Patrol",
+                "question": "What is a cricket?",
+                "answer": "The male of this insect makes a chirp by rubbing its wings together, a sound often heard on summer nights.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Bug Patrol",
+                "question": "What is a dragonfly?",
+                "answer": "This insect has two pairs of long clear wings, catches other insects in flight, and is often seen near ponds.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Bug Patrol",
+                "question": "What is a mosquito?",
+                "answer": "Only the female of this insect bites animals for blood, which she needs before laying eggs, and the bite can itch.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Bug Patrol",
+                "question": "What is a praying mantis? (accept mantis)",
+                "answer": "This insect holds its spined front legs folded up and can turn its triangular head to watch for a meal.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Plant Parts",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Plant Parts",
+                "question": "What is a leaf?",
+                "answer": "This usually flat green part of a plant catches sunlight and makes the plant's food.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Plant Parts",
+                "question": "What is a petal?",
+                "answer": "These often colorful parts of a flower help draw in bees and other visitors.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Plant Parts",
+                "question": "What is a trunk?",
+                "answer": "This thick woody column holds a tree upright and carries moisture from the roots to the growth above.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Plant Parts",
+                "question": "What is nectar?",
+                "answer": "Flowers make this sweet drink, and bees gather it to turn into honey.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Plant Parts",
+                "question": "What is pollen?",
+                "answer": "This yellow dust from flowers clings to bees and is needed before a flower can make seeds.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "States of Matter",
+            "clues": [
+              {
+                "row": 12,
+                "category": "States of Matter",
+                "question": "What is a solid?",
+                "answer": "A rock keeps its own shape instead of flowing. It is this state of matter.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "States of Matter",
+                "question": "What is a liquid?",
+                "answer": "Water and juice flow and take the shape of their container. They are this state of matter.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "States of Matter",
+                "question": "What is a gas?",
+                "answer": "Air spreads out to fill whatever space it is in. It is this state of matter.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "States of Matter",
+                "question": "What is melting?",
+                "answer": "When an ice cube becomes a puddle of water, this change of state is underway.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "States of Matter",
+                "question": "What is freezing?",
+                "answer": "When water turns into ice, this change of state is underway.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Light & Sound",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Light & Sound",
+                "question": "What is pitch?",
+                "answer": "This word describes how high or low a sound is. A whistle has a high one.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Light & Sound",
+                "question": "What is volume?",
+                "answer": "Raising this on a speaker makes the sound louder.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Light & Sound",
+                "question": "What is a lens?",
+                "answer": "This curved clear piece bends light. A magnifying glass is one, and so is the clear disk inside the eye that helps you focus.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Light & Sound",
+                "question": "What is opaque?",
+                "answer": "No light passes through this kind of material, so you cannot see anything behind it. A wooden door is an example.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Light & Sound",
+                "question": "What is translucent?",
+                "answer": "Some light passes through this kind of material, but the view stays blurry. Waxed paper is an example.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Kitchen Measures",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Kitchen Measures",
+                "question": "What is a tablespoon?",
+                "answer": "In United States recipes, this measure equals three teaspoons, or about 15 milliliters.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Kitchen Measures",
+                "question": "What is an ounce?",
+                "answer": "Food labels in the United States use this small unit of weight. One slice of bread is about one.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Kitchen Measures",
+                "question": "What is a pint?",
+                "answer": "This kitchen measure equals two cups. Ice cream is often sold in a carton of this size.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Kitchen Measures",
+                "question": "What is a quart?",
+                "answer": "This kitchen measure equals four cups.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Kitchen Measures",
+                "question": "What is a kilogram?",
+                "answer": "This metric unit of mass equals one thousand grams, about the mass of one liter of water.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "What Animals Eat",
+            "clues": [
+              {
+                "row": 27,
+                "category": "What Animals Eat",
+                "question": "What is an herbivore?",
+                "answer": "A deer eats plants, so it belongs to this group of feeders.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "What Animals Eat",
+                "question": "What is a carnivore?",
+                "answer": "A lion eats meat, so it belongs to this group of feeders.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "What Animals Eat",
+                "question": "What is an omnivore?",
+                "answer": "A human eats both plants and meat, so a human belongs to this group of feeders.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "What Animals Eat",
+                "question": "What is a predator?",
+                "answer": "This animal hunts other animals for food. A wolf following a deer is one.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "What Animals Eat",
+                "question": "What is prey?",
+                "answer": "This is an animal that some other animal hunts. For an owl, a mouse fills this role.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Far-Out Space",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Far-Out Space",
+                "question": "What is Pluto?",
+                "answer": "In 2006 astronomers classed this small icy world as a dwarf planet. Its path around the sun is beyond Neptune.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Far-Out Space",
+                "question": "What is an orbit?",
+                "answer": "Earth's yearly trip around the sun follows this curved path, and the moon follows one around Earth.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Far-Out Space",
+                "question": "What is an asteroid?",
+                "answer": "These rocky objects travel around the sun, and a great many of them stay in a belt between Mars and Jupiter.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Far-Out Space",
+                "question": "What is a galaxy?",
+                "answer": "Gravity holds together this huge gathering of stars, gas, and dust. The one we live in can look like a pale band on a dark night.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Far-Out Space",
+                "question": "What is the solar system?",
+                "answer": "The sun, the eight planets, their moons, and the smaller bodies traveling with them all belong to this.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Weather Science",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Weather Science",
+                "question": "What is a forecast?",
+                "answer": "A scientist who studies the sky offers this prediction of coming storms, sunshine, or wind.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Weather Science",
+                "question": "What is climate?",
+                "answer": "This is the usual pattern of temperature and storms in a place across many years, not a single afternoon.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Weather Science",
+                "question": "What is the atmosphere?",
+                "answer": "This blanket of gases wraps around Earth, and clouds and wind happen inside it.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Weather Science",
+                "question": "What is a front? (accept weather front)",
+                "answer": "Sky changes often arrive along this boundary, where a mass of warm air meets a mass of cold air.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Weather Science",
+                "question": "What is a barometer?",
+                "answer": "This instrument measures air pressure. A falling reading often means a storm is approaching.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Body Systems",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Body Systems",
+                "question": "What is sweat?",
+                "answer": "This salty liquid leaves through tiny skin pores and cools you as it dries.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Body Systems",
+                "question": "What is digestion?",
+                "answer": "This process breaks food into pieces the body can use for energy and growth.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Body Systems",
+                "question": "What is circulation?",
+                "answer": "This word names the movement of blood through the heart and vessels to every part of the body.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Body Systems",
+                "question": "What is respiration?",
+                "answer": "This process brings oxygen into the body and sends carbon dioxide out.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Body Systems",
+                "question": "What are nerves?",
+                "answer": "These thin fibers carry signals between the brain and the rest of the body.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Magnet Tricks",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Magnet Tricks",
+                "question": "What is attraction?",
+                "answer": "Opposite ends of a sticking metal bar pull toward each other. That pull is called this.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Magnet Tricks",
+                "question": "What is repulsion?",
+                "answer": "Matching ends of a sticking metal bar push each other away. That push is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Magnet Tricks",
+                "question": "What is a switch?",
+                "answer": "Flipping this device opens or closes a path so a lamp can turn off or on.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Magnet Tricks",
+                "question": "What is static?",
+                "answer": "Rubbing a balloon on dry hair can make it cling, because the charge stays in one place. This kind of charge has a name.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Magnet Tricks",
+                "question": "What is an electromagnet?",
+                "answer": "Current running through a coil of wire can pull iron, and the pull stops when the current stops. That device has a name.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Too Small to See",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Too Small to See",
+                "question": "What is a germ?",
+                "answer": "Some of these tiny living things, too small to see without help, can make a person sick.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Too Small to See",
+                "question": "What is a cell?",
+                "answer": "This is the basic unit of life. A human body is built from trillions of them.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Too Small to See",
+                "question": "What are bacteria?",
+                "answer": "These tiny living things are each a single unit of life. Some cause illness, and some help break down food in the gut.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Too Small to See",
+                "question": "What is a virus?",
+                "answer": "This tiny invader can make copies only inside a living host, and it causes illnesses such as colds and flu.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Too Small to See",
+                "question": "What is an amoeba?",
+                "answer": "This pond creature is a single unit of life. It moves by pushing out temporary blob-like feet and can change its shape.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Inside Earth",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Inside Earth",
+                "question": "What is the crust?",
+                "answer": "People live on this thin, rocky outer layer of the planet.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Inside Earth",
+                "question": "What is the mantle?",
+                "answer": "This thick layer of hot rock lies under the planet's outer shell and can creep very slowly.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Inside Earth",
+                "question": "What is magma?",
+                "answer": "This melted rock stays underground until it breaks onto the surface, where it is called lava.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Inside Earth",
+                "question": "What is a fault?",
+                "answer": "Blocks of rock can slip along this crack, and that slip can shake the ground.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Inside Earth",
+                "question": "What is an epicenter?",
+                "answer": "This is the point on the ground directly above the underground spot where an earthquake starts.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Building Blocks",
+      "question": "What is an atom?",
+      "answer": "All matter is made of these tiny particles. Each one has a dense center with electrons moving around it.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

@@ -84,6 +84,56 @@
       "file": "12-28-26-gigi-and-bears.json",
       "title": "12 28 26 Gigi and Bears",
       "audience": "Mixed"
+    },
+    {
+      "file": "kids-1.json",
+      "title": "Kids 1",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-2.json",
+      "title": "Kids 2",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-3.json",
+      "title": "Kids 3",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-4.json",
+      "title": "Kids 4",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-5.json",
+      "title": "Kids 5",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-6.json",
+      "title": "Kids 6",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-7.json",
+      "title": "Kids 7",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-8.json",
+      "title": "Kids 8",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-9.json",
+      "title": "Kids 9",
+      "audience": "Kids"
+    },
+    {
+      "file": "kids-10.json",
+      "title": "Kids 10",
+      "audience": "Kids"
     }
   ]
 }

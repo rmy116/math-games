@@ -1,0 +1,685 @@
+{
+  "title": "Kids 5",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "On the Go",
+            "clues": [
+              {
+                "row": 2,
+                "category": "On the Go",
+                "question": "What is a scooter?",
+                "answer": "You stand on this narrow deck, hold the handlebar, and push with one foot, or a motor does the work.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "On the Go",
+                "question": "What is an ambulance?",
+                "answer": "This vehicle carries sick or hurt people toward medical care, using a flashing lamp and a loud alarm.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "On the Go",
+                "question": "What is a canoe?",
+                "answer": "Riders move this narrow open boat with a paddle, sitting or kneeling low.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "On the Go",
+                "question": "What is a skateboard?",
+                "answer": "This deck has four small rollers and nothing to grip. A rider pushes off with one foot, then glides.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "On the Go",
+                "question": "What is a bulldozer?",
+                "answer": "This heavy machine pushes soil with a wide metal blade mounted on the front.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Street Safety",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Street Safety",
+                "question": "What is a stop sign?",
+                "answer": "This red eight-sided roadside marker means drivers must come to a full halt.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Street Safety",
+                "question": "What is a seat belt?",
+                "answer": "This strap across a rider helps keep them safer if a car halts suddenly.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Street Safety",
+                "question": "What is a crosswalk?",
+                "answer": "Painted stripes mark where people on foot should go from one side of a street to the other.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Street Safety",
+                "question": "What is a siren?",
+                "answer": "Emergency vehicles use this loud wailing sound to warn others to move aside.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Street Safety",
+                "question": "What is a life jacket?",
+                "answer": "A person wears this vest on a boat so they can float if they fall in.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "City Buildings",
+            "clues": [
+              {
+                "row": 12,
+                "category": "City Buildings",
+                "question": "What is a library?",
+                "answer": "People borrow books from this building for free and bring them back later.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "City Buildings",
+                "question": "What is a hospital?",
+                "answer": "Patients may stay overnight in this building while doctors and nurses treat them.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "City Buildings",
+                "question": "What is a museum?",
+                "answer": "Visitors come to this building to see art or historical objects, usually without touching them.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "City Buildings",
+                "question": "What is an airport?",
+                "answer": "Travelers get on planes at this place before a flight.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "City Buildings",
+                "question": "What is a lighthouse?",
+                "answer": "This tall coastal structure shines a bright beam so ships can avoid rocks.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Workshop Tools",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Workshop Tools",
+                "question": "What is a shovel?",
+                "answer": "This long-handled tool has a broad blade for digging soil.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Workshop Tools",
+                "question": "What is a rake?",
+                "answer": "This long-handled tool has a row of teeth for gathering fallen leaves.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Workshop Tools",
+                "question": "What is a drill?",
+                "answer": "This tool spins a bit to bore a round hole in wood or a wall.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Workshop Tools",
+                "question": "What are pliers?",
+                "answer": "This hinged tool grips a small object so you can bend it or pull it.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Workshop Tools",
+                "question": "What is a wheelbarrow?",
+                "answer": "You lift two handles to roll a load in this bin, which rests on a single round roller.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Made Of",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Made Of",
+                "question": "What is paper?",
+                "answer": "People write on this thin sheet, which is often made from wood pulp.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Made Of",
+                "question": "What is glass?",
+                "answer": "Windows are made of this hard, usually clear material, formed by melting sand at very high heat.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Made Of",
+                "question": "What is a brick?",
+                "answer": "Builders stack these hard rectangular blocks of baked clay to make walls.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Made Of",
+                "question": "What is cotton?",
+                "answer": "This soft white fiber grows in fluffy bolls on a plant and is spun into cloth.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Made Of",
+                "question": "What is rubber?",
+                "answer": "This stretchy material starts as milky sap from a tropical tree, and car tires are made from it.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Nature's Cycles",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Nature's Cycles",
+                "question": "What is hibernation?",
+                "answer": "Groundhogs spend the cold months in a deep sleep with a very slow heartbeat. That rest has this name.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Nature's Cycles",
+                "question": "What is migration?",
+                "answer": "Monarch butterflies and many geese travel a long distance when the seasons change. That journey has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Nature's Cycles",
+                "question": "What is evaporation?",
+                "answer": "A puddle seems to vanish when liquid turns into invisible moisture around us. This change has a name.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Nature's Cycles",
+                "question": "What is condensation?",
+                "answer": "Droplets form on the outside of a cold cup when invisible moisture around us turns back into liquid. This change has a name.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Nature's Cycles",
+                "question": "What is precipitation?",
+                "answer": "Rain, snow, sleet, and hail are all moisture falling from clouds, and they share this name.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Airplane Parts",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Airplane Parts",
+                "question": "What is a runway?",
+                "answer": "Aircraft roll faster and faster along this long paved strip, then lift into the air.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Airplane Parts",
+                "question": "What is a propeller?",
+                "answer": "The spinning blades of this part pull some aircraft forward through the air.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Airplane Parts",
+                "question": "What is a cockpit?",
+                "answer": "The crew that flies an aircraft sits in this forward compartment.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Airplane Parts",
+                "question": "What is a contrail?",
+                "answer": "A jet high overhead can leave this long white streak, made of frozen crystals from moisture in the exhaust.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Airplane Parts",
+                "question": "What is the fuselage?",
+                "answer": "Passengers or cargo ride in this central body of an aircraft, not in the wings.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Water Shapes",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Water Shapes",
+                "question": "What is a wave?",
+                "answer": "Wind blowing across the sea builds this rolling rise and drop of the surface.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Water Shapes",
+                "question": "What is a bay?",
+                "answer": "The shore wraps partway around this body of seawater. The water beside San Francisco is a famous one.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Water Shapes",
+                "question": "What is a harbor?",
+                "answer": "Ships anchor in this sheltered water, blocked from the rough water outside.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Water Shapes",
+                "question": "What is an iceberg?",
+                "answer": "This huge frozen chunk broke off a glacier, floats in the sea, and hides most of its bulk underwater.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Water Shapes",
+                "question": "What is a current?",
+                "answer": "This stream of seawater keeps moving along a path, like a river within the sea. The Gulf Stream is one.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Name That Tree",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Name That Tree",
+                "question": "What is an oak?",
+                "answer": "Squirrels bury the nuts that drop from this strong shade tree.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Name That Tree",
+                "question": "What is a pine?",
+                "answer": "This evergreen keeps needle-shaped leaves through the coldest months and grows woody cones.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Name That Tree",
+                "question": "What is a palm?",
+                "answer": "This warm-climate tree wears a crown of large fronds at the top of a tall trunk.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Name That Tree",
+                "question": "What is a maple?",
+                "answer": "A leaf of this tree appears on Canada's flag, and its sap can be boiled into a sweet breakfast syrup.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Name That Tree",
+                "question": "What is a redwood?",
+                "answer": "Coastal California is home to these trees, the tallest trees on Earth.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Four Seasons",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Four Seasons",
+                "question": "What is winter?",
+                "answer": "In the northern half of Earth, this is the coldest season, and it has the shortest days.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Four Seasons",
+                "question": "What is spring?",
+                "answer": "In this season, daytime slowly lengthens and many flowers open after the cold months.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Four Seasons",
+                "question": "What is autumn? (accept fall)",
+                "answer": "In this season many leaves change color and drop, and daytime shortens after the warmest months.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Four Seasons",
+                "question": "What is an equinox?",
+                "answer": "Around March and around September, daytime and nighttime are about equal in length. Each of those dates has this name.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Four Seasons",
+                "question": "What is a solstice?",
+                "answer": "This name belongs to the date with the most daylight of the year, or the date with the least, near June and near December.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Bones & Joints",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Bones & Joints",
+                "question": "What is a rib?",
+                "answer": "These curved bones form a cage that protects the heart and the lungs.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Bones & Joints",
+                "question": "What is a joint?",
+                "answer": "An elbow is this: a place where two bones meet and can move.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Bones & Joints",
+                "question": "What is the skull?",
+                "answer": "These bones form the head and protect the brain inside.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Bones & Joints",
+                "question": "What is marrow?",
+                "answer": "This soft tissue inside many bones makes new blood cells.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Bones & Joints",
+                "question": "What is the patella? (accept kneecap)",
+                "answer": "This small bone covers the bend at the front of the leg, between the thigh and the shin.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Earth Helpers",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Earth Helpers",
+                "question": "What is recycling?",
+                "answer": "This means turning used bottles, cans, and paper into new goods instead of throwing them away.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Earth Helpers",
+                "question": "What is reusing?",
+                "answer": "This means putting an object to work again, such as refilling a bottle, instead of discarding it.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Earth Helpers",
+                "question": "What is reducing?",
+                "answer": "This means creating less waste from the start by buying and keeping only what you need.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Earth Helpers",
+                "question": "What is a landfill?",
+                "answer": "Garbage trucks bring trash to this site, where it is buried under layers of soil.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Earth Helpers",
+                "question": "What is renewable?",
+                "answer": "Sunlight and wind count as this kind of resource because they are not used up the way coal is.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Where Rivers Meet the Sea",
+      "question": "What is an estuary?",
+      "answer": "At this place a river reaches the sea and fresh water mixes with salty water.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

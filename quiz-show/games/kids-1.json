@@ -1,0 +1,685 @@
+{
+  "title": "Kids 1",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Animal Homes",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Animal Homes",
+                "question": "What is a den?",
+                "answer": "A fox or a bear may raise a family in this sheltered home, often a cave or a space among rocks.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Animal Homes",
+                "question": "What is a hive?",
+                "answer": "Honeybees build wax rooms in this home and store honey there.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Animal Homes",
+                "question": "What is a burrow?",
+                "answer": "Rabbits and prairie dogs dig these underground tunnels and live in them.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Animal Homes",
+                "question": "What is a lodge?",
+                "answer": "A beaver stacks sticks and mud into this dome in a pond, with a dry room above the waterline.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Animal Homes",
+                "question": "What is an aerie? (accept eyrie)",
+                "answer": "A white-headed bird of prey builds this high nest on a cliff or at the top of a very tall tree.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Group Names",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Group Names",
+                "question": "What is a flock?",
+                "answer": "Sheep stick together under this group name, and so do birds flying as one.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Group Names",
+                "question": "What is a herd?",
+                "answer": "Elephants, cattle, and many hoofed grazers travel together under this group name.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Group Names",
+                "question": "What is a swarm?",
+                "answer": "A huge crowd of bees or other insects on the move has this group name.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Group Names",
+                "question": "What is a pod?",
+                "answer": "Dolphins and whales travel in a group with this name.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Group Names",
+                "question": "What is a gaggle?",
+                "answer": "Geese gathered on the ground have this group name. A different word is used once they are flying.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Baby Animals",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Baby Animals",
+                "question": "What is a chick?",
+                "answer": "This downy baby is the young of a hen.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Baby Animals",
+                "question": "What is a cub?",
+                "answer": "A baby bear, lion, or tiger is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Baby Animals",
+                "question": "What is a fawn?",
+                "answer": "This spotted baby is the young of a hoofed animal that lives in the woods.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Baby Animals",
+                "question": "What is a gosling?",
+                "answer": "This fluffy baby is the young of a goose.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Baby Animals",
+                "question": "What is an eaglet?",
+                "answer": "This youngster of the white-headed bird on the Great Seal stays in a high nest while it learns to fly.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Animal Defenses",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Animal Defenses",
+                "question": "What are quills?",
+                "answer": "A porcupine wears these sharp spines, and they can stick in an attacker and come loose.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Animal Defenses",
+                "question": "What is camouflage?",
+                "answer": "An animal uses this trick when its colors blend into the background so it is hard to see.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Animal Defenses",
+                "question": "What are tusks?",
+                "answer": "Elephants and walruses grow these long teeth that stick far out of the mouth.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Animal Defenses",
+                "question": "What is venom?",
+                "answer": "Some snakes inject this harmful substance with a bite. Swallowing it is a different danger.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Animal Defenses",
+                "question": "What is mimicry?",
+                "answer": "A harmless animal may stay safer by looking like a dangerous one, or like a twig. This copycat trick has a name.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Night Animals",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Night Animals",
+                "question": "What is a raccoon?",
+                "answer": "This nighttime mammal has dark fur like a mask around its eyes and a ringed tail.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Night Animals",
+                "question": "What is a skunk?",
+                "answer": "This nighttime mammal can spray a liquid with a terrible smell to drive enemies off.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Night Animals",
+                "question": "What is a hedgehog?",
+                "answer": "This small nighttime mammal can roll into a spiny ball when it feels danger.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Night Animals",
+                "question": "What is a moth?",
+                "answer": "This insect often flies after dark and is drawn toward porch lights.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Night Animals",
+                "question": "What is an opossum? (accept possum)",
+                "answer": "This is the only marsupial native to the United States and Canada. Babies ride in a pouch, and a frightened adult may lie limp.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Hoofed Herds",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Hoofed Herds",
+                "question": "What is a zebra?",
+                "answer": "This African mammal is famous for black-and-white stripes.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Hoofed Herds",
+                "question": "What is a moose?",
+                "answer": "This is the largest member of its antlered family. It has long legs and broad antlers and lives in northern forests.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Hoofed Herds",
+                "question": "What is a reindeer? (accept caribou)",
+                "answer": "Females of this antlered animal grow antlers too, which is unusual in its family.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Hoofed Herds",
+                "question": "What is a bison?",
+                "answer": "This big shaggy mammal of the North American plains has a hump at the shoulders. Vast groups once filled the grasslands.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Hoofed Herds",
+                "question": "What is an alpaca?",
+                "answer": "People in the Andes raise this animal for the soft fleece used in warm sweaters.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Reptiles & Amphibians",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Reptiles & Amphibians",
+                "question": "What is a turtle?",
+                "answer": "This reptile carries a bony shell on its back, and many kinds spend their lives in the water.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Reptiles & Amphibians",
+                "question": "What is an alligator?",
+                "answer": "This large reptile has a wide, rounded snout and lives in swamps and rivers of the southeastern United States.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Reptiles & Amphibians",
+                "question": "What is a gecko?",
+                "answer": "Many of these lizards can walk up smooth walls thanks to special pads on their toes.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Reptiles & Amphibians",
+                "question": "What is a cobra?",
+                "answer": "When this snake feels threatened, it spreads the skin of its neck into a hood.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Reptiles & Amphibians",
+                "question": "What is a salamander?",
+                "answer": "This amphibian can look a little like a lizard, but its skin stays moist and it is not a reptile.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Sea Creatures",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Sea Creatures",
+                "question": "What is a jellyfish?",
+                "answer": "This ocean drifter is not a finned swimmer, and its trailing tentacles can hurt bare skin.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Sea Creatures",
+                "question": "What is a stingray?",
+                "answer": "This flat ocean animal glides over the bottom, and a spine on its tail can wound a passerby.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Sea Creatures",
+                "question": "What is a lobster?",
+                "answer": "This bottom-dwelling animal has a hard shell and two big front claws, and the American kind turns red when cooked.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Sea Creatures",
+                "question": "What is a manatee?",
+                "answer": "This slow mammal grazes on underwater plants. Florida's warm coastal waters are a famous home for it.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Sea Creatures",
+                "question": "What is a sea urchin?",
+                "answer": "This round ocean animal wears a coat of sharp spikes and grazes on algae among the rocks.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Colorful Birds",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Colorful Birds",
+                "question": "What is a flamingo?",
+                "answer": "This tall wading bird gets its pink color from pigments in the food it eats.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Colorful Birds",
+                "question": "What is a pelican?",
+                "answer": "This bird scoops its prey with a stretchy pouch under its long beak.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Colorful Birds",
+                "question": "What is a peacock?",
+                "answer": "The male of this bird fans out a huge train of feathers covered with eye-shaped spots.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Colorful Birds",
+                "question": "What is a toucan?",
+                "answer": "This rainforest bird is known for an enormous, brightly colored beak.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Colorful Birds",
+                "question": "What is a puffin?",
+                "answer": "This bird of cold northern oceans has a colorful triangular beak and can hold several small swimmers at once.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Rainforest Residents",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Rainforest Residents",
+                "question": "What is a sloth?",
+                "answer": "This mammal spends most of its life hanging upside down in tropical forests and is famous for moving very slowly.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Rainforest Residents",
+                "question": "What is a gorilla?",
+                "answer": "This is the largest ape. It lives in African forests and walks on its knuckles.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Rainforest Residents",
+                "question": "What is a lemur?",
+                "answer": "In the wild this primate lives only on Madagascar. One familiar kind has a long striped tail.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Rainforest Residents",
+                "question": "What is an orangutan?",
+                "answer": "This red-haired ape lives in rainforests on Borneo and Sumatra. Its name means person of the forest.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Rainforest Residents",
+                "question": "What is a capybara?",
+                "answer": "This South American mammal is the world's largest rodent, and it is very much at home in the water.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Desert Life",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Desert Life",
+                "question": "What is a camel?",
+                "answer": "People ride this dry-land animal, which carries one hump or two on its back.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Desert Life",
+                "question": "What is a scorpion?",
+                "answer": "This animal has a curved tail with a venomous tip and eight legs, so it is an arachnid rather than an insect.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Desert Life",
+                "question": "What is a meerkat?",
+                "answer": "In southern Africa this small mammal often stands tall on its hind feet to watch for danger.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Desert Life",
+                "question": "What is an oasis?",
+                "answer": "Plants can grow at this watered green spot in the middle of a very dry region.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Desert Life",
+                "question": "What is a fennec?",
+                "answer": "This smallest fox lives in the Sahara, and its huge ears help it shed extra heat.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Dinosaur Days",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Dinosaur Days",
+                "question": "What is a spinosaurus?",
+                "answer": "This enormous dinosaur had a tall sail on its back and is thought to have hunted in the water as well as on land.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Dinosaur Days",
+                "question": "What is a velociraptor?",
+                "answer": "Movies show this dinosaur as person-sized, but the real animal was about as tall as a turkey and had feathers.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Dinosaur Days",
+                "question": "What is a brachiosaurus?",
+                "answer": "This huge plant-eater had a very long neck, and its front legs were longer than its hind legs.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Dinosaur Days",
+                "question": "What is an ankylosaurus?",
+                "answer": "This plant-eating dinosaur wore bony armor and swung a heavy club at the end of its tail.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Dinosaur Days",
+                "question": "What is a pterosaur? (accept pterodactyl)",
+                "answer": "These flying reptiles lived alongside dinosaurs, but they were not dinosaurs themselves.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Keeping Warm",
+      "question": "What is blubber?",
+      "answer": "This thick fat under the skin insulates whales, seals, and walruses in icy seas.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

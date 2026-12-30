@@ -1,0 +1,685 @@
+{
+  "title": "Kids 2",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Space Travel",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Space Travel",
+                "question": "What is Earth?",
+                "answer": "This is the third planet from the sun, and the only one known to have liquid water on its surface and living things.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Space Travel",
+                "question": "What is a rocket?",
+                "answer": "This vehicle burns fuel and shoots hot gas backward so it can climb above the air.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Space Travel",
+                "question": "What is a comet?",
+                "answer": "This icy traveler grows a bright tail when its path swings close to the sun.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Space Travel",
+                "question": "What is an eclipse?",
+                "answer": "During a solar one of these, the moon passes in front of the sun and the daytime sky can darken.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Space Travel",
+                "question": "What is a satellite?",
+                "answer": "The moon is a natural one of these, and people also send machines to circle a planet and do the same kind of job.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Weather Words",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Weather Words",
+                "question": "What is a snowflake?",
+                "answer": "This six-sided ice crystal falls from clouds when the air is cold enough.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Weather Words",
+                "question": "What is fog?",
+                "answer": "This cloud sits on the ground and makes it hard to see very far.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Weather Words",
+                "question": "What is a blizzard?",
+                "answer": "This dangerous storm brings strong winds and blowing white flakes that hide almost everything nearby.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Weather Words",
+                "question": "What is a drought?",
+                "answer": "During this long dry spell, very little rain falls, so streams, farms, and gardens suffer.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Weather Words",
+                "question": "What is a cumulus?",
+                "answer": "These clouds look like white cotton puffs drifting on a bright, fair day.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Landforms",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Landforms",
+                "question": "What is a mountain?",
+                "answer": "This landform rises high above the ground around it and is taller than a hill.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Landforms",
+                "question": "What is a volcano?",
+                "answer": "Molten material, ash, and gas can burst from an opening in this kind of peak.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Landforms",
+                "question": "What is a canyon?",
+                "answer": "Over a very long time a river can carve this deep valley with steep stony sides.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Landforms",
+                "question": "What is a peninsula?",
+                "answer": "This piece of land has water on three sides. Florida is a famous example.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Landforms",
+                "question": "What is an archipelago?",
+                "answer": "Japan and Hawaii are each this: a chain or cluster of islands.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Body Basics",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Body Basics",
+                "question": "What is the stomach?",
+                "answer": "This organ churns food with strong acid before passing it along.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Body Basics",
+                "question": "What are the lungs?",
+                "answer": "This pair of spongy organs fills with air each time you breathe in.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Body Basics",
+                "question": "What is a skeleton?",
+                "answer": "Every bone in a body, fitted together, makes this supporting frame.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Body Basics",
+                "question": "What is the spine?",
+                "answer": "This stack of small bones runs down the middle of the back and protects a cord of nerves.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Body Basics",
+                "question": "What is the diaphragm?",
+                "answer": "This dome-shaped muscle sits under the breathing organs and flattens so air rushes in.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Simple Machines",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Simple Machines",
+                "question": "What is a lever?",
+                "answer": "A seesaw is this simple machine: a stiff bar that turns on a fixed point called a fulcrum.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Simple Machines",
+                "question": "What is a pulley?",
+                "answer": "This simple machine uses a grooved disk and a rope to help lift a heavy load.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Simple Machines",
+                "question": "What is a wedge?",
+                "answer": "This simple machine is wide at one end and thin at the other, like a doorstop or the head of an axe.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Simple Machines",
+                "question": "What is a screw?",
+                "answer": "This simple machine is a ramp wrapped around a rod. Turning it draws it into wood.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Simple Machines",
+                "question": "What is a wheel and axle?",
+                "answer": "A round disk fixed to a rod is this simple machine. A doorknob uses one, and so does a tire.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Rocks & Minerals",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Rocks & Minerals",
+                "question": "What is granite?",
+                "answer": "This speckled material formed when a melt cooled slowly underground, and kitchen counters are often made of it.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Rocks & Minerals",
+                "question": "What is marble?",
+                "answer": "Sculptors carve statues from this, which began as sea-shell remains and was later changed by heat and pressure.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Rocks & Minerals",
+                "question": "What is quartz?",
+                "answer": "This very common mineral makes up most sand and can be melted when glass is made.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Rocks & Minerals",
+                "question": "What is obsidian?",
+                "answer": "When lava cools extremely fast it can form this shiny black material, which breaks with sharp edges.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Rocks & Minerals",
+                "question": "What is limestone?",
+                "answer": "This material forms from piled shells of sea creatures, and a drop of vinegar will fizz on it.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "World Landmarks",
+            "clues": [
+              {
+                "row": 32,
+                "category": "World Landmarks",
+                "question": "What is the Golden Gate Bridge?",
+                "answer": "This famous suspension span in California is painted international orange and crosses the mouth of San Francisco Bay.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "World Landmarks",
+                "question": "What is the Louvre?",
+                "answer": "This famous art museum in Paris holds the Mona Lisa, and a glass pyramid stands in its main courtyard.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "World Landmarks",
+                "question": "What is Petra?",
+                "answer": "This ancient city in Jordan has grand facades carved into rose-colored cliffs.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "World Landmarks",
+                "question": "What is the Sydney Opera House?",
+                "answer": "This waterfront building in Australia is famous for white roofs shaped like shells or sails.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "World Landmarks",
+                "question": "What is Stonehenge?",
+                "answer": "This ring of giant rocks stands on Salisbury Plain in England and was raised thousands of years ago.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Map Lines",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Map Lines",
+                "question": "What is the Arctic Circle?",
+                "answer": "Above this line, near 66 degrees, summer can bring days when the sun never sets and winter can bring days when it never rises.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Map Lines",
+                "question": "What is the South Pole?",
+                "answer": "Roald Amundsen reached this spot in December 1911. Every direction away from it is north, and a research station stands on the ice.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Map Lines",
+                "question": "What is longitude?",
+                "answer": "These imaginary lines tell you how far east or west a place is.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Map Lines",
+                "question": "What is a hemisphere?",
+                "answer": "The equator splits Earth into two halves, and each of those halves is called this.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Map Lines",
+                "question": "What is the prime meridian?",
+                "answer": "This imaginary line is numbered zero. It passes through Greenwich, England, and separates east from west.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Helping Hands",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Helping Hands",
+                "question": "What is a doctor?",
+                "answer": "This person studies medicine and treats people who are sick or hurt.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Helping Hands",
+                "question": "What is a pilot?",
+                "answer": "This person sits at the controls and flies an airplane.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Helping Hands",
+                "question": "What is a chef?",
+                "answer": "This person cooks for a job and is in charge of a kitchen.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Helping Hands",
+                "question": "What is a mechanic?",
+                "answer": "This person repairs cars and other machines.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Helping Hands",
+                "question": "What is a plumber?",
+                "answer": "This person fixes pipes and clears clogged drains.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Habitats",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Habitats",
+                "question": "What is a desert?",
+                "answer": "Almost no moisture falls from the sky in this habitat. It can be burning hot, or it can be a cold polar place.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Habitats",
+                "question": "What is a rainforest?",
+                "answer": "This warm woodland stays soaked through much of the year and is home to a huge share of Earth's living kinds.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Habitats",
+                "question": "What is the tundra?",
+                "answer": "This cold, treeless habitat has ground that stays frozen underneath, and it lies in the far north.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Habitats",
+                "question": "What is a savanna?",
+                "answer": "This tropical grassland is dotted with trees and has a season of heavy showers plus a dry season. Much of East Africa looks like this.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Habitats",
+                "question": "What is a wetland?",
+                "answer": "In this habitat the ground is soggy or covered with shallow water, as in a marsh.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Electric Paths",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Electric Paths",
+                "question": "What is a battery?",
+                "answer": "Chemicals inside this pack push an electric current through a flashlight or a toy.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Electric Paths",
+                "question": "What is a circuit?",
+                "answer": "Electric current needs this closed loop. If the loop is broken, a lamp goes out.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Electric Paths",
+                "question": "What is a conductor?",
+                "answer": "Electric current moves easily through this kind of material. Copper is a common example.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Electric Paths",
+                "question": "What is an insulator?",
+                "answer": "Electric current has a hard time moving through this kind of material. Rubber is a common example.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Electric Paths",
+                "question": "What is a generator?",
+                "answer": "This machine turns motion, such as a spinning turbine, into electric current.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Unusual Pets",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Unusual Pets",
+                "question": "What is a bearded dragon?",
+                "answer": "This calm lizard from Australia is a common pet, and a spiky pouch under its chin can puff out.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Unusual Pets",
+                "question": "What is a ferret?",
+                "answer": "This slender, playful pet is a domestic relative of a wild weasel.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Unusual Pets",
+                "question": "What is an iguana?",
+                "answer": "This large lizard often has a row of spines along its back, and the green kind eats mostly plants.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Unusual Pets",
+                "question": "What is a tarantula?",
+                "answer": "Some people keep this large, hairy spider as a pet.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Unusual Pets",
+                "question": "What is a guinea pig?",
+                "answer": "This Andean pet cannot make vitamin C, so that vitamin has to come from its food.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Ocean Waves",
+      "question": "What is a tsunami?",
+      "answer": "This series of huge waves is usually set off by an undersea earthquake and can flood a coast.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}

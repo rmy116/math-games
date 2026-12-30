@@ -1,0 +1,685 @@
+{
+  "title": "Kids 8",
+  "audience": "Kids",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Ball Sports",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Ball Sports",
+                "question": "What is bowling?",
+                "answer": "Players roll a heavy sphere down a lane to knock over ten pins in this sport.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Ball Sports",
+                "question": "What is volleyball?",
+                "answer": "In this team sport, players hit an inflated sphere back and forth over a high net and may not catch it.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Ball Sports",
+                "question": "What is golf?",
+                "answer": "Players use clubs to send a small sphere into a hole in as few strokes as possible.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Ball Sports",
+                "question": "What is softball?",
+                "answer": "This sport is a close cousin of baseball, but the sphere is larger and the pitch is thrown underhand.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Ball Sports",
+                "question": "What is rugby?",
+                "answer": "Players may run while holding an oval and throw it only sideways or backward. Putting it down in the scoring area is called a try.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Snow & Water Sports",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Snow & Water Sports",
+                "question": "What is sledding?",
+                "answer": "Riders sit on a low seat and slide down a snowy slope in this activity.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Snow & Water Sports",
+                "question": "What is ice skating?",
+                "answer": "People glide across a frozen rink wearing boots fitted with metal blades.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Snow & Water Sports",
+                "question": "What is diving?",
+                "answer": "In this sport, athletes leap from a springboard or a high platform and try to enter the water with almost no splash.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Snow & Water Sports",
+                "question": "What is skiing?",
+                "answer": "In this winter sport, people slide downhill on two narrow slats strapped to their boots.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Snow & Water Sports",
+                "question": "What is surfing?",
+                "answer": "In this ocean sport, a person stands on a board and rides a breaking wave toward shore.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Track & Field",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Track & Field",
+                "question": "What is a relay?",
+                "answer": "In this team footrace, runners take turns, and the next runner starts when the one before finishes a leg.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Track & Field",
+                "question": "What is the long jump?",
+                "answer": "In this track event, an athlete sprints and leaps as far as possible into a sand pit.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Track & Field",
+                "question": "What is a baton?",
+                "answer": "Teammates in a footrace hand off this short stick as they trade places.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Track & Field",
+                "question": "What is the javelin?",
+                "answer": "In this field event, an athlete throws a light spear as far as possible.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Track & Field",
+                "question": "What is the discus?",
+                "answer": "In this field event, an athlete turns their body and hurls a heavy disk.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Game Pieces",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Game Pieces",
+                "question": "What is a domino?",
+                "answer": "These tiles are marked with dots, and a line of them can topple in a chain after one tap.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Game Pieces",
+                "question": "What is a spinner?",
+                "answer": "Players flick the arrow on this piece so it stops on a number or a color.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Game Pieces",
+                "question": "What is a pawn?",
+                "answer": "In chess, this is the smallest piece, and each side starts with eight.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Game Pieces",
+                "question": "What is a token?",
+                "answer": "In many board games, this small object stands for you and moves along the spaces.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Game Pieces",
+                "question": "What is a suit?",
+                "answer": "A standard deck sorts cards into four of these groups: hearts, diamonds, clubs, and spades.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Making Music",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Making Music",
+                "question": "What is a solo?",
+                "answer": "When one person sings or plays alone, the performance has this name.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Making Music",
+                "question": "What is a note?",
+                "answer": "This written mark tells a musician which sound to play and how much time to hold it.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Making Music",
+                "question": "What is a choir?",
+                "answer": "This is a group of singers who perform together, often in different vocal parts.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Making Music",
+                "question": "What is a duet?",
+                "answer": "Exactly two people perform a piece with this name.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Making Music",
+                "question": "What is the treble clef? (accept the G clef)",
+                "answer": "This curly symbol at the start of a staff marks the higher sounds and curls around the second line.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Movie Talk",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Movie Talk",
+                "question": "What is a comedy?",
+                "answer": "This kind of movie is made so the audience will laugh.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Movie Talk",
+                "question": "What is an actor? (accept actress)",
+                "answer": "This person plays a character in a movie or a play.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Movie Talk",
+                "question": "What is a scene?",
+                "answer": "This is one short section of a movie that stays in a single place before the story cuts elsewhere.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Movie Talk",
+                "question": "What is a sequel?",
+                "answer": "This movie continues the story that an earlier movie began.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Movie Talk",
+                "question": "What is a documentary?",
+                "answer": "This movie presents real people and real events instead of a made-up plot.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Sports Places",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Sports Places",
+                "question": "What is home plate?",
+                "answer": "In baseball, the batter stands beside this five-sided slab, and a runner must touch it to score.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Sports Places",
+                "question": "What is the end zone?",
+                "answer": "In American football, carrying or catching the ball in this painted area past the goal line scores six points.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Sports Places",
+                "question": "What is a dugout?",
+                "answer": "During a baseball game, players wait on a bench in this sheltered area beside the grass.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Sports Places",
+                "question": "What are bleachers?",
+                "answer": "Fans sit on these backless benches, often uncovered, while they watch a game.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Sports Places",
+                "question": "What is the outfield?",
+                "answer": "In baseball, this grassy area lies past the bases, where three fielders wait for long hits.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Rules of Play",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Rules of Play",
+                "question": "What is a tie?",
+                "answer": "When both sides have the same score as the clock runs out, the result has this name.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Rules of Play",
+                "question": "What is a foul?",
+                "answer": "This is an action the rulebook does not allow, and it can bring a penalty.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Rules of Play",
+                "question": "What is halftime?",
+                "answer": "Teams rest during this break in the middle of a game, and they often leave the playing area.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Rules of Play",
+                "question": "What is overtime?",
+                "answer": "If the score is level when the clock runs out, some sports play this extra period to choose a winner.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Rules of Play",
+                "question": "What is an inning? (accept innings)",
+                "answer": "Baseball divides a game into these. A major-league game is scheduled for nine, and each one gives both sides a turn to bat.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Classic Toys",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Classic Toys",
+                "question": "What is a hula hoop?",
+                "answer": "Kids keep this large plastic ring twirling around the waist by wiggling.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Classic Toys",
+                "question": "What is a jump rope?",
+                "answer": "You swing this cord under your feet and hop over it, sometimes while chanting a rhyme.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Classic Toys",
+                "question": "What is a yo-yo?",
+                "answer": "This toy is a round weight on a string. A flick sends it out, and a tug brings it back to the hand.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Classic Toys",
+                "question": "What are marbles?",
+                "answer": "Players flick these small glass balls at one another inside a ring on the ground.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Classic Toys",
+                "question": "What is a Frisbee? (accept flying disc or flying disk)",
+                "answer": "Friends toss this plastic saucer and catch it while it glides.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Color Mix",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Color Mix",
+                "question": "What is purple?",
+                "answer": "Mixing red paint with blue paint produces this hue.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Color Mix",
+                "question": "What is brown?",
+                "answer": "Chocolate and many tree trunks share this hue.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Color Mix",
+                "question": "What is gray? (accept grey)",
+                "answer": "Mixing black paint with white paint produces this hue. Elephants are often this shade.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Color Mix",
+                "question": "What is indigo?",
+                "answer": "This deep blue-violet hue sits between blue and violet in a rainbow.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Color Mix",
+                "question": "What are the secondary colors?",
+                "answer": "In painting, green, orange, and violet form this set. Each one is mixed from two of red, yellow, and blue.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Solid Shapes",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Solid Shapes",
+                "question": "What is a rectangle?",
+                "answer": "This flat shape has four sides and four square corners, and the opposite sides match. Many doors have this outline.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Solid Shapes",
+                "question": "What is a cube?",
+                "answer": "This solid has six square faces, like many building blocks.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Solid Shapes",
+                "question": "What is a cone?",
+                "answer": "This solid has a circular base and narrows to a point, like a party hat.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Solid Shapes",
+                "question": "What is a pentagon?",
+                "answer": "This flat shape has five sides. The famous five-sided office building in Arlington, Virginia, is named for it.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Solid Shapes",
+                "question": "What is symmetry?",
+                "answer": "A shape has this when one side mirrors the other, as with a butterfly's two wings.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Food Groups",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Food Groups",
+                "question": "What is dairy?",
+                "answer": "Milk, cheese, and yogurt belong to this food group.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Food Groups",
+                "question": "What is a vegetable?",
+                "answer": "Carrots, broccoli, and spinach belong to this food group.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Food Groups",
+                "question": "What is a grain?",
+                "answer": "Bread, rice, and oats belong to this food group, and they come from the seeds of grasses.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Food Groups",
+                "question": "What is protein?",
+                "answer": "Meat, beans, eggs, and nuts supply plenty of this nutrient, which helps build muscle.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Food Groups",
+                "question": "What is a vitamin?",
+                "answer": "The body needs these nutrients in small amounts. Oranges are famous for the one labeled C.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Ten Events",
+      "question": "What is the decathlon?",
+      "answer": "This track-and-field contest packs ten events into two days. At the Olympics, the men's all-around title is decided by it.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
