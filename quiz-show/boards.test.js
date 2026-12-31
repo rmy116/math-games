@@ -568,16 +568,17 @@ test("Kids 1-10 do not repeat a question or answer", () => {
   assert.equal(fresh.length, 610);
 });
 
-/* December Thirtieth Game One. Half kids, half teens in each round.
+/* December Thirtieth Game One and Game Two. Half kids, half teens in each round.
    Same strict rules as Kids 1-10: bonus only in the bottom four rows,
    no response word in the clue (including a compound piece), no sibling
    answer inside another clue in the same round, and no repeated question
    or answer against the other boards. */
 const DEC30 = [
   ["december-30-game-1.json", "Mixed"],
+  ["december-30-game-2.json", "Mixed"],
 ];
 
-test("December Thirtieth Game One matches the schema and is registered", () => {
+test("December Thirtieth games match the schema and are registered", () => {
   const index = read("index.json");
   const listed = new Map(index.games.map((g) => [g.file, g]));
   for (const [file, audience] of DEC30) {
@@ -635,7 +636,7 @@ test("December Thirtieth Game One matches the schema and is registered", () => {
   }
 });
 
-test("December Thirtieth Game One keeps response words out of the clue", () => {
+test("December Thirtieth games keep response words out of the clue", () => {
   for (const [file] of DEC30) {
     const g = read(file);
     const own = [];
@@ -660,7 +661,7 @@ test("December Thirtieth Game One keeps response words out of the clue", () => {
   }
 });
 
-test("December Thirtieth Game One does not repeat a question or answer", () => {
+test("December Thirtieth games do not repeat a question or answer", () => {
   const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "index.json");
   const names = DEC30.map(([file]) => file);
   const prior = files.filter((f) => !names.includes(f)).flatMap((f) => cluesOf(read(f), f));
@@ -697,5 +698,5 @@ test("December Thirtieth Game One does not repeat a question or answer", () => {
     seenA.add(a);
     seenCore.add(k);
   }
-  assert.equal(fresh.length, 61);
+  assert.equal(fresh.length, 122);
 });

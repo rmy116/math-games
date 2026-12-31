@@ -139,6 +139,11 @@
       "file": "december-30-game-1.json",
       "title": "December Thirtieth Game One",
       "audience": "Mixed"
+    },
+    {
+      "file": "december-30-game-2.json",
+      "title": "December Thirtieth Game Two",
+      "audience": "Mixed"
     }
   ]
 }

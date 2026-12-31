@@ -1,0 +1,685 @@
+{
+  "title": "December Thirtieth Game Two",
+  "audience": "Mixed",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Backyard Beasts (Kids)",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Backyard Beasts (Kids)",
+                "question": "What is a beaver?",
+                "answer": "This mammal gnaws trees with orange teeth and blocks a stream with a dam of sticks.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Backyard Beasts (Kids)",
+                "question": "What is a porcupine?",
+                "answer": "This animal is covered in sharp quills, and it does not launch them.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Backyard Beasts (Kids)",
+                "question": "What is a sea otter?",
+                "answer": "This marine mammal floats on its back and cracks shellfish on its chest with a stone.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Backyard Beasts (Kids)",
+                "question": "What is a red panda?",
+                "answer": "This tree-dwelling mammal from the Himalayas has a ringed tail and an extra thumb-like wrist bone, and it is not a bear.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Backyard Beasts (Kids)",
+                "question": "What is a lynx?",
+                "answer": "This wild cat has tufted ears and wide furry paws suited to cold, soft ground.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Hit Parade (Teens)",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Hit Parade (Teens)",
+                "question": "What is Sweet Caroline?",
+                "answer": "Neil Diamond's 1969 sing-along brings crowds to their feet, answering the chorus with a chant of so good.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Hit Parade (Teens)",
+                "question": "What is Billie Jean?",
+                "answer": "Michael Jackson's 1983 single insists the kid is not his son, over a restless bass riff.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Hit Parade (Teens)",
+                "question": "What is Bohemian Rhapsody?",
+                "answer": "Queen's 1975 suite has an operatic section that names Galileo and a headbanging ending.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Hit Parade (Teens)",
+                "question": "What is Blinding Lights?",
+                "answer": "The Weeknd's 2019 single, built on bright synthesizers, is about moving through a city after dark with eyes stinging from the glare.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Hit Parade (Teens)",
+                "question": "What is Anti-Hero?",
+                "answer": "Taylor Swift's 2022 single from Midnights admits it's me, hi, I'm the problem.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Sidekick Squad (Kids)",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Sidekick Squad (Kids)",
+                "question": "Who is Donkey?",
+                "answer": "This talkative animal pals around with a green ogre who wants his swamp back.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Sidekick Squad (Kids)",
+                "question": "Who is Groot?",
+                "answer": "This tree-like Guardian can say only a three-word sentence and can return from a tiny sprig.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Sidekick Squad (Kids)",
+                "question": "Who is Chewbacca?",
+                "answer": "This tall Wookiee co-pilot growls, wears a bandolier, and flies beside Han Solo.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Sidekick Squad (Kids)",
+                "question": "Who is Puss in Boots?",
+                "answer": "This swashbuckling cat wears a feathered hat and footwear and fences with a sword.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Sidekick Squad (Kids)",
+                "question": "Who is Samwise Gamgee?",
+                "answer": "This loyal gardener carries a companion up a volcano near the end of a famous quest.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Page Turners (Teens)",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Page Turners (Teens)",
+                "question": "What is Charlotte's Web?",
+                "answer": "A spider writes words in her silk to save a pig named Wilbur in this children's novel.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Page Turners (Teens)",
+                "question": "What is The Hobbit?",
+                "answer": "Bilbo Baggins is hired as a burglar in this novel that comes before a longer ring saga.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Page Turners (Teens)",
+                "question": "What is Holes?",
+                "answer": "In Louis Sachar's novel, a boy named Stanley is sent to a desert camp to dig because of a family curse.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Page Turners (Teens)",
+                "question": "What is The Giver?",
+                "answer": "In Lois Lowry's novel, a boy named Jonas learns his community has removed color and real memory.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Page Turners (Teens)",
+                "question": "What is Fahrenheit 451?",
+                "answer": "In Ray Bradbury's novel, firemen burn books in a future where reading is forbidden.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Snack Shack (Kids)",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Snack Shack (Kids)",
+                "question": "What is a popsicle?",
+                "answer": "This frozen treat is flavored ice on a stick.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Snack Shack (Kids)",
+                "question": "What is a cupcake?",
+                "answer": "This small bakery item is baked in a fluted paper liner and often finished with frosting.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Snack Shack (Kids)",
+                "question": "What is a waffle?",
+                "answer": "This breakfast item is cooked between two hot patterned plates, and its squares hold syrup.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Snack Shack (Kids)",
+                "question": "What is a snow cone?",
+                "answer": "This treat is shaved ice mounded in a paper holder and soaked with brightly colored syrup.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Snack Shack (Kids)",
+                "question": "What is a cannoli?",
+                "answer": "This Italian pastry tube is fried, then filled with ricotta.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Plug In (Teens)",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Plug In (Teens)",
+                "question": "What is Wi-Fi?",
+                "answer": "This wireless technology lets devices join a local network using radio waves, often at home.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Plug In (Teens)",
+                "question": "What is a QR code?",
+                "answer": "This square pattern of black modules can be scanned by a phone camera to open a link.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Plug In (Teens)",
+                "question": "What is Bluetooth?",
+                "answer": "This short-range radio standard, named for a Viking king, connects headphones without cables.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Plug In (Teens)",
+                "question": "What is USB?",
+                "answer": "This common plug standard connects keyboards, drives, and chargers to a computer, in both an older rectangular shape and a smaller oval one.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Plug In (Teens)",
+                "question": "What is a motherboard?",
+                "answer": "This main circuit panel holds the processor, memory, and the slots that connect a computer's parts.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Kitchen Lab (Kids)",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Kitchen Lab (Kids)",
+                "question": "What is gelatin? (accept Jell-O)",
+                "answer": "This protein from animal collagen makes jiggly desserts set as they cool.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Kitchen Lab (Kids)",
+                "question": "What is gluten?",
+                "answer": "These proteins in wheat dough form a stretchy network that traps gas so bread can rise.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Kitchen Lab (Kids)",
+                "question": "What is umami?",
+                "answer": "This savory taste, one of five basic tastes, comes from glutamate and is strong in soy sauce and aged cheese.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Kitchen Lab (Kids)",
+                "question": "What is an emulsion?",
+                "answer": "This mixture keeps tiny droplets of oil suspended in water, as in mayonnaise.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Kitchen Lab (Kids)",
+                "question": "What is a molecule?",
+                "answer": "This is the smallest unit of a substance that still has that substance's properties, made of atoms bonded together.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "Great Wonders (Teens)",
+            "clues": [
+              {
+                "row": 37,
+                "category": "Great Wonders (Teens)",
+                "question": "What is Mount Fuji?",
+                "answer": "This snow-capped volcano on Honshu is Japan's highest peak and a sacred symbol.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "Great Wonders (Teens)",
+                "question": "What is the Panama Canal?",
+                "answer": "This waterway, opened in 1914, cuts across a Central American isthmus and links the Atlantic and Pacific.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "Great Wonders (Teens)",
+                "question": "What is Angel Falls?",
+                "answer": "This cascade in Venezuela drops off Auyán-tepui, a flat-topped peak, and is the world's tallest uninterrupted drop.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "Great Wonders (Teens)",
+                "question": "What is the Suez Canal?",
+                "answer": "This sea-level waterway in Egypt, opened in 1869, links the Mediterranean with the sea that separates Africa from the Arabian Peninsula.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "Great Wonders (Teens)",
+                "question": "What is K2?",
+                "answer": "This peak in the Karakoram, on the Pakistan-China border, is the second-highest on Earth.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Toon Legends (Kids)",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Toon Legends (Kids)",
+                "question": "Who is Simba?",
+                "answer": "This lion cub is heir to a savanna pride and later faces an uncle who seized the throne.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Toon Legends (Kids)",
+                "question": "Who is Ariel?",
+                "answer": "This mermaid princess trades her voice for a pair of legs so she can walk on land.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Toon Legends (Kids)",
+                "question": "Who is Po?",
+                "answer": "This dumpling-loving panda trains in kung fu and is named the Dragon Warrior.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Toon Legends (Kids)",
+                "question": "Who is Sulley? (accept Sullivan)",
+                "answer": "This big furry blue monster with purple spots works where screams are collected and befriends a tiny girl named Boo.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Toon Legends (Kids)",
+                "question": "Who is Toothless?",
+                "answer": "This black dragon befriends a Viking boy named Hiccup and flies with a prosthetic tail fin.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Lab Bench (Teens)",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Lab Bench (Teens)",
+                "question": "What is density?",
+                "answer": "This measure compares how much mass an object has with the space it takes up, and it helps explain why a wooden log floats.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Lab Bench (Teens)",
+                "question": "What is an inclined plane?",
+                "answer": "This simple machine is a flat slanted surface, like a ramp, that makes lifting easier.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Lab Bench (Teens)",
+                "question": "What is a mitochondrion? (accept mitochondria)",
+                "answer": "This organelle is often called the powerhouse of the cell because it releases energy from food.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Lab Bench (Teens)",
+                "question": "What is the Doppler effect?",
+                "answer": "The pitch of a siren changes as it passes you because motion squeezes or stretches the waves.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Lab Bench (Teens)",
+                "question": "What is absolute zero?",
+                "answer": "This is the coldest possible temperature, written as 0 on the kelvin scale, where particle motion is at a minimum.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Rule Book (Kids)",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Rule Book (Kids)",
+                "question": "What is a layup?",
+                "answer": "In basketball, this close shot is banked in or dropped in after a step or two toward the hoop.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Rule Book (Kids)",
+                "question": "What is a punt?",
+                "answer": "In American football, a player drops the ball and kicks it before it touches the ground, often on fourth down.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Rule Book (Kids)",
+                "question": "What is a red card?",
+                "answer": "In soccer, the referee holds up a stop-sign-colored rectangle and the player must leave the match.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Rule Book (Kids)",
+                "question": "What is an alley-oop?",
+                "answer": "In basketball, one player throws the ball near the hoop and a teammate catches it in the air to score.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Rule Book (Kids)",
+                "question": "What is a grand slam?",
+                "answer": "In baseball, this homer comes with every base occupied, so four runs score.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Legend & Lore (Teens)",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Legend & Lore (Teens)",
+                "question": "What is the Trojan Horse?",
+                "answer": "Greek soldiers hid inside this wooden gift so they could sneak into their enemies' walled city after a decade-long siege.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Legend & Lore (Teens)",
+                "question": "What is the Parthenon?",
+                "answer": "This temple to Athena stands on the Acropolis in Athens and was built in the 5th century BCE.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Legend & Lore (Teens)",
+                "question": "Who is Johnny Appleseed? (accept John Chapman)",
+                "answer": "This American folk hero walked the frontier planting orchards that would feed later settlers.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Legend & Lore (Teens)",
+                "question": "Who is Rip Van Winkle?",
+                "answer": "In Washington Irving's tale, this man sleeps for twenty years in the Catskills and wakes to a changed world.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Legend & Lore (Teens)",
+                "question": "Who is Sherlock Holmes?",
+                "answer": "This London detective lives at 221B Baker Street and is assisted by a doctor named Watson.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Cozy Cup",
+      "question": "What is hot cocoa? (accept hot chocolate)",
+      "answer": "This warm mug is milk heated with powder from roasted cacao, and people often float mini marshmallows on top.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
