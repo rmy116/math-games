@@ -567,3 +567,135 @@ test("Kids 1-10 do not repeat a question or answer", () => {
   }
   assert.equal(fresh.length, 610);
 });
+
+/* December Thirtieth Game One. Half kids, half teens in each round.
+   Same strict rules as Kids 1-10: bonus only in the bottom four rows,
+   no response word in the clue (including a compound piece), no sibling
+   answer inside another clue in the same round, and no repeated question
+   or answer against the other boards. */
+const DEC30 = [
+  ["december-30-game-1.json", "Mixed"],
+];
+
+test("December Thirtieth Game One matches the schema and is registered", () => {
+  const index = read("index.json");
+  const listed = new Map(index.games.map((g) => [g.file, g]));
+  for (const [file, audience] of DEC30) {
+    const g = read(file);
+    const line = listed.get(file);
+    assert.ok(line, file + " is missing from games/index.json");
+    assert.equal(line.title, g.title);
+    assert.equal(line.audience, audience);
+    assert.equal(g.audience, audience);
+    assert.equal(g.game.rounds.first.cats.length, 6);
+    assert.equal(g.game.rounds.second.cats.length, 6);
+    const ids = [];
+    let row = 2;
+    for (const rd of ["first", "second"]) {
+      const prefix = rd === "first" ? "f" : "s";
+      const top = POINTS[rd][0];
+      const bottom = new Set(POINTS[rd].slice(1));
+      const names = g.game.rounds[rd].cats.map((cat) => cat.name);
+      assert.equal(names.filter((n) => /\(Kids\)/.test(n)).length, 3, file + " " + rd + " kids");
+      assert.equal(names.filter((n) => /\(Teens\)/.test(n)).length, 3, file + " " + rd + " teens");
+      const flat = [];
+      g.game.rounds[rd].cats.forEach((cat, col) => {
+        assert.equal(cat.clues.length, 5, cat.name);
+        cat.clues.forEach((c, i) => {
+          flat.push(c);
+          assert.equal(c.points, POINTS[rd][i], cat.name + " " + c.points);
+          assert.equal(c.row, row);
+          assert.equal(c.id, prefix + (col * 5 + i));
+          assert.equal(c.category, cat.name);
+          assert.ok(c.bonus === "" || c.bonus === "Y" || c.bonus === "N", c.id + " bonus");
+          assert.equal(c.media, "");
+          assert.match(c.question, /^(What|Who) /);
+          assert.ok(c.answer.length > 12, c.id);
+          if (c.points === top) assert.equal(c.bonus, "N", file + " " + c.id + " is the top clue and must never be a bonus");
+          if (c.bonus === "Y") assert.ok(bottom.has(c.points), file + " " + c.id + " bonus is not in the bottom four rows");
+          ids.push(c.id);
+          row += 1;
+        });
+      });
+      const marked = flat.filter((c) => c.bonus === "Y");
+      const eligible = marked.length ? marked : flat.filter((c) => c.bonus !== "N");
+      assert.ok(eligible.length >= 1, file + " " + rd + " has no bonus");
+      for (const c of eligible) {
+        assert.ok(bottom.has(c.points), file + " " + rd + " " + c.id + " worth " + c.points + " can become a bonus outside the bottom four rows");
+      }
+    }
+    assert.equal(new Set(ids).size, 60);
+    assert.equal(g.game.final.row, 62);
+    assert.equal(g.game.final.id, "final");
+    assert.equal(g.game.final.bonus, "");
+    assert.equal(g.game.final.media, "");
+    assert.ok(g.game.final.category);
+    assert.match(g.game.final.question, /^(What|Who) /);
+    assert.ok(g.game.final.answer.length > 12);
+  }
+});
+
+test("December Thirtieth Game One keeps response words out of the clue", () => {
+  for (const [file] of DEC30) {
+    const g = read(file);
+    const own = [];
+    for (const rd of ["first", "second"]) {
+      const round = [];
+      for (const cat of g.game.rounds[rd].cats) for (const c of cat.clues) round.push(c);
+      for (const c of round) {
+        const hits = leakedWords(c.question, c.answer).concat(compoundHits(c.question, c.answer));
+        assert.deepEqual(hits, [], file + " leaks " + hits.join(", ") + " in: " + c.question);
+        for (const o of round) {
+          if (o === c) continue;
+          const cross = leakedWords(o.question, c.answer).concat(compoundHits(o.question, c.answer));
+          assert.deepEqual(cross, [], file + " " + rd + " cross leak " + cross.join(", ") + " from " + o.question + " into " + c.question);
+        }
+        own.push(c);
+      }
+    }
+    const fin = g.game.final;
+    const fhits = leakedWords(fin.question, fin.answer).concat(compoundHits(fin.question, fin.answer));
+    assert.deepEqual(fhits, [], file + " final leaks " + fhits.join(", "));
+    assert.equal(own.length, 60);
+  }
+});
+
+test("December Thirtieth Game One does not repeat a question or answer", () => {
+  const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "index.json");
+  const names = DEC30.map(([file]) => file);
+  const prior = files.filter((f) => !names.includes(f)).flatMap((f) => cluesOf(read(f), f));
+  const fresh = names.flatMap((f) => cluesOf(read(f), f));
+  const oldQ = new Set(prior.map((c) => norm(c.q)));
+  const oldA = new Set(prior.map((c) => norm(c.a)));
+  const oldCore = new Set(prior.map((c) => core(c.q)));
+  const oldVariant = new Set(prior.flatMap((c) => variantKeys(c.q)));
+  const seenQ = new Set();
+  const seenA = new Set();
+  const seenCore = new Set();
+  const seenVariant = new Set();
+  for (const c of fresh) {
+    const q = norm(c.q);
+    const a = norm(c.a);
+    const k = core(c.q);
+    assert.equal(oldQ.has(q), false, "question already used: " + c.q);
+    assert.equal(oldA.has(a), false, "answer already used: " + c.a);
+    assert.equal(oldCore.has(k), false, "same response as an existing clue: " + c.q);
+    assert.equal(seenQ.has(q), false, "duplicate question: " + c.q);
+    assert.equal(seenA.has(a), false, "duplicate answer: " + c.a);
+    assert.equal(seenCore.has(k), false, "duplicate response: " + c.q);
+    for (const alt of altCores(c.q)) {
+      assert.equal(oldCore.has(alt), false, "accepted alternate already used: " + alt);
+      assert.equal(seenCore.has(alt), false, "duplicate accepted alternate: " + alt);
+      seenCore.add(alt);
+    }
+    for (const v of variantKeys(c.q)) {
+      assert.equal(oldVariant.has(v), false, "variant of an existing response: " + v + " in " + c.q);
+      assert.equal(seenVariant.has(v), false, "variant repeats another new response: " + v + " in " + c.q);
+      seenVariant.add(v);
+    }
+    seenQ.add(q);
+    seenA.add(a);
+    seenCore.add(k);
+  }
+  assert.equal(fresh.length, 61);
+});

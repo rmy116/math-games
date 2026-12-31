@@ -1,0 +1,685 @@
+{
+  "title": "December Thirtieth Game One",
+  "audience": "Mixed",
+  "game": {
+    "rounds": {
+      "first": {
+        "cats": [
+          {
+            "name": "Wild Neighbors (Kids)",
+            "clues": [
+              {
+                "row": 2,
+                "category": "Wild Neighbors (Kids)",
+                "question": "What is a quokka?",
+                "answer": "This small Australian marsupial seems to smile and lives on a few islands, including Rottnest.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f0"
+              },
+              {
+                "row": 3,
+                "category": "Wild Neighbors (Kids)",
+                "question": "What is a kookaburra?",
+                "answer": "This Australian bird's call sounds like loud human laughter.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f1"
+              },
+              {
+                "row": 4,
+                "category": "Wild Neighbors (Kids)",
+                "question": "What is an okapi?",
+                "answer": "This shy African mammal has striped legs and is the closest living cousin of the tallest land animal.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f2"
+              },
+              {
+                "row": 5,
+                "category": "Wild Neighbors (Kids)",
+                "question": "What is a tapir?",
+                "answer": "This mammal has a short flexible snout and lives in forests of Central America, South America, and Southeast Asia.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f3"
+              },
+              {
+                "row": 6,
+                "category": "Wild Neighbors (Kids)",
+                "question": "What is a pangolin?",
+                "answer": "This shy mammal wears overlapping hard scales and rolls into a ball when scared.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f4"
+              }
+            ]
+          },
+          {
+            "name": "Road Signs & Permit (Teens)",
+            "clues": [
+              {
+                "row": 7,
+                "category": "Road Signs & Permit (Teens)",
+                "question": "What is yield?",
+                "answer": "In the United States, a downward-pointing triangular placard, red and white, tells you to let other traffic go first.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f5"
+              },
+              {
+                "row": 8,
+                "category": "Road Signs & Permit (Teens)",
+                "question": "What is a roundabout?",
+                "answer": "At this circular intersection in the United States, traffic moves counterclockwise, and entering drivers let autos already inside go first.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f6"
+              },
+              {
+                "row": 9,
+                "category": "Road Signs & Permit (Teens)",
+                "question": "What is a learner's permit? (accept an instruction permit)",
+                "answer": "In the United States, this card lets a new driver practice operating an auto, but it is not a full license, and an already-licensed person must ride along.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f7"
+              },
+              {
+                "row": 10,
+                "category": "Road Signs & Permit (Teens)",
+                "question": "What is a crossbuck?",
+                "answer": "This white X-shaped placard stands where a road meets railroad tracks and means a train has priority.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f8"
+              },
+              {
+                "row": 11,
+                "category": "Road Signs & Permit (Teens)",
+                "question": "What is a solid yellow line?",
+                "answer": "In the United States, when an unbroken stripe the color of a school bus lies on your side of the center, you may not go around another auto.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f9"
+              }
+            ]
+          },
+          {
+            "name": "Toon Heroes (Kids)",
+            "clues": [
+              {
+                "row": 12,
+                "category": "Toon Heroes (Kids)",
+                "question": "Who is Elsa?",
+                "answer": "This queen can create ice and snow, rules Arendelle, and has a sister named Anna.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f10"
+              },
+              {
+                "row": 13,
+                "category": "Toon Heroes (Kids)",
+                "question": "Who is Dory?",
+                "answer": "This forgetful blue tang helps a clownfish father search the ocean for his missing son.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f11"
+              },
+              {
+                "row": 14,
+                "category": "Toon Heroes (Kids)",
+                "question": "Who is Stitch?",
+                "answer": "This blue alien experiment, numbered 626, is adopted in Hawaii and loves causing chaos.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f12"
+              },
+              {
+                "row": 15,
+                "category": "Toon Heroes (Kids)",
+                "question": "Who is Mirabel?",
+                "answer": "This young woman from a magical Colombian family is the only one without a special gift.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f13"
+              },
+              {
+                "row": 16,
+                "category": "Toon Heroes (Kids)",
+                "question": "Who is Baymax?",
+                "answer": "This inflatable robot caregiver will scan you and was built by a young inventor named Tadashi.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f14"
+              }
+            ]
+          },
+          {
+            "name": "Chart Choruses (Teens)",
+            "clues": [
+              {
+                "row": 17,
+                "category": "Chart Choruses (Teens)",
+                "question": "What is Shake It Off?",
+                "answer": "Taylor Swift's 2014 single tells listeners to ignore critics and keep dancing.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f15"
+              },
+              {
+                "row": 18,
+                "category": "Chart Choruses (Teens)",
+                "question": "What is Bad Guy?",
+                "answer": "Billie Eilish's 2019 hit opens with a whispered duh and a bouncy bass riff.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f16"
+              },
+              {
+                "row": 19,
+                "category": "Chart Choruses (Teens)",
+                "question": "What is Levitating?",
+                "answer": "Dua Lipa's 2020 disco-pop single says she is floating above the floor, and it is on the album Future Nostalgia.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f17"
+              },
+              {
+                "row": 20,
+                "category": "Chart Choruses (Teens)",
+                "question": "What is As It Was?",
+                "answer": "Harry Styles's 2022 single spent 15 weeks at number one on the Billboard Hot 100 and looks back at life after a breakup.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f18"
+              },
+              {
+                "row": 21,
+                "category": "Chart Choruses (Teens)",
+                "question": "What is Flowers?",
+                "answer": "Miley Cyrus's 2023 ballad says she can buy herself a bouquet.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f19"
+              }
+            ]
+          },
+          {
+            "name": "Fair Treats (Kids)",
+            "clues": [
+              {
+                "row": 22,
+                "category": "Fair Treats (Kids)",
+                "question": "What is a churro?",
+                "answer": "This fair pastry is a ridged stick of fried dough dusted with cinnamon sugar.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f20"
+              },
+              {
+                "row": 23,
+                "category": "Fair Treats (Kids)",
+                "question": "What is a funnel cake?",
+                "answer": "This fair dessert is batter poured into hot oil in a spiral and topped with powdered sugar.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f21"
+              },
+              {
+                "row": 24,
+                "category": "Fair Treats (Kids)",
+                "question": "What is a corn dog?",
+                "answer": "This fair food is a frankfurter dipped in batter and fried on a stick.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f22"
+              },
+              {
+                "row": 25,
+                "category": "Fair Treats (Kids)",
+                "question": "What is caramel?",
+                "answer": "This sweet is made by heating sugar until it browns, and it often coats apples on a stick.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f23"
+              },
+              {
+                "row": 26,
+                "category": "Fair Treats (Kids)",
+                "question": "What is fudge?",
+                "answer": "This dense candy is cooked from sugar, butter, and milk, and cocoa versions are a fair classic.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f24"
+              }
+            ]
+          },
+          {
+            "name": "Button Mashers (Teens)",
+            "clues": [
+              {
+                "row": 27,
+                "category": "Button Mashers (Teens)",
+                "question": "What is Tetris?",
+                "answer": "Falling blocks must be rotated to finish full horizontal rows in this puzzle game designed by Alexey Pajitnov in 1984.",
+                "media": "",
+                "bonus": "N",
+                "points": 100,
+                "id": "f25"
+              },
+              {
+                "row": 28,
+                "category": "Button Mashers (Teens)",
+                "question": "What is Pac-Man?",
+                "answer": "In this 1980 arcade game, a chomping hero munches dots in a maze while fleeing four colorful ghosts.",
+                "media": "",
+                "bonus": "",
+                "points": 200,
+                "id": "f26"
+              },
+              {
+                "row": 29,
+                "category": "Button Mashers (Teens)",
+                "question": "What is Kirby?",
+                "answer": "This ball-shaped pink hero inhales foes in a Nintendo series that began in 1992, and in most of those games he copies what they can do.",
+                "media": "",
+                "bonus": "",
+                "points": 300,
+                "id": "f27"
+              },
+              {
+                "row": 30,
+                "category": "Button Mashers (Teens)",
+                "question": "What is Splatoon?",
+                "answer": "In this Nintendo series, Inklings shoot colored ink to claim territory.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "f28"
+              },
+              {
+                "row": 31,
+                "category": "Button Mashers (Teens)",
+                "question": "What is Celeste?",
+                "answer": "This 2018 indie platformer is a climb up a mountain while the heroine faces a darker version of herself.",
+                "media": "",
+                "bonus": "",
+                "points": 500,
+                "id": "f29"
+              }
+            ]
+          }
+        ]
+      },
+      "second": {
+        "cats": [
+          {
+            "name": "Once Upon a Time (Kids)",
+            "clues": [
+              {
+                "row": 32,
+                "category": "Once Upon a Time (Kids)",
+                "question": "Who is Tinker Bell?",
+                "answer": "This tiny fairy from Neverland sprinkles pixie dust so children can fly, and she pals around with a boy who refuses to grow up.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s0"
+              },
+              {
+                "row": 33,
+                "category": "Once Upon a Time (Kids)",
+                "question": "Who is Captain Hook?",
+                "answer": "This pirate fears a crocodile that swallowed a ticking clock and sails a ship called the Jolly Roger.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s1"
+              },
+              {
+                "row": 34,
+                "category": "Once Upon a Time (Kids)",
+                "question": "Who is Robin Hood?",
+                "answer": "This outlaw, dressed in green, gives to the poor what he takes from the rich and lives in Sherwood Forest.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s2"
+              },
+              {
+                "row": 35,
+                "category": "Once Upon a Time (Kids)",
+                "question": "Who is Mulan?",
+                "answer": "This young woman disguises herself as a soldier so she can take her father's place in the army.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s3"
+              },
+              {
+                "row": 36,
+                "category": "Once Upon a Time (Kids)",
+                "question": "Who is Baba Yaga?",
+                "answer": "This witch from Russian folk tales lives in a hut that stands on chicken legs.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s4"
+              }
+            ]
+          },
+          {
+            "name": "World Capitals (Teens)",
+            "clues": [
+              {
+                "row": 37,
+                "category": "World Capitals (Teens)",
+                "question": "What is Wellington?",
+                "answer": "This windy harbor city at the southern end of the North Island is the capital of New Zealand.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s5"
+              },
+              {
+                "row": 38,
+                "category": "World Capitals (Teens)",
+                "question": "What is Lisbon?",
+                "answer": "This hilly port city on the Tagus River is the capital of Portugal.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s6"
+              },
+              {
+                "row": 39,
+                "category": "World Capitals (Teens)",
+                "question": "What is Nairobi?",
+                "answer": "This high-altitude city is the capital of Kenya and a main gateway to East African savannas.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s7"
+              },
+              {
+                "row": 40,
+                "category": "World Capitals (Teens)",
+                "question": "What is Helsinki?",
+                "answer": "This city on the Gulf of Finland, an arm of the Baltic Sea, is the capital of Finland.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s8"
+              },
+              {
+                "row": 41,
+                "category": "World Capitals (Teens)",
+                "question": "What is Reykjavik?",
+                "answer": "This northernmost capital of a sovereign country sits in Iceland and is warmed by geothermal heat.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s9"
+              }
+            ]
+          },
+          {
+            "name": "Space Lab (Kids)",
+            "clues": [
+              {
+                "row": 42,
+                "category": "Space Lab (Kids)",
+                "question": "What is a meteor?",
+                "answer": "This bright streak appears when a speck from space burns up in Earth's atmosphere.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s10"
+              },
+              {
+                "row": 43,
+                "category": "Space Lab (Kids)",
+                "question": "What is a solar eclipse?",
+                "answer": "This event happens when the Moon passes between Earth and the Sun and blocks the Sun's bright face.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s11"
+              },
+              {
+                "row": 44,
+                "category": "Space Lab (Kids)",
+                "question": "What is a nebula?",
+                "answer": "This huge cloud of gas and dust in space can collapse and form objects that later shine on their own.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s12"
+              },
+              {
+                "row": 45,
+                "category": "Space Lab (Kids)",
+                "question": "What is a light-year?",
+                "answer": "This unit measures distance, not time: it equals how far a ray travels while Earth completes one lap around the Sun.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s13"
+              },
+              {
+                "row": 46,
+                "category": "Space Lab (Kids)",
+                "question": "What is a supernova?",
+                "answer": "This enormous explosion can mark the violent death of a massive sun and briefly outshine a whole crowd of ordinary suns.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s14"
+              }
+            ]
+          },
+          {
+            "name": "Ref Calls (Teens)",
+            "clues": [
+              {
+                "row": 47,
+                "category": "Ref Calls (Teens)",
+                "question": "What is a slam dunk?",
+                "answer": "In basketball, this shot sends the ball down through the hoop with a hand above the rim.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s15"
+              },
+              {
+                "row": 48,
+                "category": "Ref Calls (Teens)",
+                "question": "What is a deuce?",
+                "answer": "In tennis, this score means both sides have reached 40, and a player must win the next two points in a row.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s16"
+              },
+              {
+                "row": 49,
+                "category": "Ref Calls (Teens)",
+                "question": "What is a penalty kick?",
+                "answer": "In soccer, this restart from a marked spot follows a foul inside the box, and only the goalkeeper may try to stop the shot.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s17"
+              },
+              {
+                "row": 50,
+                "category": "Ref Calls (Teens)",
+                "question": "What is a yellow card?",
+                "answer": "In soccer, the referee holds up a school-bus-colored rectangle as a caution, and a second one sends the player off.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s18"
+              },
+              {
+                "row": 51,
+                "category": "Ref Calls (Teens)",
+                "question": "What is a triple-double?",
+                "answer": "In basketball, this stat means totals of ten or more in three different categories, such as scoring, rebounding, and assisting, in a single game.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s19"
+              }
+            ]
+          },
+          {
+            "name": "Make a Joyful Noise (Kids)",
+            "clues": [
+              {
+                "row": 52,
+                "category": "Make a Joyful Noise (Kids)",
+                "question": "What is a ukulele?",
+                "answer": "This small Hawaiian instrument has four strings and is strummed like a much larger six-string cousin.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s20"
+              },
+              {
+                "row": 53,
+                "category": "Make a Joyful Noise (Kids)",
+                "question": "What is a harmonica?",
+                "answer": "This pocket-size mouth instrument uses metal reeds, and you change the note by blowing out or pulling air in.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s21"
+              },
+              {
+                "row": 54,
+                "category": "Make a Joyful Noise (Kids)",
+                "question": "What is a banjo?",
+                "answer": "This instrument has a round body covered by a drumhead, a long neck with strings, and a central place in bluegrass.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s22"
+              },
+              {
+                "row": 55,
+                "category": "Make a Joyful Noise (Kids)",
+                "question": "What is an accordion?",
+                "answer": "This instrument has a folding air chamber you squeeze, plus a keyboard or buttons, and metal reeds that sound when air moves.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s23"
+              },
+              {
+                "row": 56,
+                "category": "Make a Joyful Noise (Kids)",
+                "question": "What are bagpipes?",
+                "answer": "These instruments store air in a flexible sack and send it through reeded tubes, and they are a famous symbol of Scotland.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s24"
+              }
+            ]
+          },
+          {
+            "name": "Olden Days (Teens)",
+            "clues": [
+              {
+                "row": 57,
+                "category": "Olden Days (Teens)",
+                "question": "What is Pompeii?",
+                "answer": "This Roman city was buried under ash when Vesuvius erupted in 79 CE.",
+                "media": "",
+                "bonus": "N",
+                "points": 200,
+                "id": "s25"
+              },
+              {
+                "row": 58,
+                "category": "Olden Days (Teens)",
+                "question": "What is the Magna Carta?",
+                "answer": "This 1215 charter limited an English king's power and was sealed at Runnymede.",
+                "media": "",
+                "bonus": "",
+                "points": 400,
+                "id": "s26"
+              },
+              {
+                "row": 59,
+                "category": "Olden Days (Teens)",
+                "question": "What is the Rosetta Stone?",
+                "answer": "This carved slab, found in 1799, repeats one decree in Greek and in Egyptian scripts, which let scholars read the picture-based writing.",
+                "media": "",
+                "bonus": "",
+                "points": 600,
+                "id": "s27"
+              },
+              {
+                "row": 60,
+                "category": "Olden Days (Teens)",
+                "question": "What is the Silk Road?",
+                "answer": "This ancient network of trade routes linked China with the Mediterranean and carried goods, ideas, and spices.",
+                "media": "",
+                "bonus": "",
+                "points": 800,
+                "id": "s28"
+              },
+              {
+                "row": 61,
+                "category": "Olden Days (Teens)",
+                "question": "What is Lake Baikal?",
+                "answer": "This Siberian body of fresh water is the deepest on Earth and holds more fresh water than any other.",
+                "media": "",
+                "bonus": "",
+                "points": 1000,
+                "id": "s29"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "final": {
+      "row": 62,
+      "category": "Shared Favorite",
+      "question": "What is chocolate?",
+      "answer": "This sweet solid, made from roasted cacao beans, shows up in candy bars and in hot mugs topped with marshmallows.",
+      "media": "",
+      "bonus": "",
+      "id": "final"
+    }
+  }
+}
