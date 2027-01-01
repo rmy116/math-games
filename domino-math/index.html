@@ -71,6 +71,9 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,58px);lette
   display:grid;place-items:center;flex:none;
 }
 .iconbtn svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#muteBtn svg{display:none}
+#muteBtn[aria-pressed="false"] #iconSound{display:block}
+#muteBtn[aria-pressed="true"] #iconMuted{display:block}
 .titleblock{min-width:0}
 .name{font-family:var(--serif);font-size:20px;line-height:1.05}
 .sub{color:var(--muted);font-size:13px;font-weight:700}
@@ -84,24 +87,22 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,58px);lette
 .board-card,.side{
   background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
 }
-.board-card{padding:12px 12px 16px}
+.board-card{padding:18px 12px 14px 18px}
 .status{min-height:22px;margin:0 4px 10px;color:var(--muted);font-size:14.5px;font-weight:650;line-height:1.35}
 .status.warn{color:var(--bad)}
-.board-wrap{display:flex;justify-content:center;overflow:hidden}
+.board-wrap{display:flex;justify-content:center;overflow:visible}
 .board{position:relative;z-index:0;display:grid;touch-action:none}
 .cages{position:absolute;left:0;top:0;z-index:4;pointer-events:none;overflow:visible}
 .cell{position:relative;background:var(--fill);border-radius:10px;outline:1.5px solid var(--edge);outline-offset:-1.5px}
 .cell.bad{outline:2.5px solid var(--bad);box-shadow:inset 0 0 0 3px rgba(184,59,40,.28)}
 .badge{
-  position:absolute;z-index:5;top:3px;left:3px;pointer-events:none;
-  display:grid;place-items:center;padding:0 4px;
-  min-width:calc(var(--cell) * .32);height:calc(var(--cell) * .32);
-  max-height:22px;min-height:16px;
-  border-radius:999px;background:#fff;color:var(--ink);
-  font-weight:800;font-size:clamp(10px,calc(var(--cell) * .2),13px);
-  box-shadow:0 1px 2px rgba(40,30,10,.16);border:1px solid rgba(40,30,10,.06);line-height:1;z-index:6;
+  position:absolute;z-index:6;pointer-events:none;
+  display:grid;place-items:center;padding:0 5px;
+  height:16px;border-radius:999px;background:#fff;color:var(--ink);
+  font-weight:800;font-size:11px;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(40,30,10,.16);border:1px solid rgba(40,30,10,.08);line-height:1;
 }
-.cell.bad .badge{background:var(--bad);color:#fff;border-color:transparent}
+.badge.bad{background:var(--bad);color:#fff;border-color:transparent}
 .domino{
   display:flex;background:linear-gradient(180deg,#fffefb 0%,#f3e7d4 100%);
   border:1.5px solid #cbbba4;border-radius:10px;position:relative;touch-action:none;
@@ -113,9 +114,9 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,58px);lette
 .half{flex:1;display:grid;place-items:center;min-width:0;min-height:0}
 .domino.h .half+.half{box-shadow:inset 2px 0 0 #c3b094}
 .domino.v .half+.half{box-shadow:inset 0 2px 0 #c3b094}
-.pips{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:92%;height:92%}
-.pips i{width:100%;height:100%;background:transparent}
-.pips i.on{background:radial-gradient(circle closest-side,#1c1915 0 62%,transparent 65%)}
+.pips{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:82%;height:82%}
+.pips i{display:grid;place-items:center;min-width:0;min-height:0}
+.pips i.on::before{content:"";width:58%;height:58%;border-radius:50%;background:#1c1915}
 .board .domino{position:absolute;z-index:2;padding:0}
 .board .domino.selected{outline:2.5px solid var(--accent);outline-offset:2px}
 .board .domino.hinted{outline:2.5px solid var(--gold);outline-offset:2px}
@@ -193,6 +194,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,58px);lette
 .mint{--fill:var(--mint);--edge:var(--mint-edge)}
 .rose{--fill:var(--rose);--edge:var(--rose-edge)}
 .sand{--fill:var(--sand);--edge:var(--sand-edge)}
+.plain{--fill:#efe4d4;--edge:#d7cbb8}
 @media (min-width:900px){
   .stage{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
   .side{position:sticky;top:14px}
@@ -290,7 +292,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,58px);lette
       <div class="rule"><i class="swatch sky"><b>≠</b></i><div><b>Not equal</b><span>Every square is different. No repeated pips.</span></div></div>
       <div class="rule"><i class="swatch lilac"><b>&gt;3</b></i><div><b>Greater than</b><span>The pips add up to more than that number.</span></div></div>
       <div class="rule"><i class="swatch butter"><b>&lt;5</b></i><div><b>Less than</b><span>The pips add up to less than that number.</span></div></div>
-      <div class="rule"><i class="swatch sand"></i><div><b>Blank</b><span>No rule. Those squares only need a domino.</span></div></div>
+      <div class="rule"><i class="swatch plain"></i><div><b>Blank</b><span>No rule. Those squares only need a domino.</span></div></div>
     </div>
     <h3>Winning and hints</h3>
     <ol class="steps">

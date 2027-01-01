@@ -186,7 +186,7 @@
     var content = play && play.clientWidth ? play.clientWidth - padL - padR : view - padL - padR;
     if (content < 80) content = view - padL - padR;
     var wide = window.matchMedia('(min-width: 900px)').matches;
-    var chrome = 32;
+    var chrome = 40;
     var availW = content - chrome - (wide ? 314 : 0);
     if (availW > view - padL - padR - chrome - (wide ? 314 : 0)) {
       availW = view - padL - padR - chrome - (wide ? 314 : 0);
@@ -216,17 +216,39 @@
     return '';
   }
 
-  function cornerOf(reg) {
-    var best = null;
-    reg.cells.forEach(function (idx) {
-      var c = S.puzzle.cells[idx];
-      if (!best || c.y < best.y || (c.y === best.y && c.x < best.x)) best = c;
-    });
-    return best ? best.x + ',' + best.y : '';
+  function badgeHitsPip(x, y, w, h) {
+    var cell = S.metrics.cell, gap = S.metrics.gap, stride = cell + gap;
+    var L = x, T = y, R = x + w, B = y + h;
+    for (var i = 0; i < S.puzzle.cells.length; i++) {
+      var c = S.puzzle.cells[i];
+      var cL = c.x * stride + 1, cT = c.y * stride + 1;
+      var cR = c.x * stride + cell - 1, cB = c.y * stride + cell - 1;
+      if (R > cL && L < cR && B > cT && T < cB) return true;
+    }
+    return false;
+  }
+
+  function badgePlace(c, text) {
+    var cell = S.metrics.cell, gap = S.metrics.gap, stride = cell + gap;
+    var w = Math.max(22, text.length * 9 + 16), h = 16;
+    var boardW = S.puzzle.width * stride - gap;
+    var list = [
+      { x: c.x * stride, y: c.y * stride - h - 2 },
+      { x: c.x * stride - w - 2, y: c.y * stride },
+      { x: c.x * stride + cell + 2, y: c.y * stride },
+      { x: c.x * stride, y: c.y * stride + cell + 2 },
+      { x: c.x * stride - w - 2, y: c.y * stride - h - 2 },
+      { x: c.x * stride + cell + 2, y: c.y * stride - h - 2 }
+    ];
+    for (var i = 0; i < list.length; i++) {
+      if (!badgeHitsPip(list[i].x, list[i].y, w, h)) return list[i];
+    }
+    var x = Math.max(0, Math.min(boardW - w, c.x * stride));
+    return { x: x, y: -h - 1 };
   }
 
   function boxOf(p) {
-    var cell = S.metrics.cell, gap = S.metrics.gap, pad = Math.max(3, Math.round(cell * 0.08));
+    var cell = S.metrics.cell, gap = S.metrics.gap, pad = Math.max(5, Math.round(cell * 0.16));
     var vertical = p.y1 !== p.y2;
     var x = Math.min(p.x1, p.x2), y = Math.min(p.y1, p.y2);
     var pTop = (p.y1 < p.y2 || (p.y1 === p.y2 && p.x1 <= p.x2)) ? p.p1 : p.p2;
@@ -253,17 +275,10 @@
     board.style.gridTemplateColumns = 'repeat(' + puzzle.width + ',' + cell + 'px)';
     board.style.gridTemplateRows = 'repeat(' + puzzle.height + ',' + cell + 'px)';
     board.style.gap = gap + 'px';
-    var corners = {};
-    var badges = {};
-    puzzle.regions.forEach(function (reg) {
-      var key = cornerOf(reg);
-      corners[key] = reg;
-      badges[key] = badgeText(reg);
-    });
     var failed = {};
     S.failed.forEach(function (id) { failed[id] = 1; });
     var html = '';
-    var inset = Math.max(2, Math.min(4, Math.round(cell * 0.08)));
+    var inset = 0;
     var boardW = puzzle.width * cell + (puzzle.width - 1) * gap;
     var boardH = puzzle.height * cell + (puzzle.height - 1) * gap;
     html += '<svg class="cages" width="' + boardW + '" height="' + boardH + '" viewBox="0 0 ' + boardW + ' ' + boardH + '" aria-hidden="true">';
@@ -273,16 +288,24 @@
       var d = DominoMath.outlinePath(coords, cell, gap, inset);
       if (!d) return;
       var stroke = failed[reg.id] ? '#b83b28' : '#3a3128';
-      html += '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="1.8" stroke-dasharray="2.4 3.1" stroke-linejoin="round" stroke-linecap="round"/>';
+      html += '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="1.5" stroke-dasharray="2.2 3" stroke-linejoin="round" stroke-linecap="round"/>';
     });
     html += '</svg>';
     puzzle.cells.forEach(function (c) {
       var reg = puzzle.regions[c.region];
-      var key = c.x + ',' + c.y;
       var bad = failed[c.region] ? ' bad' : '';
-      html += '<div class="cell ' + reg.color + bad + '" data-x="' + c.x + '" data-y="' + c.y + '" style="grid-column:' + (c.x + 1) + ';grid-row:' + (c.y + 1) + '">';
-      if (badges[key]) html += '<span class="badge">' + badges[key] + '</span>';
-      html += '</div>';
+      html += '<div class="cell ' + reg.color + bad + '" data-x="' + c.x + '" data-y="' + c.y + '" style="grid-column:' + (c.x + 1) + ';grid-row:' + (c.y + 1) + '"></div>';
+    });
+    puzzle.regions.forEach(function (reg) {
+      var text = badgeText(reg);
+      if (!text) return;
+      var corner = null;
+      reg.cells.forEach(function (idx) {
+        var c = puzzle.cells[idx];
+        if (!corner || c.y < corner.y || (c.y === corner.y && c.x < corner.x)) corner = c;
+      });
+      var pos = badgePlace(corner, text);
+      html += '<span class="badge' + (failed[reg.id] ? ' bad' : '') + '" style="left:' + pos.x + 'px;top:' + pos.y + 'px">' + text + '</span>';
     });
     S.placed.forEach(function (p) {
       var b = boxOf(p);

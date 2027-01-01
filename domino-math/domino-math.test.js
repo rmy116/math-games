@@ -264,6 +264,7 @@ test('less-than regions are never true for every pip value', () => {
     for (let i = 0; i < n; i++) {
       const puzzle = E.generate(level, { seed: 9100 + i * 19 + level.length * 3, timeBudgetMs: level === 'hard' ? 140 : 80 });
       puzzle.regions.forEach((reg) => {
+        if (reg.type === 'empty') assert.equal(reg.color, 'plain');
         if (reg.type !== 'lt') return;
         assert.ok(
           reg.n <= 6 * reg.cells.length,

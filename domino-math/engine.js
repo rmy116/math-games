@@ -439,6 +439,7 @@
         r.type = 'sum';
         r.n = r.sum;
       }
+      if (r.type === 'empty') r.color = 'plain';
     });
     regions.forEach(function (r) { delete r.sum; });
     var tray = dominoes.map(function (d) { return { lo: d.lo, hi: d.hi }; });
