@@ -178,16 +178,30 @@
 
   function measure() {
     if (!S.puzzle) return;
-    var card = document.querySelector('.board-card');
-    var availW = Math.max(180, card.clientWidth - 8);
-    var availH = Math.max(180, Math.min(window.innerHeight * 0.58, 620));
+    var play = $('play');
+    var view = document.documentElement.clientWidth || window.innerWidth;
+    var cs = play ? getComputedStyle(play) : null;
+    var padL = cs ? parseFloat(cs.paddingLeft) || 0 : 16;
+    var padR = cs ? parseFloat(cs.paddingRight) || 0 : 16;
+    var content = play && play.clientWidth ? play.clientWidth - padL - padR : view - padL - padR;
+    if (content < 80) content = view - padL - padR;
+    var wide = window.matchMedia('(min-width: 900px)').matches;
+    var chrome = 32;
+    var availW = content - chrome - (wide ? 314 : 0);
+    if (availW > view - padL - padR - chrome - (wide ? 314 : 0)) {
+      availW = view - padL - padR - chrome - (wide ? 314 : 0);
+    }
+    availW = Math.max(120, availW);
+    var availH = Math.max(140, Math.min(window.innerHeight * 0.58, 620));
     var gap = S.puzzle.width >= 7 ? 3 : 4;
+    var cols = S.puzzle.width, rows = S.puzzle.height;
     var cell = Math.floor(Math.min(
       78,
-      (availW - gap * (S.puzzle.width - 1)) / S.puzzle.width,
-      (availH - gap * (S.puzzle.height - 1)) / S.puzzle.height
+      (availW - gap * (cols - 1)) / cols,
+      (availH - gap * (rows - 1)) / rows
     ));
-    if (cell < 30) cell = 30;
+    if (cell < 1) cell = 1;
+    while (cell > 1 && cols * cell + (cols - 1) * gap > availW) cell--;
     S.metrics = { cell: cell, gap: gap };
     document.documentElement.style.setProperty('--cell', cell + 'px');
     document.documentElement.style.setProperty('--gap', gap + 'px');
@@ -525,21 +539,6 @@
     }
   }
 
-  function coversSame(p, s) {
-    var a = p.x1 + ',' + p.y1 + '=' + p.p1;
-    var b = p.x2 + ',' + p.y2 + '=' + p.p2;
-    var c = s.x1 + ',' + s.y1 + '=' + s.p1;
-    var d = s.x2 + ',' + s.y2 + '=' + s.p2;
-    return (a === c && b === d) || (a === d && b === c);
-  }
-
-  function overlaps(p, s) {
-    var cells = {};
-    cells[p.x1 + ',' + p.y1] = 1;
-    cells[p.x2 + ',' + p.y2] = 1;
-    return cells[s.x1 + ',' + s.y1] || cells[s.x2 + ',' + s.y2];
-  }
-
   function inferRot(s, lo, hi) {
     var ax, ay, ap, vertical = s.x1 === s.x2;
     if (s.y1 < s.y2 || (s.y1 === s.y2 && s.x1 <= s.x2)) { ax = s.x1; ay = s.y1; ap = s.p1; }
@@ -549,48 +548,48 @@
     return hiFirst ? 3 : 1;
   }
 
+  function flagMisplaced(piece, message) {
+    if (!piece) return;
+    if (S.badUid === piece.uid) {
+      play('nudge');
+      return;
+    }
+    S.hints++;
+    S.badUid = piece.uid;
+    S.hintUid = null;
+    S.selected = { zone: 'board', uid: piece.uid };
+    note(message, true);
+    play('nudge');
+    render();
+  }
+
   function hint() {
     if (S.won || !S.puzzle) return;
-    S.hints++;
-    var solution = S.puzzle.solution;
-    for (var i = 0; i < solution.length; i++) {
-      var s = solution[i];
-      var already = false;
-      for (var k = 0; k < S.placed.length; k++) if (coversSame(S.placed[k], s)) already = true;
-      if (already) continue;
-      var blocker = null;
-      for (var b = 0; b < S.placed.length; b++) if (overlaps(S.placed[b], s)) { blocker = S.placed[b]; break; }
-      if (blocker) {
-        S.badUid = blocker.uid;
-        S.hintUid = null;
-        S.selected = { zone: 'board', uid: blocker.uid };
-        note('That domino is in the wrong spot.', true);
-        play('nudge');
-        render();
-        return;
-      }
-      var key = DominoMath.dominoKey(Math.min(s.p1, s.p2), Math.max(s.p1, s.p2));
-      var piece = null;
-      for (var t = 0; t < S.tray.length; t++) {
-        if (DominoMath.dominoKey(S.tray[t].lo, S.tray[t].hi) === key) { piece = S.tray[t]; break; }
-      }
-      if (!piece) {
-        note('A tray domino is out of place.', true);
-        play('nudge');
-        render();
-        return;
-      }
-      var rot = inferRot(s, piece.lo, piece.hi);
-      var anchorYFirst = s.y1 < s.y2 || (s.y1 === s.y2 && s.x1 <= s.x2);
-      var anchor = anchorYFirst ? { x: s.x1, y: s.y1 } : { x: s.x2, y: s.y2 };
-      var g = geometry(anchor, rot, piece.lo, piece.hi);
-      placeFromTray(piece, g);
-      if (!S.won) {
-        S.hintUid = piece.uid;
-        note('A solution domino is highlighted.', false);
-        render();
-      }
+    var plan = DominoMath.planHint(S.puzzle, S.placed);
+    if (plan.action === 'flag') {
+      var flagged = S.placed[plan.index];
+      flagMisplaced(flagged, plan.reason === 'elsewhere'
+        ? 'This domino is in the wrong spot.'
+        : 'That domino is in the wrong spot.');
       return;
+    }
+    if (plan.action !== 'place') return;
+    var piece = null;
+    for (var t = 0; t < S.tray.length; t++) {
+      if (DominoMath.dominoKey(S.tray[t].lo, S.tray[t].hi) === plan.key) { piece = S.tray[t]; break; }
+    }
+    if (!piece) return;
+    S.hints++;
+    var s = plan.placement;
+    var rot = inferRot(s, piece.lo, piece.hi);
+    var anchorYFirst = s.y1 < s.y2 || (s.y1 === s.y2 && s.x1 <= s.x2);
+    var anchor = anchorYFirst ? { x: s.x1, y: s.y1 } : { x: s.x2, y: s.y2 };
+    var g = geometry(anchor, rot, piece.lo, piece.hi);
+    placeFromTray(piece, g);
+    if (!S.won) {
+      S.hintUid = piece.uid;
+      note('A solution domino is highlighted.', false);
+      render();
     }
   }
 
@@ -676,7 +675,16 @@
     $('howOv').hidden = true;
   }
 
-  function openHow() { $('howOv').hidden = false; $('howClose').focus(); }
+  function openHow() {
+    var ov = $('howOv');
+    var sheet = ov.querySelector('.sheet');
+    var title = $('howTitle');
+    ov.hidden = false;
+    if (sheet) sheet.scrollTop = 0;
+    if (title) title.focus({ preventScroll: true });
+    if (sheet) sheet.scrollTop = 0;
+    requestAnimationFrame(function () { if (sheet) sheet.scrollTop = 0; });
+  }
   function closeHow() { $('howOv').hidden = true; }
 
   function openLeave(dest) {
@@ -831,6 +839,29 @@
       }
     });
     window.addEventListener('resize', function () { if (S.screen === 'play') render(); });
+    window.DominoPlay = {
+      snapshot: function () {
+        return {
+          level: S.level,
+          hints: S.hints,
+          message: S.message,
+          badUid: S.badUid,
+          puzzle: S.puzzle,
+          placed: S.placed.map(function (p) {
+            return { uid: p.uid, lo: p.lo, hi: p.hi, x1: p.x1, y1: p.y1, p1: p.p1, x2: p.x2, y2: p.y2, p2: p.p2 };
+          })
+        };
+      },
+      placeDominoOn: function (lo, hi, x1, y1, p1, x2, y2, p2) {
+        var piece = null;
+        for (var i = 0; i < S.tray.length; i++) {
+          if (S.tray[i].lo === lo && S.tray[i].hi === hi) { piece = S.tray[i]; break; }
+        }
+        if (!piece) return false;
+        placeFromTray(piece, { lo: lo, hi: hi, rot: 0, x1: x1, y1: y1, p1: p1, x2: x2, y2: y2, p2: p2 });
+        return true;
+      }
+    };
   }
 
   init();

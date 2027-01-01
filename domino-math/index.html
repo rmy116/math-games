@@ -79,7 +79,8 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,58px);lette
 .stats span{font-variant-numeric:tabular-nums}
 .stats .spacer{flex:1}
 .linkish{color:var(--accent);font-weight:750;padding:6px 2px}
-.stage{display:grid;gap:14px}
+.stage{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.stage>*{min-width:0}
 .board-card,.side{
   background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
 }
@@ -269,7 +270,7 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,58px);lette
 
 <div id="howOv" class="overlay" hidden>
   <div class="sheet howto" role="dialog" aria-modal="true" aria-labelledby="howTitle">
-    <h2 id="howTitle">How to play</h2>
+    <h2 id="howTitle" tabindex="-1">How to play</h2>
     <div class="mini-row" aria-hidden="true">
       <div class="domino h"><div class="half"><div class="pips"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div></div><div class="half"><div class="pips"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></div></div></div>
       <span class="arrow">→</span>

@@ -372,6 +372,8 @@
     if (size === 1 && (type === 'eq' || type === 'neq' || type === 'empty')) type = 'sum';
     if (type === 'gt' && sum < 1) type = 'sum';
     if (type === 'neq' && size > 7) type = 'sum';
+    /* A "< N" rule with N above 6 per cell is true for every double-six domino. */
+    if (type === 'lt' && sum + 1 > 6 * size) type = 'sum';
     var target = 0;
     if (type === 'sum') target = sum;
     else if (type === 'gt') target = sum - 1;
@@ -428,6 +430,12 @@
         single[0].n = single[0].sum;
       }
     }
+    regions.forEach(function (r) {
+      if (r.type === 'lt' && r.n > 6 * r.cells.length) {
+        r.type = 'sum';
+        r.n = r.sum;
+      }
+    });
     regions.forEach(function (r) { delete r.sum; });
     var tray = dominoes.map(function (d) { return { lo: d.lo, hi: d.hi }; });
     shuffle(tray, rng);
@@ -734,6 +742,50 @@
     return puzzle;
   }
 
+  function sameCoverage(p, s) {
+    var a = p.x1 + ',' + p.y1 + '=' + p.p1;
+    var b = p.x2 + ',' + p.y2 + '=' + p.p2;
+    var c = s.x1 + ',' + s.y1 + '=' + s.p1;
+    var d = s.x2 + ',' + s.y2 + '=' + s.p2;
+    return (a === c && b === d) || (a === d && b === c);
+  }
+
+  function sharesCell(p, s) {
+    return (p.x1 === s.x1 && p.y1 === s.y1) || (p.x1 === s.x2 && p.y1 === s.y2) ||
+      (p.x2 === s.x1 && p.y2 === s.y1) || (p.x2 === s.x2 && p.y2 === s.y2);
+  }
+
+  function pieceKey(p) {
+    if (p.lo != null && p.hi != null) return dominoKey(p.lo, p.hi);
+    return dominoKey(Math.min(p.p1, p.p2), Math.max(p.p1, p.p2));
+  }
+
+  /* What the next hint should do. A solution domino sitting on the wrong cells
+     is flagged in place; the caller must not count a repeat of that same flag. */
+  function planHint(puzzle, placed) {
+    placed = placed || [];
+    var solution = (puzzle && puzzle.solution) || [];
+    for (var i = 0; i < solution.length; i++) {
+      var s = solution[i];
+      var correct = false;
+      for (var k = 0; k < placed.length; k++) if (sameCoverage(placed[k], s)) correct = true;
+      if (correct) continue;
+      for (var b = 0; b < placed.length; b++) {
+        if (sharesCell(placed[b], s)) return { action: 'flag', reason: 'overlap', index: b };
+      }
+      var key = dominoKey(Math.min(s.p1, s.p2), Math.max(s.p1, s.p2));
+      for (var t = 0; t < placed.length; t++) {
+        if (pieceKey(placed[t]) === key) return { action: 'flag', reason: 'elsewhere', index: t, key: key };
+      }
+      return {
+        action: 'place',
+        key: key,
+        placement: { x1: s.x1, y1: s.y1, p1: s.p1, x2: s.x2, y2: s.y2, p2: s.p2 }
+      };
+    }
+    return { action: 'done' };
+  }
+
   var api = {
     LEVELS: LEVELS,
     COLORS: COLORS,
@@ -742,6 +794,7 @@
     rngFromSeed: rngFromSeed,
     evaluateRegion: evaluateRegion,
     checkSolution: checkSolution,
+    planHint: planHint,
     generate: generate,
     solve: solve
   };

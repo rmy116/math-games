@@ -177,3 +177,45 @@ test('any arrangement that meets the rules wins, including one the puzzle did no
   assert.equal(turned.ok, false);
   assert.ok(turned.failedRegions.indexOf(0) !== -1);
 });
+
+test('hint flags a solution domino that was placed on a different slot', () => {
+  const puzzle = E.generate('easy', { seed: 4242, timeBudgetMs: 80 });
+  const home = puzzle.solution[0];
+  const slot = puzzle.solution[1];
+  const lo = Math.min(home.p1, home.p2);
+  const hi = Math.max(home.p1, home.p2);
+  const placed = [{
+    lo, hi,
+    x1: slot.x1, y1: slot.y1, p1: lo,
+    x2: slot.x2, y2: slot.y2, p2: hi
+  }];
+  const plan = E.planHint(puzzle, placed);
+  assert.equal(plan.action, 'flag');
+  assert.equal(plan.reason, 'elsewhere');
+  assert.equal(plan.index, 0);
+  assert.equal(plan.key, lo + '-' + hi);
+  assert.deepEqual(E.planHint(puzzle, placed), plan);
+  const correct = puzzle.solution.map((s) => ({
+    lo: Math.min(s.p1, s.p2),
+    hi: Math.max(s.p1, s.p2),
+    x1: s.x1, y1: s.y1, p1: s.p1,
+    x2: s.x2, y2: s.y2, p2: s.p2
+  }));
+  assert.equal(E.planHint(puzzle, correct).action, 'done');
+});
+
+test('less-than regions are never true for every pip value', () => {
+  ['kids', 'easy', 'medium', 'hard'].forEach((level) => {
+    const n = level === 'hard' ? 4 : 6;
+    for (let i = 0; i < n; i++) {
+      const puzzle = E.generate(level, { seed: 9100 + i * 19 + level.length * 3, timeBudgetMs: level === 'hard' ? 140 : 80 });
+      puzzle.regions.forEach((reg) => {
+        if (reg.type !== 'lt') return;
+        assert.ok(
+          reg.n <= 6 * reg.cells.length,
+          level + ' generated <' + reg.n + ' on ' + reg.cells.length + ' cells'
+        );
+      });
+    }
+  });
+});
