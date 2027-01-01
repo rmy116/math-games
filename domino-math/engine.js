@@ -181,11 +181,12 @@
     tiles.push([{ x: 0, y: 0 }, { x: 1, y: 0 }]);
 
     var caps = {
-      kids: { w: 5, h: 3 },
-      easy: { w: 6, h: 4 },
-      medium: { w: 7, h: 5 },
+      kids: { w: 5, h: 4 },
+      easy: { w: 6, h: 5 },
+      medium: { w: 7, h: 6 },
       hard: { w: 8, h: 6 }
     }[level];
+    var ideal = { kids: 0.74, easy: 0.66, medium: 0.6, hard: 0.56 }[level];
 
     for (var k = 1; k < n; k++) {
       var seen = new Set();
@@ -208,19 +209,22 @@
             var trial = points.concat([{ x: ax, y: ay }, { x: bx, y: by }]);
             var b = boundsOf(trial);
             var fill = trial.length / (b.w * b.h);
-            var score = fill * 12;
-            score -= Math.max(0, b.w - caps.w) * 6;
-            score -= Math.max(0, b.h - caps.h) * 6;
-            score -= Math.max(b.w / b.h, b.h / b.w) * 0.35;
-            if (level === 'kids') score -= Math.max(0, b.h - 2) * 5;
-            if (level === 'easy') score -= Math.max(0, b.h - 3) * 2;
-            cands.push({ ax: ax, ay: ay, bx: bx, by: by, score: score });
+            var score = 0;
+            score -= Math.abs(fill - ideal) * 10;
+            if (fill < 0.98) score += 4;
+            if (fill > 0.9) score -= 6;
+            score -= Math.max(0, b.w - caps.w) * 30;
+            score -= Math.max(0, b.h - caps.h) * 30;
+            score -= Math.max(0, Math.max(b.w / b.h, b.h / b.w) - 2.4) * 3;
+            cands.push({ ax: ax, ay: ay, bx: bx, by: by, score: score, over: b.w > caps.w || b.h > caps.h });
           }
         }
       });
       if (!cands.length) return null;
+      var bounded = cands.filter(function (c) { return !c.over; });
+      if (bounded.length) cands = bounded;
       cands.sort(function (a, b) { return b.score - a.score; });
-      var pool = level === 'kids' ? 2 : level === 'easy' ? 3 : 5;
+      var pool = level === 'kids' ? 4 : 8;
       var pick = cands[Math.floor(rng() * Math.min(pool, cands.length))];
       occupy(pick.ax, pick.ay);
       occupy(pick.bx, pick.by);
@@ -239,13 +243,13 @@
   }
 
   function makeShape(n, level, rng) {
-    var roll = rng();
-    if (level === 'kids' && roll < 0.72) return rectangle(n, 2);
-    if (level === 'easy' && roll < 0.5) return rectangle(n, 2);
-    if ((level === 'medium' || level === 'hard') && n % 2 === 0 && roll < 0.18) {
-      return rectangle(n / 2, 4);
+    if (level === 'kids' && rng() < 0.18) return rectangle(Math.max(n, 2), 2);
+    var shape = null;
+    for (var attempt = 0; attempt < 12; attempt++) {
+      shape = growShape(n, level, rng);
+      if (shape && shape.cells.length < shape.width * shape.height && shape.width <= 8) return shape;
     }
-    return growShape(n, level, rng) || rectangle(n, 2);
+    return shape || rectangle(n, 2);
   }
 
   function regionSum(shapeCells, indices, pipAt) {
@@ -760,6 +764,108 @@
     return dominoKey(Math.min(p.p1, p.p2), Math.max(p.p1, p.p2));
   }
 
+  /* Outer cage for one region, in unit-grid space (cells share edges exactly).
+     Shared edges inside the group are omitted. Each segment is [x1,y1,x2,y2]. */
+  function unitOutline(coords) {
+    var set = Object.create(null);
+    coords.forEach(function (c) { set[c.x + ',' + c.y] = 1; });
+    function has(x, y) { return set[x + ',' + y]; }
+    var segs = [];
+    coords.forEach(function (c) {
+      if (!has(c.x, c.y - 1)) segs.push([c.x, c.y, c.x + 1, c.y]);
+      if (!has(c.x + 1, c.y)) segs.push([c.x + 1, c.y, c.x + 1, c.y + 1]);
+      if (!has(c.x, c.y + 1)) segs.push([c.x + 1, c.y + 1, c.x, c.y + 1]);
+      if (!has(c.x - 1, c.y)) segs.push([c.x, c.y + 1, c.x, c.y]);
+    });
+    return segs;
+  }
+
+  function traceLoops(segs) {
+    function key(x, y) { return x + ',' + y; }
+    var from = Object.create(null);
+    segs.forEach(function (s, i) {
+      var k = key(s[0], s[1]);
+      (from[k] = from[k] || []).push(i);
+    });
+    var used = {};
+    var loops = [];
+    for (var i = 0; i < segs.length; i++) {
+      if (used[i]) continue;
+      var loop = [];
+      var idx = i;
+      var guard = 0;
+      while (!used[idx] && guard++ < segs.length + 2) {
+        used[idx] = 1;
+        loop.push(segs[idx]);
+        var opts = from[key(segs[idx][2], segs[idx][3])] || [];
+        var next = -1;
+        for (var o = 0; o < opts.length; o++) if (!used[opts[o]]) { next = opts[o]; break; }
+        if (next < 0) break;
+        idx = next;
+      }
+      if (loop.length) loops.push(loop);
+    }
+    return loops;
+  }
+
+  /* Pixel segments for the cage. Inset keeps the dashes on the cell rim, and
+     gap elbows stay in the gutter so the line never cuts across a square. */
+  function regionOutline(coords, cell, gap, inset) {
+    var stride = cell + gap;
+    function pxEdge(seg) {
+      var x1 = seg[0], y1 = seg[1], x2 = seg[2], y2 = seg[3];
+      if (y1 === y2 && x2 === x1 + 1) {
+        var top = y1 * stride + inset;
+        return [x1 * stride + inset, top, x1 * stride + cell - inset, top];
+      }
+      if (x1 === x2 && y2 === y1 + 1) {
+        var right = (x1 - 1) * stride + cell - inset;
+        return [right, y1 * stride + inset, right, y1 * stride + cell - inset];
+      }
+      if (y1 === y2 && x2 === x1 - 1) {
+        var bot = (y1 - 1) * stride + cell - inset;
+        return [(x1 - 1) * stride + cell - inset, bot, x2 * stride + inset, bot];
+      }
+      var left = x1 * stride + inset;
+      return [left, (y1 - 1) * stride + cell - inset, left, y2 * stride + inset];
+    }
+    function inside(x, y) {
+      for (var i = 0; i < coords.length; i++) {
+        var c = coords[i];
+        var L = c.x * stride, T = c.y * stride;
+        if (x > L + 0.5 && x < L + cell - 0.5 && y > T + 0.5 && y < T + cell - 0.5) return true;
+      }
+      return false;
+    }
+    var loops = traceLoops(unitOutline(coords));
+    var segs = [];
+    loops.forEach(function (loop) {
+      var pixel = loop.map(pxEdge);
+      for (var i = 0; i < pixel.length; i++) {
+        var cur = pixel[i];
+        var nxt = pixel[(i + 1) % pixel.length];
+        segs.push(cur);
+        if (cur[2] === nxt[0] && cur[3] === nxt[1]) continue;
+        var a = [cur[2], cur[3]], b = [nxt[0], nxt[1]];
+        if (a[0] === b[0] || a[1] === b[1]) { segs.push([a[0], a[1], b[0], b[1]]); continue; }
+        var elbow1 = [a[0], b[1]];
+        var elbow2 = [b[0], a[1]];
+        var use = inside(elbow1[0], elbow1[1]) && !inside(elbow2[0], elbow2[1]) ? elbow2 : elbow1;
+        segs.push([a[0], a[1], use[0], use[1]]);
+        segs.push([use[0], use[1], b[0], b[1]]);
+      }
+    });
+    return segs;
+  }
+
+  function outlinePath(coords, cell, gap, inset) {
+    var segs = regionOutline(coords, cell, gap, inset);
+    if (!segs.length) return '';
+    var d = 'M ' + segs[0][0] + ' ' + segs[0][1];
+    segs.forEach(function (s) { d += ' L ' + s[2] + ' ' + s[3]; });
+    return d + ' Z';
+  }
+
   /* What the next hint should do. A solution domino sitting on the wrong cells
      is flagged in place; the caller must not count a repeat of that same flag. */
   function planHint(puzzle, placed) {
@@ -794,6 +900,8 @@
     rngFromSeed: rngFromSeed,
     evaluateRegion: evaluateRegion,
     checkSolution: checkSolution,
+    regionOutline: regionOutline,
+    outlinePath: outlinePath,
     planHint: planHint,
     generate: generate,
     solve: solve

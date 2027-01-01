@@ -204,6 +204,60 @@ test('hint flags a solution domino that was placed on a different slot', () => {
   assert.equal(E.planHint(puzzle, correct).action, 'done');
 });
 
+test('boards are irregular domino shapes, not just filled rectangles', () => {
+  function solid(puzzle) { return puzzle.cells.length === puzzle.width * puzzle.height; }
+  ['easy', 'medium', 'hard'].forEach((level) => {
+    let irregular = 0;
+    for (let i = 0; i < 8; i++) {
+      const puzzle = E.generate(level, { seed: 12000 + i * 23 + level.length, timeBudgetMs: level === 'hard' ? 140 : 80 });
+      assert.ok(puzzle.width <= 8, level + ' stays phone-width ' + puzzle.width);
+      assert.equal(puzzle.cells.length, puzzle.tray.length * 2);
+      if (!solid(puzzle)) irregular++;
+      assert.equal(E.checkSolution(puzzle, puzzle.solution).ok, true);
+    }
+    assert.ok(irregular >= 6, level + ' irregular shapes ' + irregular + '/8');
+  });
+  let kidsIrregular = 0;
+  for (let i = 0; i < 8; i++) {
+    const puzzle = E.generate('kids', { seed: 4400 + i * 11, timeBudgetMs: 60 });
+    if (!solid(puzzle)) kidsIrregular++;
+  }
+  assert.ok(kidsIrregular >= 4, 'kids irregular ' + kidsIrregular + '/8');
+});
+
+test('dotted region outline skips edges shared inside the group', () => {
+  const cell = 10, gap = 4, inset = 1;
+  const segs = E.regionOutline([{ x: 0, y: 0 }, { x: 1, y: 0 }], cell, gap, inset);
+  function crossesShared(seg) {
+    const vertical = seg[0] === seg[2];
+    if (!vertical) return false;
+    const x = seg[0];
+    const onFirstRight = x === cell - inset;
+    const onSecondLeft = x === cell + gap + inset;
+    return onFirstRight || onSecondLeft;
+  }
+  assert.equal(segs.some(crossesShared), false);
+  const path = E.outlinePath([{ x: 0, y: 0 }, { x: 1, y: 0 }], cell, gap, inset);
+  assert.ok(path.indexOf('M ') === 0 && path.indexOf('Z') > 0);
+  const one = E.regionOutline([{ x: 0, y: 0 }], cell, gap, inset);
+  assert.equal(one.length, 4);
+  one.forEach((seg) => assert.ok(seg[0] === seg[2] || seg[1] === seg[3], 'axis aligned'));
+  ['easy', 'medium', 'hard'].forEach((level) => {
+    const puzzle = E.generate(level, { seed: 77 + level.length, timeBudgetMs: 100 });
+    puzzle.regions.forEach((reg) => {
+      if (reg.type === 'empty') return;
+      const coords = reg.cells.map((i) => puzzle.cells[i]);
+      const drawn = E.regionOutline(coords, 30, 4, 2);
+      drawn.forEach((seg) => assert.ok(seg[0] === seg[2] || seg[1] === seg[3]));
+      for (let i = 0; i < drawn.length; i++) {
+        const a = drawn[i], b = drawn[(i + 1) % drawn.length];
+        assert.equal(a[2], b[0]);
+        assert.equal(a[3], b[1]);
+      }
+    });
+  });
+});
+
 test('less-than regions are never true for every pip value', () => {
   ['kids', 'easy', 'medium', 'hard'].forEach((level) => {
     const n = level === 'hard' ? 4 : 6;

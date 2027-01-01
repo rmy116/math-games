@@ -263,6 +263,19 @@
     var failed = {};
     S.failed.forEach(function (id) { failed[id] = 1; });
     var html = '';
+    var inset = Math.max(2, Math.min(4, Math.round(cell * 0.08)));
+    var boardW = puzzle.width * cell + (puzzle.width - 1) * gap;
+    var boardH = puzzle.height * cell + (puzzle.height - 1) * gap;
+    html += '<svg class="cages" width="' + boardW + '" height="' + boardH + '" viewBox="0 0 ' + boardW + ' ' + boardH + '" aria-hidden="true">';
+    puzzle.regions.forEach(function (reg) {
+      if (reg.type === 'empty') return;
+      var coords = reg.cells.map(function (i) { return puzzle.cells[i]; });
+      var d = DominoMath.outlinePath(coords, cell, gap, inset);
+      if (!d) return;
+      var stroke = failed[reg.id] ? '#b83b28' : '#3a3128';
+      html += '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="1.8" stroke-dasharray="2.4 3.1" stroke-linejoin="round" stroke-linecap="round"/>';
+    });
+    html += '</svg>';
     puzzle.cells.forEach(function (c) {
       var reg = puzzle.regions[c.region];
       var key = c.x + ',' + c.y;
