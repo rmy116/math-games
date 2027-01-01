@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3efe7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Domino Math">
+<meta name="description" content="Domino Math: place every domino so each region is happy. A Turk's Puzzles game.">
+<title>Domino Math · Turk's Puzzles</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{
+  --bg:#f3efe7; --ink:#1d1a16; --muted:#6d655c; --card:#fffcf7; --line:#e4dcd0;
+  --accent:#1f6b56; --accent-2:#174e3e; --gold:#a97620; --bad:#b83b28;
+  --shadow:0 10px 30px rgba(70,50,20,.08);
+  --sans:"Avenir Next","Segoe UI",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --cell:64px; --gap:4px; --sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom);
+  --peach:#f6d5c6; --peach-edge:#e0b19a;
+  --sage:#d5e6cb; --sage-edge:#b4cfa6;
+  --sky:#d3e3f6; --sky-edge:#b3c9e4;
+  --lilac:#e3d6f6; --lilac-edge:#cbb8e6;
+  --butter:#f7ecc2; --butter-edge:#e3d39a;
+  --mint:#d1f0e3; --mint-edge:#abd9c4;
+  --rose:#f6d5e2; --rose-edge:#e3b6c8;
+  --sand:#f0e1cf; --sand-edge:#dcc4ab;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{
+  font-family:var(--sans); color:var(--ink); background:
+    radial-gradient(900px 420px at 0% -10%, #fff 0%, transparent 55%),
+    radial-gradient(700px 380px at 100% 0%, rgba(212,227,246,.7), transparent 50%),
+    var(--bg);
+  min-height:100vh; min-height:100dvh;
+  -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%;
+}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,.domino:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.screen{width:min(1040px,100%);margin:0 auto;padding:calc(16px + var(--sat)) 16px calc(22px + var(--sab))}
+.dash{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:750;
+  letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--muted);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;
+  box-shadow:0 2px 8px rgba(70,50,20,.05);
+}
+.dash img{width:28px;height:28px;border-radius:8px;display:block;box-shadow:0 2px 6px rgba(30,20,10,.16)}
+.dash::after{content:"\203A";font-size:18px;letter-spacing:0;line-height:1}
+.hero{text-align:center;margin:22px 0 18px}
+.mark{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 18px rgba(30,20,10,.16)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,58px);letter-spacing:-.03em;margin:10px 0 0;line-height:1}
+.tag{color:var(--muted);font-size:17px;margin:8px 0 0}
+.sample{display:flex;justify-content:center;margin:18px 0 6px}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.level{
+  text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;
+  padding:14px 14px 13px;min-height:104px;box-shadow:var(--shadow);border-top:5px solid var(--c,var(--accent));
+}
+.level b{display:block;font-family:var(--serif);font-size:24px;font-weight:700;margin-bottom:4px}
+.level span{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+.level:active{transform:scale(.985)}
+.how-link{display:block;margin:16px auto 0;color:var(--accent);font-weight:750;font-size:16px;padding:10px}
+.top{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:8px;
+}
+.iconbtn{
+  width:42px;height:42px;border-radius:13px;background:#fff;border:1.5px solid var(--line);
+  display:grid;place-items:center;flex:none;
+}
+.iconbtn svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.titleblock{min-width:0}
+.name{font-family:var(--serif);font-size:20px;line-height:1.05}
+.sub{color:var(--muted);font-size:13px;font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-weight:750;font-size:18px;letter-spacing:.02em}
+.stats{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--muted);font-weight:700;font-size:14px;flex-wrap:wrap}
+.stats span{font-variant-numeric:tabular-nums}
+.stats .spacer{flex:1}
+.linkish{color:var(--accent);font-weight:750;padding:6px 2px}
+.stage{display:grid;gap:14px}
+.board-card,.side{
+  background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+}
+.board-card{padding:12px 12px 16px}
+.status{min-height:22px;margin:0 4px 10px;color:var(--muted);font-size:14.5px;font-weight:650;line-height:1.35}
+.status.warn{color:var(--bad)}
+.board-wrap{display:flex;justify-content:center;overflow:hidden}
+.board{position:relative;display:grid;touch-action:none}
+.cell{position:relative;background:var(--fill);border-radius:10px;outline:1.5px solid var(--edge);outline-offset:-1.5px}
+.cell.bad{outline:2.5px solid var(--bad);box-shadow:inset 0 0 0 3px rgba(184,59,40,.28)}
+.badge{
+  position:absolute;z-index:5;top:3px;left:3px;pointer-events:none;
+  display:grid;place-items:center;padding:0 4px;
+  min-width:calc(var(--cell) * .32);height:calc(var(--cell) * .32);
+  max-height:22px;min-height:16px;
+  border-radius:999px;background:#fff;color:var(--ink);
+  font-weight:800;font-size:clamp(10px,calc(var(--cell) * .2),13px);
+  box-shadow:0 1px 2px rgba(40,30,10,.16);border:1px solid rgba(40,30,10,.06);line-height:1;
+}
+.cell.bad .badge{background:var(--bad);color:#fff;border-color:transparent}
+.domino{
+  display:flex;background:linear-gradient(180deg,#fffefb 0%,#f3e7d4 100%);
+  border:1.5px solid #cbbba4;border-radius:10px;position:relative;touch-action:none;
+  box-shadow:inset 0 1px 0 #fff, 0 1px 2px rgba(60,40,20,.2), 0 7px 14px rgba(60,40,20,.14);
+  user-select:none;-webkit-user-select:none;
+}
+.domino.h{flex-direction:row}
+.domino.v{flex-direction:column}
+.half{flex:1;display:grid;place-items:center;min-width:0;min-height:0}
+.domino.h .half+.half{box-shadow:inset 2px 0 0 #c3b094}
+.domino.v .half+.half{box-shadow:inset 0 2px 0 #c3b094}
+.pips{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:78%;height:78%}
+.pips i{width:28%;height:28%;border-radius:50%;justify-self:center;align-self:center;background:transparent}
+.pips i.on{background:#1c1915}
+.board .domino{position:absolute;z-index:2;padding:0}
+.board .domino.selected{outline:2.5px solid var(--accent);outline-offset:2px}
+.board .domino.hinted{outline:2.5px solid var(--gold);outline-offset:2px}
+.board .domino.misplaced{outline:2.5px solid var(--bad);outline-offset:2px;animation:shake .35s ease}
+.board .domino.turned{animation:turn .18s ease}
+.board .domino.lifting{opacity:.35}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes turn{from{transform:rotate(-10deg) scale(.96)}to{transform:none}}
+.side{padding:12px}
+.tray-head{display:flex;justify-content:space-between;font-weight:750;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 4px 8px}
+.tray{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:58px;justify-content:center}
+.tray .domino{width:78px;height:40px;cursor:pointer}
+.tray .domino.v{width:40px;height:78px}
+.tray .domino.selected{outline:2.5px solid var(--accent);outline-offset:3px;transform:translateY(-2px)}
+.tray .domino.misplaced{outline:2.5px solid var(--bad);outline-offset:3px;animation:shake .35s ease}
+.tools{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;margin-top:12px}
+.btn{
+  min-height:46px;border-radius:14px;padding:8px 10px;font-weight:750;font-size:15px;
+  background:#fff;border:1.5px solid var(--line);color:var(--ink);
+}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:active{background:var(--accent-2)}
+.btn.hint{background:#fff6e6;border-color:#efd7a8;color:#7a5410}
+.footdash{display:flex;justify-content:center;margin-top:16px}
+.overlay{
+  position:fixed;inset:0;z-index:40;background:rgba(36,28,18,.38);
+  display:grid;place-items:center;padding:18px;
+}
+.overlay[hidden]{display:none}
+.sheet{
+  width:min(460px,100%);background:var(--card);border-radius:22px;padding:22px 20px 18px;
+  box-shadow:0 20px 60px rgba(30,20,10,.25);max-height:min(86dvh,760px);overflow:auto;
+}
+.sheet h2{font-family:var(--serif);font-size:30px;margin:0 0 8px;font-weight:700}
+.sheet p{margin:0 0 12px;color:#3c352c;line-height:1.45}
+.sheet .btnrow{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.howto h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.steps{margin:0;padding-left:18px}
+.steps li{margin:6px 0;line-height:1.4}
+.rules{display:grid;gap:8px}
+.rule{display:flex;gap:10px;align-items:center;background:#faf7f1;border-radius:14px;padding:8px}
+.swatch{
+  width:72px;height:52px;border-radius:12px;display:grid;place-items:center;flex:none;position:relative;
+  outline:1.5px solid var(--edge);background:var(--fill);
+}
+.swatch b{
+  position:absolute;top:4px;left:4px;background:#fff;border-radius:999px;min-width:26px;height:22px;
+  display:grid;place-items:center;font-size:13px;padding:0 5px;box-shadow:0 1px 2px rgba(0,0,0,.12);
+}
+.rule div b{display:block;font-size:15px}
+.rule div span{display:block;color:var(--muted);font-size:13.5px;line-height:1.3}
+.mini-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 4px}
+.mini-row .domino{width:84px;height:42px}
+.arrow{color:var(--muted);font-size:22px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:41}
+#winOv{z-index:42}
+.win{text-align:center;position:relative;z-index:43}
+.win-kicker{color:var(--muted);font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.win-stats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;margin:14px 0}
+.win-stats li{background:#faf7f1;border-radius:14px;padding:10px 4px}
+.win-stats b{display:block;font-family:var(--serif);font-size:26px;font-weight:700}
+.win-stats span{color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}
+#ghost{
+  position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 10px 16px rgba(40,30,10,.25));
+}
+#ghost[hidden]{display:none}
+#ghost .domino{width:100%;height:100%}
+.peach{--fill:var(--peach);--edge:var(--peach-edge)}
+.sage{--fill:var(--sage);--edge:var(--sage-edge)}
+.sky{--fill:var(--sky);--edge:var(--sky-edge)}
+.lilac{--fill:var(--lilac);--edge:var(--lilac-edge)}
+.butter{--fill:var(--butter);--edge:var(--butter-edge)}
+.mint{--fill:var(--mint);--edge:var(--mint-edge)}
+.rose{--fill:var(--rose);--edge:var(--rose-edge)}
+.sand{--fill:var(--sand);--edge:var(--sand-edge)}
+@media (min-width:900px){
+  .stage{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+  .side{position:sticky;top:14px}
+  .sheet .btnrow{flex-direction:row}
+  .sheet .btnrow .btn{flex:1}
+}
+@media (max-width:360px){
+  .name{font-size:17px}
+  .tools{grid-template-columns:1fr}
+  .level b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .board .domino,.tray .domino{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<section id="setup" class="screen">
+  <a class="dash" href="../"><img src="turk-mark.png" alt="" width="28" height="28">All Turk's Puzzles</a>
+  <div class="hero">
+    <img class="mark" src="turk-mark.png" alt="" width="64" height="64">
+    <h1>Domino Math</h1>
+    <p class="tag">Place every domino. Satisfy every region.</p>
+  </div>
+  <div class="sample" aria-hidden="true">
+    <div class="domino h"><div class="half"><div class="pips"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div><div class="half"><div class="pips"><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i></div></div></div>
+  </div>
+  <div class="levels">
+    <button class="level" data-level="kids" style="--c:#e0a15a"><b>Kids</b><span>3 or 4 dominoes. Friendly rules.</span></button>
+    <button class="level" data-level="easy" style="--c:#6aa4c8"><b>Easy</b><span>5 or 6 dominoes. A clear first move.</span></button>
+    <button class="level" data-level="medium" style="--c:#7d9a62"><b>Medium</b><span>7 to 9 dominoes. Bigger regions.</span></button>
+    <button class="level" data-level="hard" style="--c:#8a6aa8"><b>Hard</b><span>12 to 15 dominoes. Trickier logic.</span></button>
+  </div>
+  <button id="howBtn" class="how-link">How to play</button>
+</section>
+
+<section id="play" class="screen" hidden>
+  <header class="top">
+    <button id="homeBtn" class="iconbtn" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M7 10.5V20h10v-9.5"/></svg>
+    </button>
+    <div class="titleblock">
+      <div class="name">Domino Math</div>
+      <div class="sub" id="levelLabel">Easy</div>
+    </div>
+    <div class="timer" id="timer">0:00</div>
+    <button id="helpBtn" class="iconbtn" aria-label="How to play">?</button>
+    <button id="muteBtn" class="iconbtn" aria-label="Sound" aria-pressed="false">
+      <svg id="iconSound" viewBox="0 0 24 24"><path d="M4 10h4l5-4v12l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 7a7 7 0 0 1 0 10"/></svg>
+      <svg id="iconMuted" viewBox="0 0 24 24" hidden><path d="M4 10h4l5-4v12l-5-4H4z"/><path d="M17 10l4 4M21 10l-4 4"/></svg>
+    </button>
+  </header>
+  <div class="stats">
+    <span id="movesStat">Moves 0</span>
+    <span id="hintsStat">Hints 0</span>
+    <span class="spacer"></span>
+    <button id="newBtn" class="linkish">New puzzle</button>
+  </div>
+  <div class="stage">
+    <div class="board-card">
+      <p id="status" class="status" aria-live="polite"></p>
+      <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Puzzle board"></div></div>
+    </div>
+    <aside class="side">
+      <div class="tray-head"><span>Tray</span><span id="trayCount"></span></div>
+      <div id="tray" class="tray" aria-label="Domino tray"></div>
+      <div class="tools">
+        <button id="undoBtn" class="btn" type="button">Undo</button>
+        <button id="resetBtn" class="btn" type="button">Reset board</button>
+        <button id="hintBtn" class="btn hint" type="button">Hint</button>
+      </div>
+    </aside>
+  </div>
+  <div class="footdash"><a class="dash" href="../"><img src="turk-mark.png" alt="" width="28" height="28">All Turk's Puzzles</a></div>
+</section>
+
+<div id="howOv" class="overlay" hidden>
+  <div class="sheet howto" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+    <h2 id="howTitle">How to play</h2>
+    <div class="mini-row" aria-hidden="true">
+      <div class="domino h"><div class="half"><div class="pips"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div></div><div class="half"><div class="pips"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></div></div></div>
+      <span class="arrow">→</span>
+      <span class="swatch peach"><b>7</b></span>
+    </div>
+    <ol class="steps">
+      <li>Drag a domino from the tray onto the board, or tap it and then tap a square.</li>
+      <li>Tap a domino again to turn it 90°. If the board is too tight, drag it back to the tray, turn it, and place it again.</li>
+      <li>Every square gets one half of a domino. Dominoes cover two neighboring squares.</li>
+      <li>A domino may cross two regions. Each half counts only for the region it sits in. Neighbors do not have to match.</li>
+    </ol>
+    <h3>Region rules</h3>
+    <div class="rules">
+      <div class="rule"><i class="swatch peach"><b>4</b></i><div><b>Sum</b><span>A number means the pips in that region add up to it.</span></div></div>
+      <div class="rule"><i class="swatch sage"><b>=</b></i><div><b>Equal</b><span>Every square in the region shows the same pip.</span></div></div>
+      <div class="rule"><i class="swatch sky"><b>≠</b></i><div><b>Not equal</b><span>Every square is different. No repeated pips.</span></div></div>
+      <div class="rule"><i class="swatch lilac"><b>&gt;3</b></i><div><b>Greater than</b><span>The pips add up to more than that number.</span></div></div>
+      <div class="rule"><i class="swatch butter"><b>&lt;5</b></i><div><b>Less than</b><span>The pips add up to less than that number.</span></div></div>
+      <div class="rule"><i class="swatch sand"></i><div><b>Blank</b><span>No rule. Those squares only need a domino.</span></div></div>
+    </div>
+    <h3>Winning and hints</h3>
+    <ol class="steps">
+      <li>When every domino is placed, regions that are not happy yet light up. There is no penalty. Keep tinkering.</li>
+      <li>Any layout that satisfies the regions wins, not just one hidden answer.</li>
+      <li>Hint is optional. It points out a domino in the wrong spot, or sets down one domino from a solution. Hints used shows on the summary.</li>
+    </ol>
+    <div class="btnrow"><button id="howClose" class="btn primary" type="button">Got it</button></div>
+  </div>
+</div>
+
+<div id="leaveOv" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
+    <h2 id="leaveTitle">Leave this puzzle?</h2>
+    <p id="leaveText">You'll go back to the start screen, and this puzzle will end.</p>
+    <div class="btnrow">
+      <button id="leaveStay" class="btn primary" type="button">Keep playing</button>
+      <button id="leaveGo" class="btn" type="button">Leave</button>
+    </div>
+  </div>
+</div>
+
+<div id="winOv" class="overlay" hidden>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="sheet win" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <h2 id="winTitle">Solved</h2>
+    <p class="win-kicker" id="winLevel">Easy</p>
+    <ul class="win-stats">
+      <li><b id="winTime">0:00</b><span>Time</span></li>
+      <li><b id="winHints">0</b><span>Hints used</span></li>
+      <li><b id="winMoves">0</b><span>Moves</span></li>
+    </ul>
+    <div class="btnrow">
+      <button id="winNew" class="btn primary" type="button">New puzzle</button>
+      <button id="winLevels" class="btn" type="button">Change level</button>
+    </div>
+  </div>
+</div>
+<div id="ghost" hidden></div>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
