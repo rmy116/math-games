@@ -205,6 +205,7 @@
     S.metrics = { cell: cell, gap: gap };
     document.documentElement.style.setProperty('--cell', cell + 'px');
     document.documentElement.style.setProperty('--gap', gap + 'px');
+    document.documentElement.style.setProperty('--pip-n', cell <= 40 ? '88' : '92');
   }
 
   function badgeText(reg) {
@@ -299,8 +300,8 @@
     S.puzzle.cells.forEach(function (c) { has[c.x + ',' + c.y] = 1; });
     var boxes = [];
     S.puzzle.cells.forEach(function (c) {
-      if (has[(c.x + 1) + ',' + c.y]) addDominoDots(boxes, c.x, c.y, false, 0.8);
-      if (has[c.x + ',' + (c.y + 1)]) addDominoDots(boxes, c.x, c.y, true, 0.8);
+      if (has[(c.x + 1) + ',' + c.y]) addDominoDots(boxes, c.x, c.y, false, 1.5);
+      if (has[c.x + ',' + (c.y + 1)]) addDominoDots(boxes, c.x, c.y, true, 1.5);
     });
     return boxes;
   }
@@ -310,7 +311,7 @@
     var solution = S.puzzle.solution || [];
     solution.forEach(function (p) {
       var x = Math.min(p.x1, p.x2), y = Math.min(p.y1, p.y2);
-      addDominoDots(boxes, x, y, p.y1 !== p.y2, 1);
+      addDominoDots(boxes, x, y, p.y1 !== p.y2, 1.5);
     });
     return boxes;
   }
@@ -356,6 +357,8 @@
     function candidates(hits, size, cells, step) {
       var list = [];
       var seen = Object.create(null);
+      var own = Object.create(null);
+      cells.forEach(function (c) { own[c.x + ',' + c.y] = 1; });
       function consider(x, y) {
         x = Math.round(x);
         y = Math.round(y);
@@ -379,7 +382,18 @@
           }
         }
         var hang = Math.max(0, -box.x) + Math.max(0, -box.y) + Math.max(0, box.r - boardW) + Math.max(0, box.b - boardH);
-        list.push({ box: box, score: dist * 30 + corner * 2 + hang * 4 });
+        var foreign = Infinity;
+        for (var f = 0; f < S.puzzle.cells.length; f++) {
+          var oc = S.puzzle.cells[f];
+          if (own[oc.x + ',' + oc.y]) continue;
+          var ox = oc.x * stride, oy = oc.y * stride;
+          var fx = box.r < ox ? ox - box.r : (box.x > ox + cell ? box.x - (ox + cell) : 0);
+          var fy = box.b < oy ? oy - box.b : (box.y > oy + cell ? box.y - (oy + cell) : 0);
+          var fd = Math.hypot(fx, fy);
+          if (fd < foreign) foreign = fd;
+        }
+        if (foreign === Infinity) foreign = 48;
+        list.push({ box: box, score: dist * 20 + corner * 3 + hang * 3 + Math.max(0, 36 - foreign) * 8 });
       }
       for (var i = 0; i < cells.length; i++) {
         var c = cells[i];
@@ -480,7 +494,7 @@
     puzzle.regions.forEach(function (reg) {
       var pos = badges[reg.id];
       if (!pos) return;
-      html += '<span class="badge' + (failed[reg.id] ? ' bad' : '') + '" data-region="' + reg.id + '" style="left:' + pos.x + 'px;top:' + pos.y + 'px;width:' + pos.w + 'px;height:' + pos.h + 'px">' + pos.text + '</span>';
+      html += '<span class="badge ' + reg.color + (failed[reg.id] ? ' bad' : '') + '" data-region="' + reg.id + '" style="left:' + pos.x + 'px;top:' + pos.y + 'px;width:' + pos.w + 'px;height:' + pos.h + 'px">' + pos.text + '</span>';
     });
     S.placed.forEach(function (p) {
       var b = boxOf(p);

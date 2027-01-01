@@ -98,9 +98,9 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,58px);lette
 .badge{
   position:absolute;z-index:6;pointer-events:none;box-sizing:border-box;
   display:grid;place-items:center;padding:0 4px;
-  height:14px;border-radius:999px;background:#fff;color:var(--ink);
+  height:14px;border-radius:999px;background:var(--fill,#fff);color:#1c1915;
   font-weight:800;font-size:11px;white-space:nowrap;
-  box-shadow:0 1px 2px rgba(40,30,10,.16);border:1px solid rgba(40,30,10,.08);line-height:1;
+  box-shadow:0 1px 2px rgba(40,30,10,.16);border:1.5px solid var(--edge,#c9bba8);line-height:1;
 }
 .badge.bad{background:var(--bad);color:#fff;border-color:transparent}
 .domino{
@@ -111,12 +111,17 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,58px);lette
 }
 .domino.h{flex-direction:row}
 .domino.v{flex-direction:column}
-.half{flex:1;display:grid;place-items:center;min-width:0;min-height:0}
+.half{flex:1;display:grid;place-items:center;min-width:0;min-height:0;container-type:size}
 .domino.h .half+.half{box-shadow:inset 2px 0 0 #c3b094}
 .domino.v .half+.half{box-shadow:inset 0 2px 0 #c3b094}
-.pips{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:92%;height:92%}
+.pips{
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+  aspect-ratio:1;
+  width:min(calc(var(--pip-n, 92) * 1cqi), calc(var(--pip-n, 92) * 1cqb));
+  height:auto;
+}
 .pips i{display:grid;place-items:center;min-width:0;min-height:0}
-.pips i.on::before{content:"";width:62%;height:62%;border-radius:50%;background:#1c1915}
+.pips i.on::before{content:"";aspect-ratio:1;width:62%;height:auto;border-radius:50%;background:#1c1915}
 .board .domino{position:absolute;z-index:2;padding:0}
 .board .domino.selected{outline:2.5px solid var(--accent);outline-offset:2px}
 .board .domino.hinted{outline:2.5px solid var(--gold);outline-offset:2px}
