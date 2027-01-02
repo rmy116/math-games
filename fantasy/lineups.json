@@ -1,5 +1,5 @@
 {
-  "_note": "Saturday 2026-12-26 public NFL Classic 2-game slate lineups during CIN @ IND (4:30 PM ET). Started CIN @ IND players are revealed; WSH @ MIN (8:00 PM ET) players remain hidden until kickoff.",
+  "_note": "Saturday 2026-12-26 public NFL Classic 2-game slate lineups (CIN @ IND Final; WSH @ MIN In Progress). Cali Turk's 4 WSH @ MIN players revealed at kickoff; Warchal's 2 and Godfather's 4 WSH @ MIN slots remain hidden pending their replies.",
   "sport": "nfl",
   "dates": [
     "2026-12-26"
@@ -23,8 +23,8 @@
         },
         {
           "pos": "RB",
-          "unknown": true,
-          "game": "WSH @ MIN"
+          "name": "J. Croskey-Merritt",
+          "team": "WSH"
         },
         {
           "pos": "WR",
@@ -38,13 +38,13 @@
         },
         {
           "pos": "WR",
-          "unknown": true,
-          "game": "WSH @ MIN"
+          "name": "J. Jefferson",
+          "team": "MIN"
         },
         {
           "pos": "TE",
-          "unknown": true,
-          "game": "WSH @ MIN"
+          "name": "T. Hockenson",
+          "team": "MIN"
         },
         {
           "pos": "FLEX",
@@ -53,8 +53,8 @@
         },
         {
           "pos": "DST",
-          "unknown": true,
-          "game": "WSH @ MIN"
+          "name": "Commanders",
+          "team": "WSH"
         }
       ]
     },
